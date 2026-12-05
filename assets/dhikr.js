@@ -41,6 +41,60 @@
 
   function lang() { return window.SawabDaily ? window.SawabDaily.lang() : "en"; }
 
+  /* Milestone celebration at 33, 99 and 100 — a gentle gold glow, a warm
+     message, and small lights rising. No emoji. The soft chime is a short
+     WebAudio tone created inside the tap itself (a user gesture), so no
+     sound ever plays without the visitor tapping. */
+  var lastMilestone = 0;
+  var audioCtx = null;
+  function playChime() {
+    try {
+      if (!window.AudioContext && !window.webkitAudioContext) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(1318.5, audioCtx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+    } catch (e) { /* sound is optional */ }
+  }
+  function lightDots() {
+    try {
+      var btn = document.getElementById("tap-btn");
+      var r = btn ? btn.getBoundingClientRect() : { left: 100, top: 300, width: 200 };
+      for (var i = 0; i < 14; i++) {
+        var dot = document.createElement("span");
+        dot.className = "light-dot";
+        dot.style.left = (r.left + Math.random() * r.width) + "px";
+        dot.style.top = (r.top + Math.random() * 60) + "px";
+        document.body.appendChild(dot);
+        (function (d) { setTimeout(function () { d.remove(); }, 1500); })(dot);
+      }
+    } catch (e) {}
+  }
+  function showMilestone(n) {
+    if (lastMilestone === n) return;
+    lastMilestone = n;
+    var L = lang();
+    var msg = document.getElementById("milestone-msg");
+    var text = n === 33
+      ? (L === "ur" ? "ماشاء اللہ! 33 مکمل — ایک تہائی راستہ طے۔" : "MashaAllah — 33 done. One third of the way.")
+      : n === 99
+      ? (L === "ur" ? "ماشاء اللہ! 99 مکمل — ایک اور باقی۔" : "MashaAllah — 99 done. One more to go.")
+      : (L === "ur" ? "ماشاء اللہ! 100 مکمل۔" : "MashaAllah — 100 done.");
+    msg.textContent = text;
+    msg.classList.remove("show");
+    void msg.offsetWidth; /* restart the glow animation */
+    msg.classList.add("show");
+    lightDots();
+    playChime();
+  }
+
   function updateUI() {
     var L = lang();
     document.getElementById("count-num").textContent = count;
@@ -70,6 +124,9 @@
       if (DHIKR_PRESETS[i].id === id) { current = DHIKR_PRESETS[i]; break; }
     }
     count = 0;
+    lastMilestone = 0;
+    var ms = document.getElementById("milestone-msg");
+    if (ms) ms.classList.remove("show");
     updateUI();
   }
 
@@ -78,11 +135,17 @@
     daily.total += 1;
     save("sd-daily", daily);
     if (count === TARGET) markDayDone();
+    if (count === 33 || count === 99 || count === TARGET) showMilestone(count);
     if (count > TARGET) { count = 1; }
     updateUI();
   }
 
-  function resetCount() { count = 0; updateUI(); }
+  function resetCount() {
+    count = 0;
+    lastMilestone = 0;
+    document.getElementById("milestone-msg").classList.remove("show");
+    updateUI();
+  }
 
   window.renderDynamic = updateUI;
 

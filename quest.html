@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhikr Quest — Sawab Daily</title>
+<meta name="description" content="Play Dhikr Quest — every dhikr is an adventure. Climb a mountain, cross a bridge, escape the lava, fly through clouds, light the path. One tap moves you one step forward.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-192.png" alt="Sawab Daily logo" width="44" height="44">
+      <span>
+        <span class="name">Sawab Daily</span><br>
+        <span class="tag" data-en="Dhikr, duas and daily sawab — for every Muslim." data-ur="ذکر، دعائیں اور روزانہ ثواب — ہر مسلمان کے لیے۔">Dhikr, duas and daily sawab — for every Muslim.</span><br>
+        <span class="adfree" data-en="100% ad-free" data-ur="100٪ بغیر اشتہارات">100% ad-free</span>
+      </span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ur">اردو</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="pages">
+    <a href="index.html" data-en="Home" data-ur="ہوم">Home</a>
+    <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a>
+    <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a>
+    <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a>
+    <a href="prayer.html" data-en="Prayer Tracker" data-ur="نماز ٹریکر">Prayer Tracker</a>
+    <a href="qibla.html" data-en="Qibla Compass" data-ur="قبلہ کمپاس">Qibla Compass</a>
+    <a href="quest.html" class="current" data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</a>
+  </nav>
+
+  <h1 data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</h1>
+  <p class="lead" data-en="Your traveller runs forward on his own. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Reach 100 to win the level and unlock a brand-new world. Every level is winnable — taps always count, no matter what." data-ur="آپ کا مسافر خود آگے دوڑتا ہے۔ ہر ذکر دبانے پر وہ چھلانگ لگاتا ہے، نیچے سے گزرتا ہے، چڑھتا ہے یا بچتا ہے۔ 100 تک پہنچ کر لیول جیتیں اور نیا جہان کھولیں۔ ہر لیول جیتا جا سکتا ہے — ہر دبانا شمار ہوتا ہے۔">Your traveller runs forward on his own. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Reach 100 to win the level and unlock a brand-new world. Every level is winnable — taps always count, no matter what.</p>
+
+  <div class="preset-grid" id="quest-presets"></div>
+
+  <div class="filter-row" id="level-row" aria-label="Levels"></div>
+
+  <section class="card quest-card">
+    <h2 id="quest-title" style="margin-top:0;">Level 1 — Mountain Climb</h2>
+    <p class="meaning" id="quest-twist" style="margin-top:0;"></p>
+    <canvas id="quest-canvas" width="360" height="240" style="width:100%; border-radius:12px; display:block;"></canvas>
+    <p class="ref" id="quest-status" style="margin-top:8px;"></p>
+  </section>
+
+  <div class="count-display">
+    <span class="num" id="quest-count">0</span>
+    <span class="of">/ 100</span>
+  </div>
+  <div class="progress"><div class="fill" id="quest-fill"></div></div>
+
+  <p class="milestone" id="quest-milestone" aria-live="polite"></p>
+
+  <div class="victory-badge hidden" id="quest-win">
+    <div class="victory-title" id="quest-win-text">Level Complete — You Win!</div>
+    <p style="margin:8px 0 0;"><button type="button" class="btn gold" id="quest-next-btn">Start Next Level</button></p>
+  </div>
+
+  <button type="button" class="tap-btn" id="quest-tap">
+    <span data-en="TAP TO MOVE" data-ur="آگے بڑھنے کے لیے دبائیں">TAP TO MOVE</span>
+    <span class="arabic tap-arabic" id="quest-arabic">سُبْحَانَ اللهِ</span>
+    <span id="quest-name">SubhanAllah</span>
+  </button>
+
+  <p class="complete hidden" id="quest-complete"></p>
+  <p style="text-align:center;"><button type="button" class="small-btn" id="quest-reset" data-en="Restart this level" data-ur="یہ لیول دوبارہ شروع کریں">Restart this level</button></p>
+
+  <div class="stats">
+    <div class="stat"><div class="v" id="quest-total">0</div><div class="l" data-en="Today's Total" data-ur="آج کا کل">Today's Total</div></div>
+    <div class="stat"><div class="v" id="quest-streak">0</div><div class="l" data-en="Day Streak" data-ur="دن کی سٹریک">Day Streak</div></div>
+  </div>
+
+  <p class="honest" data-en="Points and streaks are app progress only. Only Allah knows real sawab." data-ur="پوائنٹس اور سٹریک صرف ایپ کی پیش رفت ہیں۔ اصل ثواب صرف اللہ جانتا ہے۔">Points and streaks are app progress only. Only Allah knows real sawab.</p>
+
+  <footer class="site">
+    <p><a href="index.html" data-en="Home" data-ur="ہوم">Home</a> · <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a> · <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a> · <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a> · <a href="prayer.html" data-en="Prayer Tracker" data-ur="نماز ٹریکر">Prayer Tracker</a> · <a href="qibla.html" data-en="Qibla Compass" data-ur="قبلہ کمپاس">Qibla Compass</a></p>
+  </footer>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/progress.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/quest.js"></script>
+</body>
+</html>

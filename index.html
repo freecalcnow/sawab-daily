@@ -18,7 +18,8 @@
       <img src="assets/icon-192.png" alt="Sawab Daily logo" width="44" height="44">
       <span>
         <span class="name">Sawab Daily</span><br>
-        <span class="tag" data-en="Dhikr, duas and daily sawab — for every Muslim." data-ur="ذکر، دعائیں اور روزانہ ثواب — ہر مسلمان کے لیے۔">Dhikr, duas and daily sawab — for every Muslim.</span>
+        <span class="tag" data-en="Dhikr, duas and daily sawab — for every Muslim." data-ur="ذکر، دعائیں اور روزانہ ثواب — ہر مسلمان کے لیے۔">Dhikr, duas and daily sawab — for every Muslim.</span><br>
+        <span class="adfree" data-en="100% ad-free" data-ur="100٪ بغیر اشتہارات">100% ad-free</span>
       </span>
     </a>
     <div class="lang-switch" role="group" aria-label="Language">
@@ -33,8 +34,16 @@
     <a href="index.html" class="current" data-en="Home" data-ur="ہوم">Home</a>
     <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a>
     <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a>
-    <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a>
+    <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a> · <a href="quest.html" data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</a>
+    <a href="quest.html" data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</a>
+    <a href="prayer.html" data-en="Prayer Tracker" data-ur="نماز ٹریکر">Prayer Tracker</a>
+    <a href="qibla.html" data-en="Qibla Compass" data-ur="قبلہ کمپاس">Qibla Compass</a>
   </nav>
+
+  <div class="stats">
+    <div class="stat"><div class="v" id="home-streak">0</div><div class="l" data-en="Day Streak" data-ur="دن کی سٹریک">Day Streak</div></div>
+    <div class="stat"><div class="v" id="home-points">0</div><div class="l" data-en="Today's Points" data-ur="آج کے پوائنٹس">Today's Points</div></div>
+  </div>
 
   <div class="hero">
     <h1 data-en="One day. One dhikr. One good deed." data-ur="ایک دن۔ ایک ذکر۔ ایک نیک کام۔">One day. One dhikr. One good deed.</h1>
@@ -63,6 +72,15 @@
   </section>
 
   <section class="card">
+    <h2 data-en="Today's Missions" data-ur="آج کے مشن">Today's Missions</h2>
+    <p class="lead" data-en="Three small missions. Finish one, earn 10 points." data-ur="تین چھوٹے مشن۔ ایک مکمل کریں، 10 پوائنٹس حاصل کریں۔">Three small missions. Finish one, earn 10 points.</p>
+    <p class="meaning" id="mission-theme" style="font-weight:700; color:var(--green);"></p>
+    <div id="mission-list"></div>
+    <div class="progress"><div class="fill" id="mission-fill"></div></div>
+    <p class="mission-progress-label" id="mission-label"></p>
+  </section>
+
+  <section class="card">
     <h2 data-en="Today's Good Deed" data-ur="آج کا نیک کام">Today's Good Deed</h2>
     <p id="home-deed" class="meaning" style="font-size:18px;"></p>
     <div class="btn-row">
@@ -74,13 +92,68 @@
 
   <footer class="site">
     <p data-en="Sawab Daily — 100% original content. Every Quran verse and hadith is shown with its reference." data-ur="ثواب ڈیلی — 100٪ اصل مواد۔ ہر قرآنی آیت اور حدیث اپنے حوالے کے ساتھ دی گئی ہے۔">Sawab Daily — 100% original content. Every Quran verse and hadith is shown with its reference.</p>
-    <p><a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a> · <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a> · <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a></p>
+    <p><a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a> · <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a> · <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a> · <a href="prayer.html" data-en="Prayer Tracker" data-ur="نماز ٹریکر">Prayer Tracker</a> · <a href="qibla.html" data-en="Qibla Compass" data-ur="قبلہ کمپاس">Qibla Compass</a></p>
   </footer>
 </div>
 
 <script src="assets/data.js"></script>
+<script src="assets/progress.js"></script>
 <script src="assets/app.js"></script>
 <script>
+  function renderMissions() {
+    var L = window.SawabDaily.lang();
+    var list = document.getElementById("mission-list");
+    if (!list) return;
+    var theme = todaysTheme();
+    document.getElementById("mission-theme").textContent = L === "ur"
+      ? "آج کا موضوع: " + theme.ur + " — " + theme.lineUr
+      : "Today's theme: " + theme.en + " — " + theme.lineEn;
+    var done = window.SDProgress.getMissionsDone();
+    list.innerHTML = "";
+    todaysMissions().forEach(function (m) {
+      var isDone = done.indexOf(m.id) >= 0;
+      var row = document.createElement("div");
+      row.className = "mission-row" + (isDone ? " done" : "");
+      row.setAttribute("role", "button");
+      row.setAttribute("tabindex", "0");
+      var check = document.createElement("span");
+      check.className = "mission-check";
+      check.textContent = isDone ? "✓" : "";
+      var tx = document.createElement("div");
+      tx.className = "mission-text";
+      tx.textContent = (L === "ur" ? m.mission.ur : m.mission.en);
+      var meta = document.createElement("div");
+      meta.className = "mission-meta";
+      meta.textContent = (L === "ur" ? m.typeUr : m.typeEn) +
+        (m.mission.ref ? " — " + m.mission.ref : "");
+      tx.appendChild(meta);
+      var pts = document.createElement("span");
+      pts.className = "mission-points";
+      pts.textContent = "+10";
+      row.appendChild(check); row.appendChild(tx); row.appendChild(pts);
+      var toggle = function () {
+        var doneNow = window.SDProgress.toggleMission(m.id);
+        window.SDProgress.addPoints(doneNow ? 10 : -10);
+        if (doneNow) window.SDProgress.markDayDone();
+        renderMissions();
+        document.getElementById("home-points").textContent = window.SDProgress.getPointsToday();
+        document.getElementById("home-streak").textContent = window.SDProgress.getStreak();
+      };
+      row.addEventListener("click", toggle);
+      row.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+      });
+      list.appendChild(row);
+    });
+    var doneCount = todaysMissions().filter(function (m) { return done.indexOf(m.id) >= 0; }).length;
+    document.getElementById("mission-fill").style.width = (doneCount / 3 * 100) + "%";
+    var pts = window.SDProgress.getPointsToday();
+    document.getElementById("mission-label").textContent = doneCount === 3
+      ? (L === "ur" ? theme.rewardUr + " — " + pts + " پوائنٹس آج" : theme.rewardEn + " — " + pts + " points today")
+      : (L === "ur" ? doneCount + " / 3 مکمل — " + pts + " پوائنٹس آج"
+                     : doneCount + " / 3 done — " + pts + " points today");
+  }
+
   window.renderDynamic = function () {
     var L = window.SawabDaily.lang();
     var v = todaysVerse();
@@ -89,6 +162,9 @@
     document.getElementById("home-verse-meaning").textContent = (L === "ur" ? v.ur : v.en);
     document.getElementById("home-verse-ref").textContent = v.ref + " — " + (L === "ur" ? v.titleUr : v.title);
     document.getElementById("home-deed").textContent = (L === "ur" ? d.ur : d.en);
+    document.getElementById("home-streak").textContent = window.SDProgress.getStreak();
+    document.getElementById("home-points").textContent = window.SDProgress.getPointsToday();
+    renderMissions();
   };
 </script>
 </body>

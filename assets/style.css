@@ -148,3 +148,117 @@ footer.site a { color: var(--green); font-weight: 700; }
   h1 { font-size: 30px; }
   .preset-grid { grid-template-columns: 1fr 1fr 1fr; }
 }
+
+/* "100% ad-free" — small honest badge in the header, under the tagline. */
+.adfree { font-size: 11px; color: var(--gold-light); font-weight: 700; letter-spacing: .5px; }
+
+/* Daily missions */
+.mission-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  border: 1.5px solid var(--line); border-radius: 14px;
+  padding: 12px 14px; margin: 10px 0; background: var(--card); cursor: pointer;
+}
+.mission-row.done { background: var(--green-soft); border-color: var(--gold); }
+.mission-check {
+  flex-shrink: 0; width: 28px; height: 28px; margin-top: 2px;
+  border: 2px solid var(--gold); border-radius: 8px; background: #fff;
+  color: var(--green); font-size: 17px; font-weight: 800; line-height: 24px; text-align: center;
+}
+.mission-row.done .mission-check { background: var(--gold); color: var(--green); }
+.mission-text { flex: 1; font-size: 16.5px; font-weight: 700; color: var(--ink); }
+.mission-row.done .mission-text { text-decoration: line-through; color: var(--muted); }
+.mission-meta { font-size: 13px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+.mission-points {
+  flex-shrink: 0; background: var(--gold); color: var(--green);
+  font-size: 13px; font-weight: 800; border-radius: 999px; padding: 4px 10px; margin-top: 2px;
+}
+.mission-progress-label { font-size: 14.5px; font-weight: 700; color: var(--green); margin-top: 10px; }
+
+/* Milestone celebration on the counter — gentle gold glow, no emoji. */
+.milestone {
+  text-align: center; font-size: 19px; font-weight: 800; color: var(--green);
+  background: #fff8e1; border: 2px solid var(--gold); border-radius: 14px;
+  padding: 12px 14px; margin: 12px 0; opacity: 0; transform: scale(.96);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.milestone.show { opacity: 1; transform: scale(1); animation: glow 1.2s ease; }
+@keyframes glow {
+  0% { box-shadow: 0 0 0 0 rgba(201, 162, 39, .55); }
+  60% { box-shadow: 0 0 0 14px rgba(201, 162, 39, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0); }
+}
+.light-dot {
+  position: fixed; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold-light); pointer-events: none; z-index: 60;
+  animation: rise 1.4s ease-out forwards;
+}
+@keyframes rise {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-120px) scale(.4); opacity: 0; }
+}
+
+/* Prayer tracker */
+.prayer-row {
+  display: flex; align-items: center; gap: 12px;
+  border: 1.5px solid var(--line); border-radius: 14px;
+  padding: 13px 14px; margin: 10px 0; background: var(--card); cursor: pointer;
+}
+.prayer-row.done { background: var(--green-soft); border-color: var(--gold); }
+.prayer-name { flex: 1; font-size: 18px; font-weight: 800; color: var(--green); }
+.prayer-name .ar { display: block; font-size: 15px; color: var(--muted); font-weight: 700; }
+.prayer-time { font-size: 19px; font-weight: 800; color: var(--ink); }
+.prayer-check {
+  flex-shrink: 0; width: 30px; height: 30px; border: 2px solid var(--gold);
+  border-radius: 50%; background: #fff; color: var(--green);
+  font-size: 17px; font-weight: 800; line-height: 26px; text-align: center;
+}
+.prayer-row.done .prayer-check { background: var(--gold); }
+.victory-badge {
+  text-align: center; background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--green); border-radius: 16px; padding: 18px 14px; margin: 14px 0;
+  font-size: 19px; font-weight: 800; line-height: 1.4;
+}
+.victory-badge .sub { display: block; font-size: 14.5px; font-weight: 700; margin-top: 4px; }
+.countdown {
+  text-align: center; font-size: 18px; font-weight: 800; color: var(--green);
+  background: var(--green-soft); border-radius: 12px; padding: 12px; margin: 12px 0;
+}
+.city-select {
+  width: 100%; font-size: 17px; font-weight: 700; color: var(--green);
+  border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; background: var(--card);
+}
+.time-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.time-inputs label { font-size: 14px; font-weight: 700; color: var(--green); }
+.time-inputs input {
+  width: 100%; font-size: 16px; padding: 9px 10px; margin-top: 4px;
+  border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
+}
+.note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+
+/* Qibla compass */
+.compass-wrap { text-align: center; padding: 8px 0 4px; }
+.compass {
+  position: relative; width: 240px; height: 240px; margin: 10px auto;
+  border-radius: 50%; border: 3px solid var(--gold);
+  background: radial-gradient(circle, #fff 55%, var(--green-soft) 100%);
+}
+.compass .dir { position: absolute; font-weight: 800; color: var(--green); font-size: 17px; }
+.compass .dir.n { top: 8px; left: 50%; transform: translateX(-50%); }
+.compass .dir.e { right: 12px; top: 50%; transform: translateY(-50%); }
+.compass .dir.s { bottom: 8px; left: 50%; transform: translateX(-50%); }
+.compass .dir.w { left: 12px; top: 50%; transform: translateY(-50%); }
+.compass .tick { position: absolute; left: 50%; top: 50%; width: 2px; height: 8px; background: var(--line); }
+.compass-arrow {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  transform-origin: 0 0; transition: transform .4s ease;
+}
+.compass-arrow::before {
+  content: ""; position: absolute; left: -11px; top: -104px;
+  border-left: 11px solid transparent; border-right: 11px solid transparent;
+  border-bottom: 104px solid var(--gold);
+}
+.compass-arrow::after {
+  content: ""; position: absolute; left: -4px; top: -12px; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--green);
+}
+.bearing-big { font-size: 40px; font-weight: 800; color: var(--green); line-height: 1.1; }

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prayer Tracker — Sawab Daily</title>
+<meta name="description" content="Track your 5 daily prayers, see the next prayer countdown, and mark each prayer as prayed. Approximate prayer times for your city.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-192.png" alt="Sawab Daily logo" width="44" height="44">
+      <span>
+        <span class="name">Sawab Daily</span><br>
+        <span class="tag" data-en="Dhikr, duas and daily sawab — for every Muslim." data-ur="ذکر، دعائیں اور روزانہ ثواب — ہر مسلمان کے لیے۔">Dhikr, duas and daily sawab — for every Muslim.</span><br>
+        <span class="adfree" data-en="100% ad-free" data-ur="100٪ بغیر اشتہارات">100% ad-free</span>
+      </span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ur">اردو</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="pages">
+    <a href="index.html" data-en="Home" data-ur="ہوم">Home</a>
+    <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a>
+    <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a>
+    <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a>
+    <a href="prayer.html" class="current" data-en="Prayer Tracker" data-ur="نماز ٹریکر">Prayer Tracker</a>
+    <a href="qibla.html" data-en="Qibla Compass" data-ur="قبلہ کمپاس">Qibla Compass</a>
+    <a href="quest.html" data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</a>
+  </nav>
+
+  <h1 data-en="Prayer Tracker" data-ur="نماز ٹریکر">Prayer Tracker</h1>
+  <p class="lead" data-en="Five prayers, one day. Tick each prayer when you pray it — finish all five and you win the day." data-ur="پانچ نمازیں، ایک دن۔ ہر نماز پڑھ کر نشان لگائیں — پانچوں مکمل کریں اور دن جیت لیں۔">Five prayers, one day. Tick each prayer when you pray it — finish all five and you win the day.</p>
+
+  <label for="city-select" style="font-weight:800; color:var(--green);" data-en="Your city" data-ur="آپ کا شہر">Your city</label>
+  <select id="city-select" class="city-select" style="margin-top:6px;"></select>
+
+  <div class="countdown" id="countdown"></div>
+  <p class="note" id="times-note"></p>
+
+  <div id="prayer-list"></div>
+
+  <div class="victory-badge hidden" id="victory-badge">
+    <span data-en="Daily Victory — all 5 prayers done!" data-ur="روزانہ فتح — پانچوں نمازیں مکمل!">Daily Victory — all 5 prayers done!</span>
+    <span class="sub" id="victory-points"></span>
+  </div>
+
+  <section class="card">
+    <h3 data-en="Times do not match your mosque?" data-ur="اوقات آپ کی مسجد سے نہیں ملتے؟">Times do not match your mosque?</h3>
+    <p class="meaning" data-en="The times above are calculated and approximate. You can set your own 5 times once — they are saved on your phone and used instead." data-ur="اوپر دیے گئے اوقات حسابی اور تقریبی ہیں۔ آپ اپنے 5 اوقات ایک بار مقرر کر سکتے ہیں — وہ آپ کے فون پر محفوظ ہوں گے اور انہی کو استعمال کیا جائے گا۔">The times above are calculated and approximate. You can set your own 5 times once — they are saved on your phone and used instead.</p>
+    <div class="btn-row">
+      <button type="button" class="btn" id="own-times-btn" data-en="Set my own times" data-ur="اپنے اوقات مقرر کریں">Set my own times</button>
+    </div>
+    <div id="own-times" class="hidden">
+      <div class="time-inputs">
+        <label><span data-en="Fajr" data-ur="فجر">Fajr</span><input type="time" id="time-fajr"></label>
+        <label><span data-en="Dhuhr" data-ur="ظہر">Dhuhr</span><input type="time" id="time-dhuhr"></label>
+        <label><span data-en="Asr" data-ur="عصر">Asr</span><input type="time" id="time-asr"></label>
+        <label><span data-en="Maghrib" data-ur="مغرب">Maghrib</span><input type="time" id="time-maghrib"></label>
+        <label><span data-en="Isha" data-ur="عشاء">Isha</span><input type="time" id="time-isha"></label>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="save-times-btn" data-en="Save my times" data-ur="میرے اوقات محفوظ کریں">Save my times</button>
+        <button type="button" class="btn gold" id="clear-times-btn" data-en="Use calculated times" data-ur="حسابی اوقات استعمال کریں">Use calculated times</button>
+      </div>
+      <p class="note" id="own-times-msg"></p>
+    </div>
+  </section>
+
+  <p class="honest" data-en="Points and streaks are app progress only. Only Allah knows real sawab." data-ur="پوائنٹس اور سٹریک صرف ایپ کی پیش رفت ہیں۔ اصل ثواب صرف اللہ جانتا ہے۔">Points and streaks are app progress only. Only Allah knows real sawab.</p>
+
+  <footer class="site">
+    <p><a href="index.html" data-en="Home" data-ur="ہوم">Home</a> · <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a> · <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a> · <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a> · <a href="qibla.html" data-en="Qibla Compass" data-ur="قبلہ کمپاس">Qibla Compass</a> · <a href="quest.html" data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</a></p>
+  </footer>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/progress.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/prayer.js"></script>
+</body>
+</html>

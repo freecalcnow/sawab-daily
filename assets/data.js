@@ -146,3 +146,112 @@ function dayOfYear(d) {
 }
 function todaysVerse() { return VERSES[dayOfYear(new Date()) % VERSES.length]; }
 function todaysDeed() { return GOOD_DEEDS[dayOfYear(new Date()) % GOOD_DEEDS.length]; }
+
+/* Daily missions — 3 small missions a day: one Quran, one dhikr, one
+   prayer/reflection. Each is completable in a few minutes. References are
+   shown only where already established on this site; missions without a
+   reference show none. */
+const MISSION_POOLS = {
+  quran: [
+    { en: "Read one page of the Quran.", ur: "قرآن کا ایک صفحہ پڑھیں۔" },
+    { en: "Read Surah Al-Ikhlas 3 times.", ur: "سورۃ الاخلاص 3 بار پڑھیں۔", ref: "Sahih al-Bukhari 5013" },
+    { en: "Read today's verse and its meaning.", ur: "آج کی آیت اور اس کا معنی پڑھیں۔" },
+    { en: "Read Ayat al-Kursi once.", ur: "آیت الکرسی ایک بار پڑھیں۔", ref: "Surah Al-Baqarah 2:255" },
+    { en: "Listen to one surah.", ur: "ایک سورۃ سنیں۔" },
+    { en: "Read Surah Al-Mulk before sleeping.", ur: "سونے سے پہلے سورۃ الملک پڑھیں۔", ref: "Jami' at-Tirmidhi 2891" },
+    { en: "Memorise one short verse today.", ur: "آج ایک چھوٹی سی آیت یاد کریں۔" }
+  ],
+  dhikr: [
+    { en: "Say SubhanAllah 100 times.", ur: "100 بار سبحان اللہ کہیں۔" },
+    { en: "Say Astaghfirullah 100 times.", ur: "100 بار استغفر اللہ کہیں۔" },
+    { en: "Say Salawat 100 times.", ur: "100 بار درود شریف پڑھیں۔" },
+    { en: "Say Alhamdulillah 100 times.", ur: "100 بار الحمد للہ کہیں۔" },
+    { en: "Say SubhanAllah wa bihamdihi 100 times.", ur: "100 بار سبحان اللہ وبحمدہ کہیں۔", ref: "Sahih al-Bukhari 6405" },
+    { en: "Say the four phrases 33 times each.", ur: "چار کلمے 33 بار کہیں۔", ref: "Sahih Muslim 2695" },
+    { en: "Say La ilaha illallah 100 times.", ur: "100 بار لا الہ الا اللہ کہیں۔" }
+  ],
+  prayer: [
+    { en: "Pray all 5 prayers today.", ur: "آج پانچوں نمازیں پڑھیں۔" },
+    { en: "Pray Fajr on time.", ur: "فجر کی نماز وقت پر پڑھیں۔" },
+    { en: "Make dua for your parents.", ur: "اپنے والدین کے لیے دعا کریں۔" },
+    { en: "Give a little charity.", ur: "تھوڑا سا صدقہ دیں۔" },
+    { en: "Forgive someone today.", ur: "آج کسی کو معاف کر دیں۔" },
+    { en: "Smile at your mother and say something kind.", ur: "اپنی ماں کو مسکرا کر دیکھیں اور اچھی بات کہیں۔" },
+    { en: "Say Salam to three people.", ur: "تین لوگوں کو سلام کہیں۔" }
+  ]
+};
+/* Daily themes — one theme per day, so missions never feel the same.
+   The theme changes the mission wording pool and the reward line. */
+const MISSION_THEMES = [
+  { en: "Water Day", ur: "پانی کا دن",
+    lineEn: "Every drop counts — one dhikr, one drop of light.",
+    lineUr: "ہر قطرہ شمار ہوتا ہے — ایک ذکر، روشنی کا ایک قطرہ۔",
+    rewardEn: "You made a river of good today.",
+    rewardUr: "آج آپ نے نیکیوں کی ندی بہائی۔" },
+  { en: "Light Day", ur: "روشنی کا دن",
+    lineEn: "One small light pushes away darkness.",
+    lineUr: "ایک چھوٹی سی روشنی اندھیرا دور کر دیتی ہے۔",
+    rewardEn: "Your day is full of light.",
+    rewardUr: "آپ کا دن روشنی سے بھر گیا۔" },
+  { en: "Mountain Day", ur: "پہاڑ کا دن",
+    lineEn: "One step at a time reaches the top.",
+    lineUr: "ایک قدم اٹھاتے ہوئے چوٹی تک پہنچا جاتا ہے۔",
+    rewardEn: "You climbed high today.",
+    rewardUr: "آج آپ بہت اوپر چڑھے۔" },
+  { en: "Garden Day", ur: "باغ کا دن",
+    lineEn: "Every good deed plants a seed.",
+    lineUr: "ہر نیک کام ایک بیج بوتا ہے۔",
+    rewardEn: "Your garden grew today.",
+    rewardUr: "آج آپ کا باغ بڑھا۔" },
+  { en: "Star Night", ur: "ستاروں کی رات",
+    lineEn: "Small lights shine in the dark.",
+    lineUr: "چھوٹی روشنیاں اندھیرے میں چمکتی ہیں۔",
+    rewardEn: "You shone bright today.",
+    rewardUr: "آج آپ روشن رہے۔" },
+  { en: "Rain Day", ur: "بارش کا دن",
+    lineEn: "Blessings fall like rain.",
+    lineUr: "رحمتیں بارش کی طرح برستی ہیں۔",
+    rewardEn: "You gathered blessings today.",
+    rewardUr: "آج آپ نے رحمتیں سمیٹیں۔" },
+  { en: "Heart Day", ur: "دل کا دن",
+    lineEn: "A soft heart is a strong heart.",
+    lineUr: "نرم دل مضبوط دل ہوتا ہے۔",
+    rewardEn: "Your heart did good today.",
+    rewardUr: "آج آپ کے دل نے نیکی کی۔" }
+];
+function todaysTheme() { return MISSION_THEMES[dayOfYear(new Date()) % MISSION_THEMES.length]; }
+function todaysMissions() {
+  var doy = dayOfYear(new Date());
+  var t = doy % MISSION_THEMES.length; /* theme shifts the pool, so missions vary */
+  var qi = (doy + t) % 7, di = (doy + 2 + t) % 7, pi = (doy + 4 + t) % 7;
+  return [
+    { type: "quran", typeEn: "Quran", typeUr: "قرآن", points: 10,
+      id: "q" + qi, mission: MISSION_POOLS.quran[qi] },
+    { type: "dhikr", typeEn: "Dhikr", typeUr: "ذکر", points: 10,
+      id: "d" + di, mission: MISSION_POOLS.dhikr[di] },
+    { type: "prayer", typeEn: "Prayer & Deeds", typeUr: "نماز اور نیک کام", points: 10,
+      id: "p" + pi, mission: MISSION_POOLS.prayer[pi] }
+  ];
+}
+
+/* Prayer times + Qibla — cities with latitude, longitude and standard-time
+   UTC offset. Times are calculated offline and labelled approximate; the
+   visitor can always set their own times instead. */
+const PRAYER_CITIES = [
+  { id: "lahore", en: "Lahore", ur: "لاہور", lat: 31.52, lon: 74.36, tz: 5 },
+  { id: "karachi", en: "Karachi", ur: "کراچی", lat: 24.86, lon: 67.01, tz: 5 },
+  { id: "islamabad", en: "Islamabad", ur: "اسلام آباد", lat: 33.68, lon: 73.05, tz: 5 },
+  { id: "makkah", en: "Makkah", ur: "مکہ", lat: 21.42, lon: 39.82, tz: 3 },
+  { id: "madinah", en: "Madinah", ur: "مدینہ", lat: 24.47, lon: 39.61, tz: 3 },
+  { id: "london", en: "London", ur: "لندن", lat: 51.51, lon: -0.13, tz: 0 },
+  { id: "newyork", en: "New York", ur: "نیو یارک", lat: 40.71, lon: -74.01, tz: -5 },
+  { id: "jakarta", en: "Jakarta", ur: "جکارتہ", lat: -6.21, lon: 106.85, tz: 7 }
+];
+const PRAYER_NAMES = [
+  { id: "fajr", en: "Fajr", ur: "فجر" },
+  { id: "dhuhr", en: "Dhuhr", ur: "ظہر" },
+  { id: "asr", en: "Asr", ur: "عصر" },
+  { id: "maghrib", en: "Maghrib", ur: "مغرب" },
+  { id: "isha", en: "Isha", ur: "عشاء" }
+];
+const KAABA = { lat: 21.4225, lon: 39.8262 };

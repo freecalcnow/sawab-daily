@@ -1,16 +1,26 @@
-/* Sawab Daily service worker — cache-first, offline for counter, duas and verses. */
-var CACHE = "sawab-daily-v1";
+/* Sawab Daily service worker — cache-first, offline for every page.
+   skipWaiting + clients.claim: a new version takes over on the next load,
+   with no action from the visitor. Registration itself still happens only
+   after the visitor's first tap (see assets/app.js) — never on load. */
+var CACHE = "sawab-daily-v3";
 var FILES = [
   "./",
   "index.html",
   "dhikr.html",
   "verse.html",
   "duas.html",
+  "prayer.html",
+  "qibla.html",
+  "quest.html",
   "manifest.json",
   "assets/style.css",
   "assets/app.js",
   "assets/data.js",
+  "assets/progress.js",
   "assets/dhikr.js",
+  "assets/prayer.js",
+  "assets/qibla.js",
+  "assets/quest.js",
   "assets/icon-192.png",
   "assets/icon-512.png"
 ];
