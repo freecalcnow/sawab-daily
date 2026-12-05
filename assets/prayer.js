@@ -141,27 +141,43 @@
     renderCountdown(times);
   }
 
+  /* Live countdown: ticks every second and auto-switches to the next
+     prayer the moment the current one passes. */
   function renderCountdown(times) {
     var now = new Date();
-    var nowMin = now.getHours() * 60 + now.getMinutes();
-    var next = null, nextName = null, nextMin = null;
+    var nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    var next = null, nextSec = null;
     PRAYER_NAMES.forEach(function (p) {
-      if (next === null && times[p.id] > nowMin) { next = p; nextMin = times[p.id]; }
+      if (next === null && times[p.id] * 60 > nowSec) { next = p; nextSec = times[p.id] * 60; }
     });
+    function fmtLeft(totalSec) {
+      return {
+        h: Math.floor(totalSec / 3600),
+        m: Math.floor((totalSec % 3600) / 60),
+        s: totalSec % 60
+      };
+    }
+    function fmtEn(d) {
+      var mm = (d.m < 10 ? "0" : "") + d.m, ss = (d.s < 10 ? "0" : "") + d.s;
+      return (d.h > 0 ? d.h + "h " : "") + mm + "m " + ss + "s";
+    }
+    function fmtUr(d) {
+      return (d.h > 0 ? d.h + " گھنٹے " : "") + d.m + " منٹ " + d.s + " سیکنڈ میں";
+    }
     var el = document.getElementById("countdown");
     if (next) {
-      var diff = nextMin - nowMin;
-      var h = Math.floor(diff / 60), m = diff % 60;
-      el.textContent = t("Next: " + next.en + " in " + (h > 0 ? h + "h " : "") + m + "m",
-        "اگلی نماز: " + next.ur + " — " + (h > 0 ? h + " گھنٹے " : "") + m + " منٹ میں");
+      var d = fmtLeft(nextSec - nowSec);
+      el.textContent = lang() === "ur"
+        ? "اگلی نماز: " + next.ur + " — " + fmtUr(d)
+        : "Next: " + next.en + " in " + fmtEn(d);
     } else {
       var city = getCity();
       var tm = calcTimes(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1),
         city.lat, city.lon, city.tz);
-      var diff2 = (24 * 60 - nowMin) + tm.fajr;
-      var h2 = Math.floor(diff2 / 60), m2 = diff2 % 60;
-      el.textContent = t("Next: Fajr (tomorrow) in " + h2 + "h " + m2 + "m",
-        "اگلی نماز: فجر (کل) — " + h2 + " گھنٹے " + m2 + " منٹ میں");
+      var d2 = fmtLeft((24 * 3600 - nowSec) + tm.fajr * 60);
+      el.textContent = lang() === "ur"
+        ? "اگلی نماز: فجر (کل) — " + fmtUr(d2)
+        : "Next: Fajr (tomorrow) in " + fmtEn(d2);
     }
   }
 
@@ -207,6 +223,6 @@
       renderAll();
     });
     renderAll();
-    setInterval(function () { renderCountdown(todaysPrayerMinutes()); }, 30000);
+    setInterval(function () { renderCountdown(todaysPrayerMinutes()); }, 1000);
   });
 })();
