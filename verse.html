@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Verse — Sawab Daily</title>
+<meta name="description" content="One Quran verse a day, in Arabic with a simple English meaning and its reference.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-192.png" alt="Sawab Daily logo" width="44" height="44">
+      <span>
+        <span class="name">Sawab Daily</span><br>
+        <span class="tag" data-en="Dhikr, duas and daily sawab — for every Muslim." data-ur="ذکر، دعائیں اور روزانہ ثواب — ہر مسلمان کے لیے۔">Dhikr, duas and daily sawab — for every Muslim.</span>
+      </span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ur">اردو</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="pages">
+    <a href="index.html" data-en="Home" data-ur="ہوم">Home</a>
+    <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a>
+    <a href="verse.html" class="current" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a>
+    <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a>
+  </nav>
+
+  <h1 data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</h1>
+  <p class="lead" data-en="One verse from the Quran every day — Arabic, with a simple meaning and its reference. A new verse comes every morning." data-ur="روزانہ قرآن کی ایک آیت — عربی، آسان معنی اور حوالے کے ساتھ۔ ہر صبح ایک نئی آیت آتی ہے۔">One verse from the Quran every day — Arabic, with a simple meaning and its reference. A new verse comes every morning.</p>
+
+  <section class="card verse-today">
+    <h2 data-en="Today's Verse" data-ur="آج کی آیت">Today's Verse</h2>
+    <div id="today-verse-ar" class="arabic"></div>
+    <p id="today-verse-title" style="font-weight:800; color:var(--green); font-size:18px;"></p>
+    <p id="today-verse-meaning" class="meaning"></p>
+    <p class="ref" id="today-verse-ref"></p>
+  </section>
+
+  <h2 data-en="Past Verses" data-ur="پچھلی آیات">Past Verses</h2>
+  <div class="verse-list" id="verse-list"></div>
+
+  <p class="honest" data-en="The meanings here are simple explanations in plain words, not word-for-word translations. For exact wording, read the Arabic." data-ur="یہاں معنی آسان الفاظ میں سمجھائے گئے ہیں، لفظ بہ لفظ ترجمہ نہیں۔ اصل الفاظ کے لیے عربی پڑھیں۔">The meanings here are simple explanations in plain words, not word-for-word translations. For exact wording, read the Arabic.</p>
+
+  <footer class="site">
+    <p><a href="index.html" data-en="Home" data-ur="ہوم">Home</a> · <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a> · <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a></p>
+  </footer>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  window.renderDynamic = function () {
+    var L = window.SawabDaily.lang();
+    var v = todaysVerse();
+    document.getElementById("today-verse-ar").textContent = v.ar;
+    document.getElementById("today-verse-title").textContent = (L === "ur" ? v.titleUr : v.title);
+    document.getElementById("today-verse-meaning").textContent = (L === "ur" ? v.ur : v.en);
+    document.getElementById("today-verse-ref").textContent = v.ref;
+    var list = document.getElementById("verse-list");
+    list.innerHTML = "";
+    VERSES.forEach(function (verse) {
+      if (verse.ref === v.ref) return;
+      var card = document.createElement("section");
+      card.className = "card";
+      var ar = document.createElement("div");
+      ar.className = "arabic";
+      ar.textContent = verse.ar;
+      var ti = document.createElement("p");
+      ti.style.cssText = "font-weight:800; color:var(--green); font-size:17px;";
+      ti.textContent = (L === "ur" ? verse.titleUr : verse.title);
+      var me = document.createElement("p");
+      me.className = "meaning";
+      me.textContent = (L === "ur" ? verse.ur : verse.en);
+      var rf = document.createElement("p");
+      rf.className = "ref";
+      rf.textContent = verse.ref;
+      card.appendChild(ar); card.appendChild(ti); card.appendChild(me); card.appendChild(rf);
+      list.appendChild(card);
+    });
+  };
+</script>
+</body>
+</html>

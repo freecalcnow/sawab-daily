@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhikr Counter — Sawab Daily</title>
+<meta name="description" content="Tap to count your dhikr. SubhanAllah, Alhamdulillah, Allahu Akbar, Astaghfirullah, La ilaha illallah, Salawat — target 100.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-192.png" alt="Sawab Daily logo" width="44" height="44">
+      <span>
+        <span class="name">Sawab Daily</span><br>
+        <span class="tag" data-en="Dhikr, duas and daily sawab — for every Muslim." data-ur="ذکر، دعائیں اور روزانہ ثواب — ہر مسلمان کے لیے۔">Dhikr, duas and daily sawab — for every Muslim.</span>
+      </span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ur">اردو</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="pages">
+    <a href="index.html" data-en="Home" data-ur="ہوم">Home</a>
+    <a href="dhikr.html" class="current" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a>
+    <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a>
+    <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a>
+  </nav>
+
+  <h1 data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</h1>
+  <p class="lead" data-en="Pick a dhikr, then tap the big button. Target: 100. Your count saves on your own phone — nothing is sent to any server." data-ur="ایک ذکر منتخب کریں، پھر بڑا بٹن دبائیں۔ ہدف: 100۔ آپ کی گنتی آپ کے اپنے فون پر محفوظ ہوتی ہے — کچھ بھی کسی سرور کو نہیں بھیجا جاتا۔">Pick a dhikr, then tap the big button. Target: 100. Your count saves on your own phone — nothing is sent to any server.</p>
+
+  <div class="preset-grid" id="preset-grid"></div>
+
+  <div class="count-display">
+    <span class="num" id="count-num">0</span>
+    <span class="of" id="count-of">/ 100</span>
+  </div>
+  <div class="progress"><div class="fill" id="progress-fill"></div></div>
+
+  <button type="button" class="tap-btn" id="tap-btn">
+    <span data-en="TAP TO COUNT" data-ur="گنتی کے لیے دبائیں">TAP TO COUNT</span>
+    <span class="arabic tap-arabic" id="tap-arabic">سُبْحَانَ اللهِ</span>
+    <span id="tap-name">SubhanAllah</span>
+  </button>
+
+  <p class="complete hidden" id="complete-msg"></p>
+  <p style="text-align:center;"><button type="button" class="small-btn" id="reset-btn" data-en="Reset this count" data-ur="یہ گنتی صفر کریں">Reset this count</button></p>
+
+  <div class="stats">
+    <div class="stat"><div class="v" id="today-total">0</div><div class="l" data-en="Today's Total" data-ur="آج کا کل">Today's Total</div></div>
+    <div class="stat"><div class="v" id="streak-num">0</div><div class="l" data-en="Day Streak" data-ur="دن کی سٹریک">Day Streak</div></div>
+  </div>
+
+  <section class="card">
+    <h3 data-en="Did you know?" data-ur="کیا آپ جانتے ہیں؟">Did you know?</h3>
+    <p class="meaning" data-en="The Prophet ﷺ said: whoever says “SubhanAllah wa bihamdihi” 100 times a day, his sins are forgiven, even if they are as much as the foam of the sea." data-ur="نبی ﷺ نے فرمایا: جو شخص دن میں 100 بار “سبحان اللہ وبحمدہ” کہے، اس کے گناہ معاف کر دیے جاتے ہیں، چاہے وہ سمندر کی جھاگ کے برابر ہی کیوں نہ ہوں۔">The Prophet ﷺ said: whoever says “SubhanAllah wa bihamdihi” 100 times a day, his sins are forgiven, even if they are as much as the foam of the sea.</p>
+    <p class="ref">Sahih al-Bukhari 6405</p>
+    <p class="meaning" data-en="The four phrases — SubhanAllah, Alhamdulillah, La ilaha illallah, Allahu Akbar — are the most beloved words to Allah." data-ur="چار کلمے — سبحان اللہ، الحمد للہ، لا الہ الا اللہ، اللہ اکبر — اللہ کو سب سے زیادہ پسندیدہ ہیں۔">The four phrases — SubhanAllah, Alhamdulillah, La ilaha illallah, Allahu Akbar — are the most beloved words to Allah.</p>
+    <p class="ref">Sahih Muslim 2695</p>
+  </section>
+
+  <p class="honest" data-en="Points and streaks are app progress only. Only Allah knows real sawab." data-ur="پوائنٹس اور سٹریک صرف ایپ کی پیش رفت ہیں۔ اصل ثواب صرف اللہ جانتا ہے۔">Points and streaks are app progress only. Only Allah knows real sawab.</p>
+
+  <footer class="site">
+    <p><a href="index.html" data-en="Home" data-ur="ہوم">Home</a> · <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a> · <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a></p>
+  </footer>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/dhikr.js"></script>
+</body>
+</html>

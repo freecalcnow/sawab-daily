@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sawab Daily — Dhikr, Duas and Daily Sawab</title>
+<meta name="description" content="Sawab Daily — dhikr counter, daily Quran verse, duas and one good deed a day. Free, no ads, for every Muslim.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-192.png" alt="Sawab Daily logo" width="44" height="44">
+      <span>
+        <span class="name">Sawab Daily</span><br>
+        <span class="tag" data-en="Dhikr, duas and daily sawab — for every Muslim." data-ur="ذکر، دعائیں اور روزانہ ثواب — ہر مسلمان کے لیے۔">Dhikr, duas and daily sawab — for every Muslim.</span>
+      </span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ur">اردو</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="pages">
+    <a href="index.html" class="current" data-en="Home" data-ur="ہوم">Home</a>
+    <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a>
+    <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a>
+    <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a>
+  </nav>
+
+  <div class="hero">
+    <h1 data-en="One day. One dhikr. One good deed." data-ur="ایک دن۔ ایک ذکر۔ ایک نیک کام۔">One day. One dhikr. One good deed.</h1>
+    <p class="lead" data-en="Say dhikr 100 times, read one verse, learn one dua, and do one good deed — every day. Free, no ads, no account needed." data-ur="روزانہ 100 بار ذکر کہیں، ایک آیت پڑھیں، ایک دعا سیکھیں، اور ایک نیک کام کریں۔ مفت، بغیر اشتہارات، بغیر اکاؤنٹ۔">Say dhikr 100 times, read one verse, learn one dua, and do one good deed — every day. Free, no ads, no account needed.</p>
+  </div>
+
+  <section class="card">
+    <h2 data-en="Today's Dhikr — 100 times" data-ur="آج کا ذکر — 100 بار">Today's Dhikr — 100 times</h2>
+    <div class="hero">
+      <div class="arabic big-arabic">سُبْحَانَ اللهِ</div>
+      <div class="today-dhikr">SubhanAllah — <span data-en="Glory be to Allah." data-ur="اللہ پاک ہے۔">Glory be to Allah.</span></div>
+    </div>
+    <div class="btn-row">
+      <a class="btn block" href="dhikr.html" data-en="Start Counting" data-ur="گنتی شروع کریں">Start Counting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-en="Today's Verse" data-ur="آج کی آیت">Today's Verse</h2>
+    <div id="home-verse-ar" class="arabic"></div>
+    <p id="home-verse-meaning" class="meaning"></p>
+    <p class="ref" id="home-verse-ref"></p>
+    <div class="btn-row">
+      <a class="btn block" href="verse.html" data-en="Read the Verse" data-ur="آیت پڑھیں">Read the Verse</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-en="Today's Good Deed" data-ur="آج کا نیک کام">Today's Good Deed</h2>
+    <p id="home-deed" class="meaning" style="font-size:18px;"></p>
+    <div class="btn-row">
+      <a class="btn block" href="duas.html" data-en="See All Duas" data-ur="تمام دعائیں دیکھیں">See All Duas</a>
+    </div>
+  </section>
+
+  <p class="honest" data-en="Points and streaks are app progress only. Only Allah knows real sawab." data-ur="پوائنٹس اور سٹریک صرف ایپ کی پیش رفت ہیں۔ اصل ثواب صرف اللہ جانتا ہے۔">Points and streaks are app progress only. Only Allah knows real sawab.</p>
+
+  <footer class="site">
+    <p data-en="Sawab Daily — 100% original content. Every Quran verse and hadith is shown with its reference." data-ur="ثواب ڈیلی — 100٪ اصل مواد۔ ہر قرآنی آیت اور حدیث اپنے حوالے کے ساتھ دی گئی ہے۔">Sawab Daily — 100% original content. Every Quran verse and hadith is shown with its reference.</p>
+    <p><a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a> · <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a> · <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a></p>
+  </footer>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  window.renderDynamic = function () {
+    var L = window.SawabDaily.lang();
+    var v = todaysVerse();
+    var d = todaysDeed();
+    document.getElementById("home-verse-ar").textContent = v.ar;
+    document.getElementById("home-verse-meaning").textContent = (L === "ur" ? v.ur : v.en);
+    document.getElementById("home-verse-ref").textContent = v.ref + " — " + (L === "ur" ? v.titleUr : v.title);
+    document.getElementById("home-deed").textContent = (L === "ur" ? d.ur : d.en);
+  };
+</script>
+</body>
+</html>

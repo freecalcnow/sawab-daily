@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duas — Sawab Daily</title>
+<meta name="description" content="Morning duas, evening duas, after-prayer duas and sleep duas — Arabic, transliteration, simple meaning and reference.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-192.png" alt="Sawab Daily logo" width="44" height="44">
+      <span>
+        <span class="name">Sawab Daily</span><br>
+        <span class="tag" data-en="Dhikr, duas and daily sawab — for every Muslim." data-ur="ذکر، دعائیں اور روزانہ ثواب — ہر مسلمان کے لیے۔">Dhikr, duas and daily sawab — for every Muslim.</span>
+      </span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ur">اردو</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="pages">
+    <a href="index.html" data-en="Home" data-ur="ہوم">Home</a>
+    <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a>
+    <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a>
+    <a href="duas.html" class="current" data-en="Duas" data-ur="دعائیں">Duas</a>
+  </nav>
+
+  <h1 data-en="Duas" data-ur="دعائیں">Duas</h1>
+  <p class="lead" data-en="Morning, evening, after prayer, before sleep — and for the moments in between. Each dua is in Arabic, with a simple meaning, when to say it, and its reference." data-ur="صبح، شام، نماز کے بعد، سونے سے پہلے — اور درمیان کے لمحوں کے لیے۔ ہر دعا عربی میں ہے، آسان معنی، کہنے کا وقت اور حوالے کے ساتھ۔">Morning, evening, after prayer, before sleep — and for the moments in between. Each dua is in Arabic, with a simple meaning, when to say it, and its reference.</p>
+
+  <div class="filter-row" id="filter-row">
+    <button type="button" data-cat="all" class="active" data-en="All" data-ur="تمام">All</button>
+    <button type="button" data-cat="morning" data-en="Morning" data-ur="صبح">Morning</button>
+    <button type="button" data-cat="evening" data-en="Evening" data-ur="شام">Evening</button>
+    <button type="button" data-cat="prayer" data-en="After Prayer" data-ur="نماز کے بعد">After Prayer</button>
+    <button type="button" data-cat="sleep" data-en="Sleep" data-ur="نیند">Sleep</button>
+    <button type="button" data-cat="daily" data-en="Daily Life" data-ur="روزمرہ">Daily Life</button>
+  </div>
+
+  <div id="dua-list"></div>
+
+  <footer class="site">
+    <p><a href="index.html" data-en="Home" data-ur="ہوم">Home</a> · <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a> · <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a></p>
+  </footer>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  var activeCat = "all";
+  function renderDuas() {
+    var L = window.SawabDaily.lang();
+    var list = document.getElementById("dua-list");
+    list.innerHTML = "";
+    DUAS.forEach(function (d) {
+      if (activeCat !== "all" && d.cat !== activeCat) return;
+      var card = document.createElement("section");
+      card.className = "card dua-card";
+      var ti = document.createElement("h3");
+      ti.textContent = (L === "ur" ? d.titleUr : d.title);
+      var ar = document.createElement("div");
+      ar.className = "arabic";
+      ar.textContent = d.ar;
+      var tr = document.createElement("p");
+      tr.className = "translit";
+      tr.textContent = d.translit;
+      var me = document.createElement("p");
+      me.className = "meaning";
+      me.textContent = (L === "ur" ? d.ur : d.en);
+      var wh = document.createElement("span");
+      wh.className = "when";
+      wh.textContent = (L === "ur" ? d.whenUr : d.when);
+      var rf = document.createElement("p");
+      rf.className = "ref";
+      rf.style.marginTop = "8px";
+      rf.textContent = d.ref;
+      card.appendChild(ti); card.appendChild(ar); card.appendChild(tr);
+      card.appendChild(me); card.appendChild(wh); card.appendChild(rf);
+      list.appendChild(card);
+    });
+  }
+  window.renderDynamic = renderDuas;
+  document.addEventListener("DOMContentLoaded", function () {
+    var btns = document.querySelectorAll("#filter-row button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        activeCat = this.getAttribute("data-cat");
+        for (var j = 0; j < btns.length; j++) btns[j].classList.toggle("active", btns[j] === this);
+        renderDuas();
+      });
+    }
+  });
+</script>
+</body>
+</html>
