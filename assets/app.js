@@ -48,8 +48,23 @@
       });
     }
     applyLang();
+    /* Offline support (service worker) is registered only AFTER the user
+       first taps or presses a key on the page — never on load. Some phone
+       browsers show their own notification-permission prompt when a service
+       worker registers, so registering on load made a "Permission Prompt"
+       dialog pop up before the user did anything. There is no notification
+       feature on this site, so notification permission is never requested. */
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js").catch(function () { /* offline support optional */ });
+      var swRegistered = false;
+      var registerSW = function () {
+        if (swRegistered) return;
+        swRegistered = true;
+        document.removeEventListener("pointerdown", registerSW);
+        document.removeEventListener("keydown", registerSW);
+        navigator.serviceWorker.register("sw.js").catch(function () { /* offline support optional */ });
+      };
+      document.addEventListener("pointerdown", registerSW);
+      document.addEventListener("keydown", registerSW);
     }
   });
 })();
