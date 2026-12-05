@@ -112,7 +112,6 @@
       tm.textContent = fmtMin(times[p.id]);
       var ck = document.createElement("span");
       ck.className = "prayer-check";
-      ck.textContent = isDone ? "✓" : "";
       row.appendChild(nm); row.appendChild(tm); row.appendChild(ck);
       var toggle = function () {
         var doneNow = window.SDProgress.togglePrayer(p.id);

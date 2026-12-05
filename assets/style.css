@@ -162,9 +162,18 @@ footer.site a { color: var(--green); font-weight: 700; }
 .mission-check {
   flex-shrink: 0; width: 28px; height: 28px; margin-top: 2px;
   border: 2px solid var(--gold); border-radius: 8px; background: #fff;
-  color: var(--green); font-size: 17px; font-weight: 800; line-height: 24px; text-align: center;
+  position: relative;
 }
-.mission-row.done .mission-check { background: var(--gold); color: var(--green); }
+.mission-row.done .mission-check { background: var(--gold); }
+/* check mark drawn with CSS only — no emoji, no special character */
+.mission-row.done .mission-check::after,
+.prayer-row.done .prayer-check::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 6px; height: 12px;
+  border-right: 3px solid var(--green); border-bottom: 3px solid var(--green);
+  transform: translate(-50%, -60%) rotate(45deg);
+}
+.prayer-check { position: relative; }
 .mission-text { flex: 1; font-size: 16.5px; font-weight: 700; color: var(--ink); }
 .mission-row.done .mission-text { text-decoration: line-through; color: var(--muted); }
 .mission-meta { font-size: 13px; color: var(--muted); font-weight: 700; margin-top: 2px; }
