@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watch &amp; Recite — Sawab Daily</title>
+<meta name="description" content="Say La ilaha illallah 7 times and watch a dry desert turn green — then learn the 99 Names of Allah, one by one.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-192.png" alt="Sawab Daily logo" width="44" height="44">
+      <span>
+        <span class="name">Sawab Daily</span><br>
+        <span class="tag" data-en="Dhikr, duas and daily sawab — for every Muslim." data-ur="ذکر، دعائیں اور روزانہ ثواب — ہر مسلمان کے لیے۔">Dhikr, duas and daily sawab — for every Muslim.</span><br>
+        <span class="adfree" data-en="100% ad-free" data-ur="100٪ بغیر اشتہارات">100% ad-free</span>
+      </span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ur">اردو</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="pages">
+    <a href="index.html" data-en="Home" data-ur="ہوم">Home</a>
+    <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a>
+    <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a>
+    <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a>
+    <a href="prayer.html" data-en="Prayer Tracker" data-ur="نماز ٹریکر">Prayer Tracker</a>
+    <a href="qibla.html" data-en="Qibla Compass" data-ur="قبلہ کمپاس">Qibla Compass</a>
+    <a href="quest.html" data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</a>
+    <a href="reminders.html" data-en="Daily Reminders" data-ur="روزانہ یاد دہانی">Daily Reminders</a>
+    <a href="recite.html" class="current" data-en="Watch &amp; Recite" data-ur="دیکھیں اور پڑھیں">Watch &amp; Recite</a>
+  </nav>
+
+  <h1 data-en="Watch &amp; Recite" data-ur="دیکھیں اور پڑھیں">Watch &amp; Recite</h1>
+  <p class="lead" data-en="Two things to watch and say: a desert that turns green as you recite, and the 99 Names of Allah, one by one. Everything here is original — made for this site, with every verse and hadith in full." data-ur="دیکھنے اور کہنے کی دو چیزیں: ایک صحرا جو آپ کے ذکر سے سبز ہوتا ہے، اور اللہ کے 99 نام، ایک ایک کر کے۔ یہ سب کچھ اس ویب سائٹ کے لیے بنایا گیا ہے، ہر آیت اور حدیث مکمل طور پر۔">Two things to watch and say: a desert that turns green as you recite, and the 99 Names of Allah, one by one. Everything here is original — made for this site, with every verse and hadith in full.</p>
+
+  <!-- Desert to Garden -->
+  <section class="card">
+    <h2 data-en="Desert to Garden" data-ur="صحرا سے باغ">Desert to Garden</h2>
+    <p class="lead" data-en="Say La ilaha illallah 7 times and watch the dry desert turn green — one recitation, one change. The number 7 is only the practice count for this garden. No special reward is promised for any number." data-ur="لا الہ الا اللہ 7 بار کہیں اور خشک صحرا کو سبز ہوتے دیکھیں — ایک بار کہنا، ایک تبدیلی۔ نمبر 7 صرف اس باغ کے لیے ہے۔ کسی بھی تعداد کے لیے کوئی خاص ثواب کا وعدہ نہیں۔">Say La ilaha illallah 7 times and watch the dry desert turn green — one recitation, one change. The number 7 is only the practice count for this garden. No special reward is promised for any number.</p>
+    <div class="recite">
+      <div class="arabic">لَا إِلَهَ إِلَّا اللهُ</div>
+      <div class="translit">La ilaha illallah</div>
+      <div class="meaning" data-en="There is no god but Allah." data-ur="اللہ کے سوا کوئی معبود نہیں۔">There is no god but Allah.</div>
+      <div class="ref" data-en="Jami' at-Tirmidhi 3383 (Hasan) — the best remembrance" data-ur="جامع ترمذی 3383 (حسن) — بہترین ذکر">Jami' at-Tirmidhi 3383 (Hasan) — the best remembrance</div>
+    </div>
+    <canvas id="desert-canvas" class="garden-canvas" width="600" height="300" role="img" aria-label="A desert that turns green as you recite"></canvas>
+    <p class="stage-line" id="desert-line"></p>
+    <div class="count-display"><span class="num" id="desert-count">0</span><span class="of"> / 7</span></div>
+    <div class="progress"><div class="fill" id="desert-fill"></div></div>
+    <div class="milestone" id="desert-done" data-en="The desert has turned green. Alhamdulillah!" data-ur="صحرا سبز ہو گیا۔ الحمد للہ!">The desert has turned green. Alhamdulillah!</div>
+    <button type="button" class="tap-btn" id="desert-tap"><span data-en="TAP TO RECITE" data-ur="پڑھنے کے لیے دبائیں">TAP TO RECITE</span><span class="tap-arabic">لَا إِلَهَ إِلَّا اللهُ</span></button>
+    <div style="text-align:center; margin-top:8px;">
+      <button type="button" class="small-btn hidden" id="desert-again" data-en="Grow the garden again" data-ur="باغ دوبارہ اگائیں">Grow the garden again</button>
+    </div>
+  </section>
+
+  <!-- 99 Names -->
+  <section class="card">
+    <h2 data-en="The 99 Names of Allah" data-ur="اللہ کے 99 نام">The 99 Names of Allah</h2>
+    <p class="lead" data-en="Learn one name at a time. Tap to reveal its meaning, then tap 'I learned this name' — the next name comes, and your progress saves on your phone." data-ur="ایک وقت میں ایک نام سیکھیں۔ معنی دیکھنے کے لیے دبائیں، پھر 'میں نے یہ نام سیکھ لیا' دبائیں — اگلا نام آئے گا، اور آپ کی پیش رفت آپ کے فون پر محفوظ ہوگی۔">Learn one name at a time. Tap to reveal its meaning, then tap "I learned this name" — the next name comes, and your progress saves on your phone.</p>
+    <div class="recite">
+      <div class="arabic">إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا مِائَةً إِلَّا وَاحِدًا، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ</div>
+      <div class="meaning" data-en="Allah has ninety-nine Names, one hundred less one; and he who memorized them all by heart will enter Paradise." data-ur="اللہ کے ننانوے نام ہیں، سو میں سے ایک کم؛ اور جس نے ان سب کو حفظ کر لیا وہ جنت میں داخل ہوگا۔">Allah has ninety-nine Names, one hundred less one; and he who memorized them all by heart will enter Paradise.</div>
+      <div class="ref" data-en="Sahih al-Bukhari 7392 and Sahih Muslim 2677" data-ur="صحیح بخاری 7392 اور صحیح مسلم 2677">Sahih al-Bukhari 7392 and Sahih Muslim 2677</div>
+    </div>
+    <div class="recite" style="margin-top:14px;">
+      <div class="arabic">وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا ۖ وَذَرُوا الَّذِينَ يُلْحِدُونَ فِي أَسْمَائِهِ ۚ سَيُجْزَوْنَ مَا كَانُوا يَعْمَلُونَ</div>
+      <div class="meaning" data-en="And to Allah belong the best names, so invoke Him by them. And leave [the company of] those who practice deviation concerning His names. They will be recompensed for what they have been doing." data-ur="اور اللہ کے اچھے نام ہیں، پس اسے انہی ناموں سے پکارو۔ اور ان لوگوں کو چھوڑ دو جو اس کے ناموں میں کجی کرتے ہیں۔ انہیں ان کے اعمال کا بدلہ دیا جائے گا۔">And to Allah belong the best names, so invoke Him by them. And leave [the company of] those who practice deviation concerning His names. They will be recompensed for what they have been doing.</div>
+      <div class="ref" data-en="Surah Al-A'raf 7:180" data-ur="سورۃ الاعراف 7:180">Surah Al-A'raf 7:180</div>
+    </div>
+    <p class="note" data-en="Honest note: the list of names below is the one narrated in Jami' at-Tirmidhi 3507. Imam at-Tirmidhi himself graded that narration 'gharib' — the list comes through one chain. The promise itself, that whoever memorizes the names enters Paradise, is in Sahih al-Bukhari and Sahih Muslim, as above. In this list the name Al-Majid appears twice, because the two Arabic words are different: Al-Majīd (the Glorious) and Al-Mājid (the Illustrious). Both are kept, as narrated." data-ur="ایماندارانہ نوٹ: نیچے ناموں کی فہرست وہی ہے جو جامع ترمذی 3507 میں روایت ہوئی ہے۔ امام ترمذی نے خود اس روایت کو 'غریب' کہا ہے — فہرست ایک سند سے آئی ہے۔ وعدہ خود، کہ جو نام حفظ کرے وہ جنت میں جائے گا، صحیح بخاری اور صحیح مسلم میں ہے، جیسا کہ اوپر دیا گیا ہے۔ اس فہرست میں المجید دو بار آیا ہے، کیونکہ دو عربی الفاظ مختلف ہیں: المجید (عظیم الشان) اور الماجد (بزرگی والا)۔ دونوں رکھے گئے ہیں، جیسا کہ روایت میں ہے۔">Honest note: the list of names below is the one narrated in Jami' at-Tirmidhi 3507. Imam at-Tirmidhi himself graded that narration "gharib" — the list comes through one chain. The promise itself, that whoever memorizes the names enters Paradise, is in Sahih al-Bukhari and Sahih Muslim, as above. In this list the name Al-Majid appears twice, because the two Arabic words are different: Al-Majīd (the Glorious) and Al-Mājid (the Illustrious). Both are kept, as narrated.</p>
+
+    <div class="count-display"><span class="num" id="names-count">0</span><span class="of"> / 99 learned</span></div>
+    <div class="progress"><div class="fill" id="names-fill"></div></div>
+    <p class="mission-progress-label" id="names-label" style="text-align:center;">0 / 99 learned</p>
+
+    <div id="name-card" class="recite card" style="margin:14px 0; background:var(--green-soft);">
+      <p class="ref" id="name-num">1 / 99</p>
+      <div class="arabic" id="name-ar" style="font-size:2em;"></div>
+      <div class="translit" id="name-tr" style="font-size:18px; font-weight:700; color:var(--green);"></div>
+      <div class="meaning" id="name-en"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn block" id="name-reveal" data-en="Reveal the meaning" data-ur="معنی دیکھیں">Reveal the meaning</button>
+      <button type="button" class="btn block gold hidden" id="name-learned" data-en="I learned this name" data-ur="میں نے یہ نام سیکھ لیا">I learned this name</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn block" id="name-skip" data-en="Skip this name" data-ur="یہ نام چھوڑ دیں">Skip this name</button>
+    </div>
+
+    <h2 data-en="All 99 Names" data-ur="تمام 99 نام" style="margin-top:26px;">All 99 Names</h2>
+    <p class="lead" data-en="Tap any name to learn it. Gold names are the ones you have learned." data-ur="کسی بھی نام پر دبائیں اور سیکھیں۔ سنہرے نام وہ ہیں جو آپ سیکھ چکے ہیں۔">Tap any name to learn it. Gold names are the ones you have learned.</p>
+    <div class="names-grid" id="names-grid"></div>
+    <div style="text-align:center; margin-top:12px;">
+      <button type="button" class="small-btn" id="names-reset" data-en="Start over" data-ur="دوبارہ شروع کریں">Start over</button>
+    </div>
+  </section>
+
+  <p class="honest" data-en="Points and streaks are app progress only. Only Allah knows real sawab." data-ur="پوائنٹس اور سٹریک صرف ایپ کی پیش رفت ہیں۔ اصل ثواب صرف اللہ جانتا ہے۔">Points and streaks are app progress only. Only Allah knows real sawab.</p>
+
+  <footer class="site">
+    <p><a href="index.html" data-en="Home" data-ur="ہوم">Home</a> · <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a> · <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a> · <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a> · <a href="prayer.html" data-en="Prayer Tracker" data-ur="نماز ٹریکر">Prayer Tracker</a> · <a href="qibla.html" data-en="Qibla Compass" data-ur="قبلہ کمپاس">Qibla Compass</a> · <a href="quest.html" data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</a> · <a href="reminders.html" data-en="Daily Reminders" data-ur="روزانہ یاد دہانی">Daily Reminders</a> · <a href="recite.html" data-en="Watch &amp; Recite" data-ur="دیکھیں اور پڑھیں">Watch &amp; Recite</a></p>
+  </footer>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/progress.js"></script>
+<script src="assets/names.js"></script>
+<script src="assets/recite.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

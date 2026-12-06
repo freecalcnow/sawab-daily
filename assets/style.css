@@ -172,8 +172,7 @@ footer.site a { color: var(--green); font-weight: 700; }
 
 /* Daily themes — the header takes the day's colours, so the theme is
    visible at a glance on every page. Text stays white on a dark green
-   base, so contrast never suffers. */
-body.theme-water header.site { background: linear-gradient(160deg, #0b3d2e 30%, #14506e); }
+   base, so contrast never suffers. */body.theme-water header.site { background: linear-gradient(160deg, #0b3d2e 30%, #14506e); }
 body.theme-light header.site { background: linear-gradient(160deg, #0b3d2e 30%, #8a6d00); }
 body.theme-mountain header.site { background: linear-gradient(160deg, #0b3d2e 30%, #1d4a34); }
 body.theme-garden header.site { background: linear-gradient(160deg, #0b3d2e 30%, #2e5b34); }
@@ -354,3 +353,45 @@ body.theme-heart header.site { background: linear-gradient(160deg, #0b3d2e 30%, 
   border-radius: 50%; background: var(--green);
 }
 .bearing-big { font-size: 48px; font-weight: 800; color: var(--green); line-height: 1.1; }
+
+/* Watch & Recite — Desert to Garden canvas + 99 Names. */
+.garden-canvas {
+  width: 100%; height: auto; display: block;
+  border-radius: 12px; margin-top: 10px;
+  border: 1.5px solid var(--line);
+}
+.stage-line {
+  text-align: center; font-weight: 800; color: var(--green);
+  margin-top: 10px; font-size: 16.5px;
+}
+.names-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  margin-top: 10px;
+}
+.name-tile {
+  position: relative; border: 1.5px solid var(--line); background: var(--card);
+  border-radius: 12px; padding: 9px 4px 8px; cursor: pointer;
+  text-align: center; color: var(--green); font-family: inherit;
+}
+.name-tile .num {
+  display: block; font-size: 12px; font-weight: 800; color: var(--muted);
+}
+.name-tile .arabic {
+  display: block; font-size: 1.3em; line-height: 1.7; color: var(--green);
+}
+.name-tile.current { border-color: var(--green); box-shadow: 0 0 0 2px var(--green) inset; }
+.name-tile.learned { background: #fff8e1; border-color: var(--gold); }
+.name-tile .tick { display: none; position: absolute; top: 5px; right: 6px; width: 14px; height: 14px; }
+.name-tile.learned .tick { display: block; }
+/* gold check drawn with CSS only — no emoji, no special character */
+.name-tile.learned .tick::after {
+  content: ""; position: absolute; left: 4px; top: 1px;
+  width: 4px; height: 8px;
+  border-right: 2.5px solid var(--green); border-bottom: 2.5px solid var(--green);
+  transform: rotate(45deg);
+}
+#name-card .arabic { font-size: 2em; line-height: 1.8; }
+#name-tr { font-size: 18px; font-weight: 700; color: var(--green); font-style: italic; margin-top: 4px; }
+@media (min-width: 560px) {
+  .names-grid { grid-template-columns: repeat(4, 1fr); }
+}

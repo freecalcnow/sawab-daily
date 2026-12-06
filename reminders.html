@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Reminders — Sawab Daily</title>
+<meta name="description" content="A new Islamic reminder every day — a short reflection with a Quran verse or hadith, in full, with its reference.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-192.png" alt="Sawab Daily logo" width="44" height="44">
+      <span>
+        <span class="name">Sawab Daily</span><br>
+        <span class="tag" data-en="Dhikr, duas and daily sawab — for every Muslim." data-ur="ذکر، دعائیں اور روزانہ ثواب — ہر مسلمان کے لیے۔">Dhikr, duas and daily sawab — for every Muslim.</span><br>
+        <span class="adfree" data-en="100% ad-free" data-ur="100٪ بغیر اشتہارات">100% ad-free</span>
+      </span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ur">اردو</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="pages">
+    <a href="index.html" data-en="Home" data-ur="ہوم">Home</a>
+    <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a>
+    <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a>
+    <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a>
+    <a href="prayer.html" data-en="Prayer Tracker" data-ur="نماز ٹریکر">Prayer Tracker</a>
+    <a href="qibla.html" data-en="Qibla Compass" data-ur="قبلہ کمپاس">Qibla Compass</a>
+    <a href="quest.html" data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</a>
+    <a href="reminders.html" class="current" data-en="Daily Reminders" data-ur="روزانہ یاد دہانی">Daily Reminders</a>
+    <a href="recite.html" data-en="Watch &amp; Recite" data-ur="دیکھیں اور پڑھیں">Watch &amp; Recite</a>
+  </nav>
+
+  <h1 data-en="Daily Reminders" data-ur="روزانہ یاد دہانی">Daily Reminders</h1>
+  <p class="lead" data-en="One reminder every day — a short reflection from the heart, with a Quran verse or hadith in full, and its reference. A new reminder comes every morning. Grow in Deen, one day at a time." data-ur="ہر دن ایک یاد دہانی — دل سے ایک مختصر سوچ، قرآن کی آیت یا حدیث مکمل طور پر، اور اس کا حوالہ۔ ہر صبح ایک نئی یاد دہانی آتی ہے۔ ایک دن میں ایک قدم، دین میں بڑھیں۔">One reminder every day — a short reflection from the heart, with a Quran verse or hadith in full, and its reference. A new reminder comes every morning. Grow in Deen, one day at a time.</p>
+
+  <section class="card verse-today">
+    <h2 data-en="Today's Reminder" data-ur="آج کی یاد دہانی">Today's Reminder</h2>
+    <p id="today-reminder-title" style="font-weight:800; color:var(--green); font-size:19px;"></p>
+    <p id="today-reminder-reflection" class="meaning"></p>
+    <div id="today-reminder-ar" class="arabic"></div>
+    <p id="today-reminder-meaning" class="meaning"></p>
+    <p class="ref" id="today-reminder-ref"></p>
+  </section>
+
+  <h2 data-en="All Reminders" data-ur="تمام یاد دہانیاں">All Reminders</h2>
+  <div class="verse-list" id="reminder-list"></div>
+
+  <p class="honest" data-en="The meanings here are simple explanations in plain words, not word-for-word translations. For exact wording, read the Arabic. Every verse and hadith is shown in full, with its reference." data-ur="یہاں معنی آسان الفاظ میں سمجھائے گئے ہیں، لفظ بہ لفظ ترجمہ نہیں۔ اصل الفاظ کے لیے عربی پڑھیں۔ ہر آیت اور حدیث مکمل طور پر اپنے حوالے کے ساتھ دی گئی ہے۔">The meanings here are simple explanations in plain words, not word-for-word translations. For exact wording, read the Arabic. Every verse and hadith is shown in full, with its reference.</p>
+
+  <footer class="site">
+    <p><a href="index.html" data-en="Home" data-ur="ہوم">Home</a> · <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a> · <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a> · <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a> · <a href="prayer.html" data-en="Prayer Tracker" data-ur="نماز ٹریکر">Prayer Tracker</a> · <a href="qibla.html" data-en="Qibla Compass" data-ur="قبلہ کمپاس">Qibla Compass</a> · <a href="quest.html" data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</a> · <a href="reminders.html" data-en="Daily Reminders" data-ur="روزانہ یاد دہانی">Daily Reminders</a> · <a href="recite.html" data-en="Watch &amp; Recite" data-ur="دیکھیں اور پڑھیں">Watch &amp; Recite</a></p>
+  </footer>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/reminders.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  function reminderCard(r) {
+    var L = window.SawabDaily.lang();
+    var card = document.createElement("section");
+    card.className = "card";
+    var ti = document.createElement("p");
+    ti.style.cssText = "font-weight:800; color:var(--green); font-size:18px;";
+    ti.textContent = (L === "ur" ? r.titleUr : r.title);
+    var rf = document.createElement("p");
+    rf.className = "meaning";
+    rf.textContent = (L === "ur" ? r.reflectionUr : r.reflection);
+    var ar = document.createElement("div");
+    ar.className = "arabic";
+    ar.textContent = r.ar;
+    var me = document.createElement("p");
+    me.className = "meaning";
+    me.textContent = (L === "ur" ? r.ur : r.en);
+    var ref = document.createElement("p");
+    ref.className = "ref";
+    ref.textContent = r.ref;
+    card.appendChild(ti); card.appendChild(rf); card.appendChild(ar);
+    card.appendChild(me); card.appendChild(ref);
+    return card;
+  }
+  window.renderDynamic = function () {
+    var L = window.SawabDaily.lang();
+    var r = todaysReminder();
+    document.getElementById("today-reminder-title").textContent = (L === "ur" ? r.titleUr : r.title);
+    document.getElementById("today-reminder-reflection").textContent = (L === "ur" ? r.reflectionUr : r.reflection);
+    document.getElementById("today-reminder-ar").textContent = r.ar;
+    document.getElementById("today-reminder-meaning").textContent = (L === "ur" ? r.ur : r.en);
+    document.getElementById("today-reminder-ref").textContent = r.ref;
+    var list = document.getElementById("reminder-list");
+    list.innerHTML = "";
+    REMINDERS.forEach(function (item) {
+      if (item.ref === r.ref) return;
+      list.appendChild(reminderCard(item));
+    });
+  };
+</script>
+</body>
+</html>
