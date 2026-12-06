@@ -45,11 +45,13 @@
 
   <label for="city-select" style="font-weight:800; color:var(--green);" data-en="Your city" data-ur="آپ کا شہر">Your city</label>
   <select id="city-select" class="city-select" style="margin-top:6px;"></select>
+  <p class="note" data-en="Pick your city — Lahore is the default." data-ur="اپنا شہر چنیں — لاہور پہلے سے منتخب ہے۔">Pick your city — Lahore is the default.</p>
 
   <div class="compass-wrap">
-    <div class="bearing-big" id="bearing-big">—</div>
+    <div class="bearing-big" id="bearing-big"></div>
     <p class="meaning" id="bearing-sub"></p>
     <p class="ref" id="distance-line"></p>
+    <div id="compass-live">
     <div class="compass" aria-hidden="true">
       <div class="compass-ticks" id="compass-ticks"></div>
       <span class="dir n">N</span>
@@ -64,6 +66,7 @@
       <button type="button" class="btn" id="enable-compass-btn" data-en="Enable live compass" data-ur="لائیو کمپاس آن کریں">Enable live compass</button>
     </div>
     <p class="note" id="compass-status" data-en="Tap the button above to let the compass follow your phone. Without it, use the bearing number with a compass app." data-ur="کمپاس کو اپنے فون کی پیروی کرنے دیں — اوپر والا بٹن دبائیں۔ اس کے بغیر، ڈگری نمبر کمپاس ایپ کے ساتھ استعمال کریں۔">Tap the button above to let the compass follow your phone. Without it, use the bearing number with a compass app.</p>
+    </div>
   </div>
 
   <p class="honest" data-en="The bearing is calculated from your city's position — no direction is ever guessed. If your device shares no direction, the number above is the honest answer." data-ur="سمت آپ کے شہر کی پوزیشن سے حسابی ہے — کوئی سمت کبھی اندازے سے نہیں بتائی جاتی۔ اگر آپ کا فون سمت نہ بتائے تو اوپر دیا گیا نمبر ہی درست جواب ہے۔">The bearing is calculated from your city's position — no direction is ever guessed. If your device shares no direction, the number above is the honest answer.</p>

@@ -167,6 +167,14 @@
       grid.appendChild(b);
     });
     document.getElementById("tap-btn").addEventListener("click", tap);
+    /* A mission can link straight here: dhikr.html#alhamdulillah opens
+       the counter on that dhikr instead of the default first one. */
+    var h = (location.hash || "").replace("#", "");
+    if (h) {
+      for (var i = 0; i < DHIKR_PRESETS.length; i++) {
+        if (DHIKR_PRESETS[i].id === h) { current = DHIKR_PRESETS[i]; count = 0; lastMilestone = 0; break; }
+      }
+    }
     document.getElementById("reset-btn").addEventListener("click", resetCount);
     updateUI();
   });

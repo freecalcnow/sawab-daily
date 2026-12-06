@@ -34,9 +34,10 @@
     <a href="index.html" class="current" data-en="Home" data-ur="ہوم">Home</a>
     <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a>
     <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a>
-    <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a> · <a href="quest.html" data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</a>
+    <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a>
     <a href="prayer.html" data-en="Prayer Tracker" data-ur="نماز ٹریکر">Prayer Tracker</a>
     <a href="qibla.html" data-en="Qibla Compass" data-ur="قبلہ کمپاس">Qibla Compass</a>
+    <a href="quest.html" data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</a>
   </nav>
 
   <div class="stats">
@@ -57,6 +58,14 @@
     </div>
     <div class="btn-row">
       <a class="btn block" href="dhikr.html" data-en="Start Counting" data-ur="گنتی شروع کریں">Start Counting</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-en="Dhikr Quest — the game" data-ur="ذکر کویسٹ — کھیل">Dhikr Quest — the game</h2>
+    <p class="lead" data-en="Run forward through a 3D world — every dhikr tap makes you jump, slide, climb or dodge. Reach 100 to win the level and unlock a brand-new world. Every level is winnable." data-ur="تھری ڈی دنیا میں آگے دوڑیں — ہر ذکر دبانے پر چھلانگ، سلائیڈ یا بچاؤ۔ 100 تک پہنچ کر لیول جیتیں اور نیا جہان کھولیں۔ ہر لیول جیتا جا سکتا ہے۔">Run forward through a 3D world — every dhikr tap makes you jump, slide, climb or dodge. Reach 100 to win the level and unlock a brand-new world. Every level is winnable.</p>
+    <div class="btn-row">
+      <a class="btn block gold" href="quest.html" data-en="Play Dhikr Quest" data-ur="ذکر کویسٹ کھیلیں">Play Dhikr Quest</a>
     </div>
   </section>
 
@@ -99,6 +108,19 @@
 <script src="assets/progress.js"></script>
 <script src="assets/app.js"></script>
 <script>
+  /* Which dhikr preset a dhikr mission counts — so the mission can
+     open the counter on the right dhikr. Falls back to SubhanAllah
+     for missions with no matching preset (four phrases, wa bihamdihi). */
+  function dhikrPresetFor(text) {
+    var s = (text || "").toLowerCase();
+    if (s.indexOf("astaghfirullah") >= 0) return "astaghfirullah";
+    if (s.indexOf("alhamdulillah") >= 0) return "alhamdulillah";
+    if (s.indexOf("salawat") >= 0) return "salawat";
+    if (s.indexOf("la ilaha") >= 0) return "lailaha";
+    if (s.indexOf("allahu akbar") >= 0) return "allahuakbar";
+    return "subhanallah";
+  }
+
   function renderMissions() {
     var L = window.SawabDaily.lang();
     var list = document.getElementById("mission-list");
@@ -125,6 +147,16 @@
       meta.textContent = (L === "ur" ? m.typeUr : m.typeEn) +
         (m.mission.ref ? " — " + m.mission.ref : "");
       tx.appendChild(meta);
+      if (m.type === "dhikr") {
+        /* A dhikr mission opens the counter on that dhikr — tapping
+           the mission does something, it does not just tick a box. */
+        var go = document.createElement("a");
+        go.className = "mission-go";
+        go.href = "dhikr.html#" + dhikrPresetFor(m.mission.en);
+        go.textContent = (L === "ur" ? "ابھی گنیں" : "Count now");
+        go.addEventListener("click", function (e) { e.stopPropagation(); });
+        tx.appendChild(go);
+      }
       var pts = document.createElement("span");
       pts.className = "mission-points";
       pts.textContent = "+10";

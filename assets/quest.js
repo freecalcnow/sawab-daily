@@ -714,6 +714,20 @@
   window.renderDynamic = updateUI;
 
   document.addEventListener("DOMContentLoaded", function () {
+    /* If the 3D game failed first, the stage may hold a half-mounted
+       3D canvas and this 2D canvas may be hidden — clean up so the
+       2D game is actually visible, and drop the "Loading" note. */
+    var ld = document.getElementById("quest-loading");
+    if (ld && ld.parentNode) ld.parentNode.removeChild(ld);
+    var stageEl = document.getElementById("quest-stage");
+    if (stageEl) {
+      var kids = stageEl.children;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        if (kids[i].id !== "quest-canvas" && kids[i].parentNode) kids[i].parentNode.removeChild(kids[i]);
+      }
+    }
+    var cv = document.getElementById("quest-canvas");
+    if (cv) cv.style.display = "block";
     var grid = document.getElementById("quest-presets");
     DHIKR_PRESETS.forEach(function (p) {
       var b = document.createElement("button");

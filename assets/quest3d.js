@@ -17,11 +17,47 @@
 (function () {
   "use strict";
 
-  /* If Three.js did not load, fall back to the 2D game. The 2D game's
-     init lives in a DOMContentLoaded listener, so after loading it we
-     fire that event ourselves — but only if the real one already passed.
-     (If the page is still parsing, the real event will fire on its own.) */
+  /* Fallback to the 2D game (quest.js). The 2D game's init lives in a
+     DOMContentLoaded listener, so after loading it we fire that event
+     ourselves — but only if the real one already passed. (If the page
+     is still parsing, the real event will fire on its own.)
+     Two paths, because the 3D code attaches listeners once it boots:
+     - loadFallback2D(): in-page switch, used when 3D never booted
+       (Three.js missing, or the renderer could not be created). The
+       3D code attached nothing yet, so this is clean.
+     - fallbackWithReload(): used when 3D DID boot and then failed
+       (a render error, or the visitor taps "Play the 2D game"). A
+       clean switch needs a fresh page: remember the choice in
+       localStorage and reload. After that, every visit opens the 2D
+       game straight away — no more blank stage, ever. */
+  var fallbackStarted = false;
+  function showQuestNote(msg) {
+    var el = document.getElementById("quest-loading");
+    if (el) el.textContent = msg;
+  }
+  function hideQuestLoading() {
+    var el = document.getElementById("quest-loading");
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  }
+  function cleanStageFor2D() {
+    var stageEl = document.getElementById("quest-stage");
+    if (stageEl) {
+      var kids = stageEl.children;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var k = kids[i];
+        if (k.id !== "quest-canvas" && k.id !== "quest-loading" && k.parentNode) {
+          k.parentNode.removeChild(k);
+        }
+      }
+    }
+    var c2 = document.getElementById("quest-canvas");
+    if (c2) c2.style.display = "block";
+  }
   function loadFallback2D() {
+    if (fallbackStarted) return;
+    fallbackStarted = true;
+    cleanStageFor2D();
+    showQuestNote("Loading the 2D game…");
     var s = document.createElement("script");
     s.src = "assets/quest.js";
     s.onload = function () {
@@ -29,7 +65,36 @@
         document.dispatchEvent(new Event("DOMContentLoaded"));
       }
     };
+    s.onerror = function () {
+      showQuestNote("Game could not load — check your connection and reload the page.");
+    };
     document.head.appendChild(s);
+  }
+  function fallbackWithReload() {
+    try { localStorage.setItem("sd-quest-2d", "1"); } catch (e) {}
+    location.reload();
+  }
+  function force2D() {
+    try { return localStorage.getItem("sd-quest-2d") === "1"; } catch (e) { return false; }
+  }
+  /* Manual switch: "Play the 2D game" / "Try the 3D game". Wired here
+     so it works whatever happens to 3D below. */
+  (function wire2DBtn() {
+    var btn = document.getElementById("quest-2d-btn");
+    if (!btn) return;
+    if (force2D()) {
+      btn.textContent = "Try the 3D game";
+      btn.addEventListener("click", function () {
+        try { localStorage.removeItem("sd-quest-2d"); } catch (e) {}
+        location.reload();
+      });
+    } else {
+      btn.addEventListener("click", function () { fallbackWithReload(); });
+    }
+  })();
+  if (force2D()) {
+    loadFallback2D();
+    return;
   }
   if (typeof THREE === "undefined" || typeof window.WebGLRenderingContext === "undefined") {
     loadFallback2D();
@@ -428,13 +493,16 @@
   }
 
   function init3D() {
+    /* The whole init is inside the try: the old code only guarded the
+       renderer constructor, so a failure one line later (a null WebGL
+       context, a bad size, scenery building) killed the page with no
+       fallback and a blank stage. Any failure here falls back to 2D. */
     try {
       renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "low-power" });
-    } catch (e) {
-      loadFallback2D();
-      return false;
-    }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      if (!renderer || typeof renderer.getContext !== "function" || !renderer.getContext()) {
+        throw new Error("no WebGL context");
+      }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(stage.clientWidth || 360, 260, false);
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "260px";
@@ -489,6 +557,10 @@
 
     applyLevel();
     return true;
+    } catch (e) {
+      loadFallback2D();
+      return false;
+    }
   }
 
   /* ---------------- animation loop ---------------- */
@@ -545,6 +617,11 @@
 
   function loop(now) {
     rafId = requestAnimationFrame(loop);
+    /* The whole frame is guarded: if the first render throws (shader
+       compile fails on some old phone GPUs), the callback would die
+       silently every frame and leave a frozen black stage. Fall back
+       to the 2D game instead — a working game beats a frozen one. */
+    try {
     var dt = lastT ? Math.min(50, now - lastT) : 16;
     lastT = now;
     var speed = levelSpeed();
@@ -613,6 +690,10 @@
     updateRunner(now, dt);
     updateHint();
     renderer.render(scene, camera);
+    } catch (e) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      fallbackWithReload();
+    }
   }
 
   function sparkleAt(x, y, z, n, life) {
@@ -883,6 +964,7 @@
   window.renderDynamic = updateUI;
 
   /* ---------------- boot (script sits at the end of the body: DOM is ready) ---------------- */
+  try {
   if (!init3D()) return;
 
   var labelDiv = document.createElement("div");
@@ -932,5 +1014,13 @@
     }
   });
   updateUI();
+  hideQuestLoading();
   rafId = requestAnimationFrame(loop);
+  } catch (e) {
+    /* Anything that fails while wiring up the 3D game (a missing
+       element, a bad level) falls back to the 2D game. Reload, not
+       an in-page switch: 3D may already have attached its listeners,
+       and a reload is the only clean switch. */
+    fallbackWithReload();
+  }
 })();

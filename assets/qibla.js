@@ -42,6 +42,15 @@
     return PRAYER_CITIES[0];
   }
 
+  function noSensorText() {
+    /* The honest answer when the browser shares no direction: the
+       bearing number itself, so the visitor is never left with a
+       dead needle and no number. */
+    var b = Math.round(bearing);
+    return t("Live compass does not work in this browser — face " + b + "° from North. Use any compass app.",
+      "اس براؤزر میں لائیو کمپاس نہیں چلتا — شمال سے " + b + " ڈگری کی طرف منہ کریں۔ کوئی بھی کمپاس ایپ استعمال کریں۔");
+  }
+
   function renderAll() {
     var city = getCity();
     document.getElementById("city-select").value = city.id;
@@ -51,18 +60,25 @@
     var big = document.getElementById("bearing-big");
     var sub = document.getElementById("bearing-sub");
     var distEl = document.getElementById("distance-line");
+    var live = document.getElementById("compass-live");
     if (near) {
-      big.textContent = "—";
-      sub.textContent = t("You are in Makkah — the Kaaba is very close to you.",
-        "آپ مکہ میں ہیں — کعبہ آپ کے بہت قریب ہے۔");
+      /* In Makkah there is no direction to show: never render a bare
+         dash, and never show a dead needle pointing North. The dial,
+         the "North is up" note and the enable button all hide — the
+         message IS the answer. */
+      big.textContent = t("Kaaba", "کعبہ");
+      sub.textContent = t("You are in Makkah — the Kaaba is right here, no direction needed.",
+        "آپ مکہ میں ہیں — کعبہ یہیں ہے، سمت کی ضرورت نہیں۔");
       distEl.textContent = t("Distance to Makkah: about " + Math.round(dist) + " km.",
         "مکہ سے فاصلہ: تقریباً " + Math.round(dist) + " کلومیٹر۔");
+      if (live) live.style.display = "none";
     } else {
       big.textContent = Math.round(bearing) + "°";
       sub.textContent = t("Face " + Math.round(bearing) + "° from North — that is the Qibla from " + city.en + ".",
         city.ur + " سے قبلہ شمال سے " + Math.round(bearing) + " ڈگری ہے — اسی طرف منہ کریں۔");
       distEl.textContent = t("Distance to Makkah: about " + Math.round(dist).toLocaleString("en-US") + " km.",
         "مکہ سے فاصلہ: تقریباً " + Math.round(dist).toLocaleString("en-US") + " کلومیٹر۔");
+      if (live) live.style.display = "";
     }
     updateArrow();
   }
@@ -120,8 +136,7 @@
       /* Some browsers (many in-app browsers) never deliver the sensor at
          all — say so plainly instead of leaving a dead needle. */
       if (typeof DeviceOrientationEvent === "undefined") {
-        if (st) st.textContent = t("Live compass is not available in this browser — the bearing number above is the correct answer. Use it with any compass app.",
-          "اس براؤزر میں لائیو کمپاس دستیاب نہیں — اوپر دیا گیا ڈگری نمبر درست جواب ہے۔ اسے کسی بھی کمپاس ایپ کے ساتھ استعمال کریں۔");
+        if (st) st.textContent = noSensorText();
         return;
       }
       function startListening() {
@@ -132,8 +147,7 @@
           "آپ کے فون کی سمت کا انتظار ہے… فون آہستہ گھمائیں۔ اگر سوئی نہ ہلے تو فون کو چھوٹے 8 کی شکل میں گھمائیں۔");
         setTimeout(function () {
           if (heading === null && st) {
-            st.textContent = t("Your device did not share its direction — use the bearing number above with a compass app.",
-              "آپ کے فون نے سمت نہیں بتائی — اوپر دیا گیا ڈگری نمبر کمپاس ایپ کے ساتھ استعمال کریں۔");
+            st.textContent = noSensorText();
           }
         }, 3000);
       }
@@ -142,18 +156,15 @@
             typeof DeviceOrientationEvent.requestPermission === "function") {
           DeviceOrientationEvent.requestPermission().then(function (res) {
             if (res === "granted") startListening();
-            else if (st) st.textContent = t("Compass permission was not given — use the bearing number above with a compass app.",
-              "کمپاس کی اجازت نہیں ملی — اوپر دیا گیا ڈگری نمبر کمپاس ایپ کے ساتھ استعمال کریں۔");
+            else if (st) st.textContent = noSensorText();
           }).catch(function () {
-            if (st) st.textContent = t("Compass is not available on this device — use the bearing number above with a compass app.",
-              "اس فون پر کمپاس دستیاب نہیں — اوپر دیا گیا ڈگری نمبر کمپاس ایپ کے ساتھ استعمال کریں۔");
+            if (st) st.textContent = noSensorText();
           });
         } else {
           startListening();
         }
       } catch (e) {
-        if (st) st.textContent = t("Compass is not available on this device — use the bearing number above with a compass app.",
-          "اس فون پر کمپاس دستیاب نہیں — اوپر دیا گیا ڈگری نمبر کمپاس ایپ کے ساتھ استعمال کریں۔");
+        if (st) st.textContent = noSensorText();
       }
     });
     renderAll();
