@@ -7,6 +7,8 @@
 <meta name="description" content="Play Dhikr Quest — every dhikr is an adventure. Climb a mountain, cross a bridge, escape the lava, fly through clouds, light the path. One tap moves you one step forward.">
 <meta name="theme-color" content="#0b3d2e">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="assets/style.css">
@@ -41,7 +43,7 @@
   </nav>
 
   <h1 data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</h1>
-  <p class="lead" data-en="Your traveller runs forward on his own. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Reach 100 to win the level and unlock a brand-new world. Every level is winnable — taps always count, no matter what." data-ur="آپ کا مسافر خود آگے دوڑتا ہے۔ ہر ذکر دبانے پر وہ چھلانگ لگاتا ہے، نیچے سے گزرتا ہے، چڑھتا ہے یا بچتا ہے۔ 100 تک پہنچ کر لیول جیتیں اور نیا جہان کھولیں۔ ہر لیول جیتا جا سکتا ہے — ہر دبانا شمار ہوتا ہے۔">Your traveller runs forward on his own. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Reach 100 to win the level and unlock a brand-new world. Every level is winnable — taps always count, no matter what.</p>
+  <p class="lead" data-en="You run forward through a 3D world — the camera behind you, the track ahead, obstacles coming at you. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Reach 100 to win the level and unlock a brand-new world. Every level is winnable — taps always count, no matter what." data-ur="آپ تھری ڈی دنیا میں آگے دوڑ رہے ہیں — کیمرہ آپ کے پیچھے، راستہ آگے، رکاوٹیں آپ کی طرف آ رہی ہیں۔ ہر ذکر دبانے پر وہ چھلانگ لگاتا ہے، نیچے سے گزرتا ہے، چڑھتا ہے یا بچتا ہے۔ 100 تک پہنچ کر لیول جیتیں اور نیا جہان کھولیں۔ ہر لیول جیتا جا سکتا ہے — ہر دبانا شمار ہوتا ہے۔">You run forward through a 3D world — the camera behind you, the track ahead, obstacles coming at you. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Reach 100 to win the level and unlock a brand-new world. Every level is winnable — taps always count, no matter what.</p>
 
   <div class="preset-grid" id="quest-presets"></div>
 
@@ -50,7 +52,10 @@
   <section class="card quest-card">
     <h2 id="quest-title" style="margin-top:0;">Level 1 — Mountain Climb</h2>
     <p class="meaning" id="quest-twist" style="margin-top:0;"></p>
-    <canvas id="quest-canvas" width="360" height="240" style="width:100%; border-radius:12px; display:block;"></canvas>
+    <div id="quest-stage">
+      <canvas id="quest-canvas" width="360" height="240" style="width:100%; border-radius:12px; display:block;"></canvas>
+    </div>
+    <p class="ref" id="quest-next" style="margin-top:8px; text-align:center; font-size:15px;"></p>
     <p class="ref" id="quest-status" style="margin-top:8px;"></p>
   </section>
 
@@ -91,6 +96,10 @@
 <script src="assets/data.js"></script>
 <script src="assets/progress.js"></script>
 <script src="assets/app.js"></script>
-<script src="assets/quest.js"></script>
+<!-- Three.js (r160) for the first-person 3D runner. If it cannot load
+     (offline, or the CDN is blocked), quest3d.js falls back to the 2D
+     game (quest.js) on its own — the page never comes up blank. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="assets/quest3d.js"></script>
 </body>
 </html>

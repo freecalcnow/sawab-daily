@@ -149,6 +149,37 @@ footer.site a { color: var(--green); font-weight: 700; }
   .preset-grid { grid-template-columns: 1fr 1fr 1fr; }
 }
 
+/* Daily themes — the header takes the day's colours, so the theme is
+   visible at a glance on every page. Text stays white on a dark green
+   base, so contrast never suffers. */
+body.theme-water header.site { background: linear-gradient(160deg, #0b3d2e 30%, #14506e); }
+body.theme-light header.site { background: linear-gradient(160deg, #0b3d2e 30%, #8a6d00); }
+body.theme-mountain header.site { background: linear-gradient(160deg, #0b3d2e 30%, #1d4a34); }
+body.theme-garden header.site { background: linear-gradient(160deg, #0b3d2e 30%, #2e5b34); }
+body.theme-star header.site { background: linear-gradient(160deg, #0b1f33 30%, #0b3d2e); }
+body.theme-rain header.site { background: linear-gradient(160deg, #0b3d2e 30%, #1e3a4c); }
+body.theme-heart header.site { background: linear-gradient(160deg, #0b3d2e 30%, #5e2a33); }
+#mission-theme {
+  display: inline-block; background: var(--green-soft);
+  border: 1.5px solid var(--gold); border-radius: 999px;
+  padding: 6px 14px;
+}
+
+/* Dhikr Quest 3D stage */
+#quest-stage {
+  position: relative; border-radius: 12px; overflow: hidden;
+  background: #0b3d2e; margin-top: 8px;
+}
+#quest-stage canvas { display: block; }
+#quest-3d-label {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  background: rgba(255, 255, 255, 0.92); color: var(--green);
+  font-size: 13px; font-weight: 800; border-radius: 8px; padding: 4px 9px;
+  pointer-events: none;
+}
+#quest-next { color: var(--green); }
+.victory-title { font-size: 21px; }
+
 /* "100% ad-free" — small honest badge in the header, under the tagline. */
 .adfree { font-size: 11px; color: var(--gold-light); font-weight: 700; letter-spacing: .5px; }
 
@@ -256,18 +287,36 @@ footer.site a { color: var(--green); font-weight: 700; }
 .compass .dir.e { right: 12px; top: 50%; transform: translateY(-50%); }
 .compass .dir.s { bottom: 8px; left: 50%; transform: translateX(-50%); }
 .compass .dir.w { left: 12px; top: 50%; transform: translateY(-50%); }
-.compass .tick { position: absolute; left: 50%; top: 50%; width: 2px; height: 8px; background: var(--line); }
-.compass-arrow {
+.compass .tick { position: absolute; left: 50%; top: 50%; width: 2px; height: 9px; margin: -4px 0 0 -1px; background: var(--line); }
+.compass .tick.major { height: 13px; margin-top: -6px; background: var(--gold); }
+/* The needle: ONE gold tip + ONE dark tail, rotating around the exact
+   centre of the dial. The hub dot is a SEPARATE static element on top —
+   it never rotates, so it can never drift to one side and look like a
+   stray mark. (That was the old bug: the hub dot sat 12px off-centre
+   inside the rotating arrow, so it orbited to whichever side the
+   needle pointed to.) */
+.compass-needle {
   position: absolute; left: 50%; top: 50%; width: 0; height: 0;
   transform-origin: 0 0; transition: transform .4s ease;
 }
-.compass-arrow::before {
-  content: ""; position: absolute; left: -11px; top: -104px;
+.needle-tip {
+  position: absolute; left: -11px; top: -102px;
   border-left: 11px solid transparent; border-right: 11px solid transparent;
-  border-bottom: 104px solid var(--gold);
+  border-bottom: 102px solid var(--gold);
 }
-.compass-arrow::after {
-  content: ""; position: absolute; left: -4px; top: -12px; width: 8px; height: 8px;
+.needle-tail {
+  position: absolute; left: -7px; top: 6px;
+  border-left: 7px solid transparent; border-right: 7px solid transparent;
+  border-top: 44px solid var(--green);
+}
+.compass-hub {
+  position: absolute; left: 50%; top: 50%; width: 18px; height: 18px;
+  margin: -9px 0 0 -9px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--gold); z-index: 3;
+}
+.compass-hub::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 6px; height: 6px; margin: -3px 0 0 -3px;
   border-radius: 50%; background: var(--green);
 }
-.bearing-big { font-size: 40px; font-weight: 800; color: var(--green); line-height: 1.1; }
+.bearing-big { font-size: 48px; font-weight: 800; color: var(--green); line-height: 1.1; }

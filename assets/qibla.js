@@ -68,13 +68,14 @@
   }
 
   function updateArrow() {
-    var arrow = document.getElementById("compass-arrow");
-    if (!arrow) return;
+    var needle = document.getElementById("compass-needle");
+    if (!needle) return;
     if (heading === null) {
-      arrow.style.transform = "rotate(" + bearing + "deg)";
+      /* North-up dial: the gold needle points at the bearing from North. */
+      needle.style.transform = "rotate(" + bearing + "deg)";
     } else {
       var rel = (bearing - heading + 360) % 360;
-      arrow.style.transform = "rotate(" + rel + "deg)";
+      needle.style.transform = "rotate(" + rel + "deg)";
     }
   }
 
@@ -93,6 +94,16 @@
   window.renderDynamic = renderAll;
 
   document.addEventListener("DOMContentLoaded", function () {
+    /* Dial ticks: 12 small marks around the ring (the North one is gold). */
+    var ticks = document.getElementById("compass-ticks");
+    if (ticks) {
+      for (var i = 0; i < 12; i++) {
+        var tk = document.createElement("span");
+        tk.className = "tick" + (i === 0 ? " major" : "");
+        tk.style.transform = "rotate(" + (i * 30) + "deg) translateY(-106px)";
+        ticks.appendChild(tk);
+      }
+    }
     var sel = document.getElementById("city-select");
     PRAYER_CITIES.forEach(function (c) {
       var o = document.createElement("option");
@@ -106,18 +117,25 @@
     });
     document.getElementById("enable-compass-btn").addEventListener("click", function () {
       var st = document.getElementById("compass-status");
+      /* Some browsers (many in-app browsers) never deliver the sensor at
+         all — say so plainly instead of leaving a dead needle. */
+      if (typeof DeviceOrientationEvent === "undefined") {
+        if (st) st.textContent = t("Live compass is not available in this browser — the bearing number above is the correct answer. Use it with any compass app.",
+          "اس براؤزر میں لائیو کمپاس دستیاب نہیں — اوپر دیا گیا ڈگری نمبر درست جواب ہے۔ اسے کسی بھی کمپاس ایپ کے ساتھ استعمال کریں۔");
+        return;
+      }
       function startListening() {
         compassOn = true;
         window.addEventListener("deviceorientationabsolute", onOrientation, true);
         window.addEventListener("deviceorientation", onOrientation, true);
-        if (st) st.textContent = t("Waiting for your device direction… turn your phone slowly.",
-          "آپ کے فون کی سمت کا انتظار ہے… فون آہستہ گھمائیں۔");
+        if (st) st.textContent = t("Waiting for your device direction… turn your phone slowly. If the needle stays still, move the phone in a small figure-8.",
+          "آپ کے فون کی سمت کا انتظار ہے… فون آہستہ گھمائیں۔ اگر سوئی نہ ہلے تو فون کو چھوٹے 8 کی شکل میں گھمائیں۔");
         setTimeout(function () {
           if (heading === null && st) {
             st.textContent = t("Your device did not share its direction — use the bearing number above with a compass app.",
               "آپ کے فون نے سمت نہیں بتائی — اوپر دیا گیا ڈگری نمبر کمپاس ایپ کے ساتھ استعمال کریں۔");
           }
-        }, 4000);
+        }, 3000);
       }
       try {
         if (typeof DeviceOrientationEvent !== "undefined" &&

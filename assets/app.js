@@ -47,6 +47,13 @@
         setLang(this.getAttribute("data-lang"));
       });
     }
+    /* Today's theme colours the whole site (header gradient + accents),
+       so the day's theme is visible at a glance, not just a line of text. */
+    try {
+      if (typeof todaysTheme === "function") {
+        document.body.classList.add("theme-" + todaysTheme().id);
+      }
+    } catch (e) { /* theme is cosmetic — never block the page */ }
     applyLang();
     /* Offline support (service worker) is registered only AFTER the user
        first taps or presses a key on the page — never on load. Some phone
