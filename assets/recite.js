@@ -185,6 +185,147 @@
     renderDesert();
   }
 
+  /* ---------- Hearts Find Rest — 45 seconds of dhikr ---------- */
+  /* Inspired by the idea of a short dhikr video: 45 seconds, one dhikr,
+     and a calm scene that grows brighter as you recite. The verse is
+     Surah Ar-Ra'd 13:28, already on this site in Daily Verse. Each tap
+     says SubhanAllah and lights one more star. */
+  var HEARTS_SECONDS = 45;
+  var HEARTS_STARS = [
+    [60, 50], [120, 34], [180, 60], [240, 30], [300, 52], [360, 36],
+    [420, 58], [480, 40], [540, 62], [90, 90], [150, 100], [210, 82],
+    [270, 104], [330, 86], [390, 102], [450, 88], [510, 100], [70, 130],
+    [140, 140], [200, 128], [260, 142], [330, 130], [400, 140], [470, 128],
+    [530, 142], [110, 170], [250, 168], [380, 172], [500, 168], [320, 60]
+  ];
+  var heartsLeft = HEARTS_SECONDS;
+  var heartsCount = 0;
+  var heartsRunning = false;
+  var heartsDone = false;
+  var heartsTimer = null;
+
+  function heartsLine() {
+    var L = (window.SawabDaily ? window.SawabDaily.lang() : "en");
+    if (heartsDone) {
+      return L === "ur"
+        ? "45 سیکنڈ ختم — آپ نے " + heartsCount + " بار ذکر کہا۔"
+        : "45 seconds are over — you said " + heartsCount + " dhikr.";
+    }
+    if (!heartsRunning) {
+      return L === "ur"
+        ? "شروع کرنے کے لیے دبائیں — 45 سیکنڈ کا ذکر۔"
+        : "Tap to begin — 45 seconds of dhikr.";
+    }
+    return L === "ur"
+      ? heartsCount + " بار ذکر کہا — آسمان ستاروں سے بھر رہا ہے۔"
+      : heartsCount + " dhikr said — the sky is filling with stars.";
+  }
+  function drawHearts(canvas) {
+    if (!canvas) return;
+    var ctx = canvas.getContext && canvas.getContext("2d");
+    if (!ctx) return;
+    var W = canvas.width, H = canvas.height;
+    /* Night sky. */
+    var sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#0b1f33");
+    sky.addColorStop(1, "#0b3d2e");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+    /* Moon. */
+    ctx.fillStyle = "#f4ead0";
+    ctx.beginPath(); ctx.arc(510, 52, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#0b1f33";
+    ctx.beginPath(); ctx.arc(502, 46, 18, 0, Math.PI * 2); ctx.fill();
+    /* Stars: one per tap, up to 30. */
+    var shown = Math.min(heartsCount, HEARTS_STARS.length);
+    for (var i = 0; i < shown; i++) {
+      var x = HEARTS_STARS[i][0], y = HEARTS_STARS[i][1];
+      ctx.strokeStyle = "#ffe9a8";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x - 5, y); ctx.lineTo(x + 5, y);
+      ctx.moveTo(x, y - 5); ctx.lineTo(x, y + 5);
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+    }
+    /* Ground dune. */
+    ctx.fillStyle = "#123f2a";
+    ctx.beginPath();
+    ctx.moveTo(0, 252);
+    ctx.quadraticCurveTo(200, 228, 400, 252);
+    ctx.quadraticCurveTo(500, 264, 600, 246);
+    ctx.lineTo(600, 300); ctx.lineTo(0, 300); ctx.closePath(); ctx.fill();
+    /* Heart in the sky — glows brighter with every recitation. */
+    var glow = Math.min(1, heartsCount / 20);
+    ctx.fillStyle = "rgba(232, 199, 102, " + (0.25 + 0.75 * glow) + ")";
+    ctx.beginPath();
+    ctx.moveTo(300, 205);
+    ctx.bezierCurveTo(300, 190, 268, 168, 268, 146);
+    ctx.bezierCurveTo(268, 128, 288, 120, 300, 134);
+    ctx.bezierCurveTo(312, 120, 332, 128, 332, 146);
+    ctx.bezierCurveTo(332, 168, 300, 190, 300, 205);
+    ctx.fill();
+  }
+  function renderHearts() {
+    var canvas = document.getElementById("hearts-canvas");
+    drawHearts(canvas);
+    var time = document.getElementById("hearts-time");
+    if (time) time.textContent = heartsLeft;
+    var fill = document.getElementById("hearts-fill");
+    if (fill) fill.style.width = ((HEARTS_SECONDS - heartsLeft) / HEARTS_SECONDS * 100) + "%";
+    var line = document.getElementById("hearts-line");
+    if (line) line.textContent = heartsLine();
+    var mile = document.getElementById("hearts-done");
+    if (mile) mile.classList.toggle("show", heartsDone);
+    var again = document.getElementById("hearts-again");
+    if (again) again.classList.toggle("hidden", !heartsDone);
+  }
+  function heartsTick() {
+    if (!heartsRunning || heartsDone) return;
+    heartsLeft--;
+    if (heartsLeft <= 0) {
+      heartsLeft = 0;
+      heartsDone = true;
+      heartsRunning = false;
+      if (heartsTimer !== null && typeof clearInterval === "function") {
+        clearInterval(heartsTimer);
+        heartsTimer = null;
+      }
+      /* +10 points, once per day — points are app progress only. */
+      var key = "sd-hearts-date";
+      var done = load(key, "");
+      if (done !== todayKey() && window.SDProgress) {
+        save(key, todayKey());
+        window.SDProgress.addPoints(10);
+        window.SDProgress.markDayDone();
+      }
+    }
+    renderHearts();
+  }
+  function heartsTap() {
+    if (heartsDone) return;
+    if (!heartsRunning) {
+      heartsRunning = true;
+      if (typeof setInterval === "function") {
+        heartsTimer = setInterval(heartsTick, 1000);
+      }
+    }
+    heartsCount++;
+    renderHearts();
+  }
+  function heartsReset() {
+    if (heartsTimer !== null && typeof clearInterval === "function") {
+      clearInterval(heartsTimer);
+      heartsTimer = null;
+    }
+    heartsLeft = HEARTS_SECONDS;
+    heartsCount = 0;
+    heartsRunning = false;
+    heartsDone = false;
+    renderHearts();
+  }
+
   /* ---------- 99 Names ---------- */
   var LEARNED_KEY = "sd-names-learned";
   function getLearned() {
@@ -302,6 +443,10 @@
       desertCount = 0;
       renderDesert();
     });
+    var heartsBtn = document.getElementById("hearts-tap");
+    if (heartsBtn) heartsBtn.addEventListener("click", heartsTap);
+    var heartsAgain = document.getElementById("hearts-again");
+    if (heartsAgain) heartsAgain.addEventListener("click", heartsReset);
     var reveal = document.getElementById("name-reveal");
     if (reveal) reveal.addEventListener("click", revealName);
     var learnedBtn = document.getElementById("name-learned");
@@ -326,6 +471,7 @@
       });
     }
     renderDesert();
+    renderHearts();
     var first = nextUnlearned(getLearned());
     showName(first < 0 ? 0 : first);
   }
@@ -335,7 +481,12 @@
     lerpColor: lerpColor,
     desertLine: desertLine,
     nextUnlearned: nextUnlearned,
-    namesCount: function () { return NAMES_99.length; }
+    namesCount: function () { return NAMES_99.length; },
+    heartsTick: heartsTick,
+    heartsReset: heartsReset,
+    heartsState: function () {
+      return { left: heartsLeft, count: heartsCount, running: heartsRunning, done: heartsDone };
+    }
   };
 
   if (document.readyState === "loading") {

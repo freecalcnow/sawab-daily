@@ -66,6 +66,26 @@
     </div>
   </section>
 
+  <!-- Hearts Find Rest — 45 seconds of dhikr -->
+  <section class="card">
+    <h2 data-en="Hearts Find Rest" data-ur="دلوں کو سکون ملتا ہے">Hearts Find Rest</h2>
+    <p class="lead" data-en="45 seconds of dhikr. Tap and say SubhanAllah — each tap lights one more star, and the heart in the sky grows brighter. When the 45 seconds end, the whole sky is shining." data-ur="45 سیکنڈ کا ذکر۔ دبائیں اور سبحان اللہ کہیں — ہر بار ایک اور ستارہ روشن ہوگا، اور آسمان میں دل روشن ہوتا جائے گا۔ جب 45 سیکنڈ ختم ہوں گے تو پورا آسمان چمک رہا ہوگا۔">45 seconds of dhikr. Tap and say SubhanAllah — each tap lights one more star, and the heart in the sky grows brighter. When the 45 seconds end, the whole sky is shining.</p>
+    <div class="recite">
+      <div class="arabic">الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
+      <div class="meaning" data-en="Those who believe and whose hearts find rest in the remembrance of Allah. Verily, in the remembrance of Allah do hearts find rest." data-ur="جو لوگ ایمان لائے اور جن کے دل اللہ کے ذکر سے سکون پاتے ہیں۔ سن لو! اللہ کے ذکر سے ہی دلوں کو سکون ملتا ہے۔">Those who believe and whose hearts find rest in the remembrance of Allah. Verily, in the remembrance of Allah do hearts find rest.</div>
+      <div class="ref" data-en="Surah Ar-Ra'd 13:28 — also in Daily Verse" data-ur="سورۃ الرعد 13:28 — روزانہ آیت میں بھی">Surah Ar-Ra'd 13:28 — also in Daily Verse</div>
+    </div>
+    <canvas id="hearts-canvas" class="garden-canvas" width="600" height="300" role="img" aria-label="A night sky that fills with stars as you recite"></canvas>
+    <p class="stage-line" id="hearts-line"></p>
+    <div class="count-display"><span class="num" id="hearts-time">45</span><span class="of" data-en=" seconds left" data-ur=" سیکنڈ باقی"> seconds left</span></div>
+    <div class="progress"><div class="fill" id="hearts-fill"></div></div>
+    <div class="milestone" id="hearts-done" data-en="Your heart has rested. Alhamdulillah!" data-ur="آپ کے دل کو سکون مل گیا۔ الحمد للہ!">Your heart has rested. Alhamdulillah!</div>
+    <button type="button" class="tap-btn" id="hearts-tap"><span data-en="TAP TO RECITE" data-ur="پڑھنے کے لیے دبائیں">TAP TO RECITE</span><span class="tap-arabic">سُبْحَانَ اللهِ</span></button>
+    <div style="text-align:center; margin-top:8px;">
+      <button type="button" class="small-btn hidden" id="hearts-again" data-en="Rest your heart again" data-ur="دل کو دوبارہ سکون دیں">Rest your heart again</button>
+    </div>
+  </section>
+
   <!-- 99 Names -->
   <section class="card">
     <h2 data-en="The 99 Names of Allah" data-ur="اللہ کے 99 نام">The 99 Names of Allah</h2>
