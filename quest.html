@@ -42,8 +42,10 @@
     <a href="quest.html" class="current" data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</a>
   </nav>
 
+  <p style="margin-top:10px;"><a class="back-home" href="index.html" data-en="Back to Home" data-ur="ہوم پر واپس">Back to Home</a></p>
+
   <h1 data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</h1>
-  <p class="lead" data-en="You run forward through a 3D world — the camera behind you, the track ahead, obstacles coming at you. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Reach 100 to win the level and unlock a brand-new world. Every level is winnable — taps always count, no matter what." data-ur="آپ تھری ڈی دنیا میں آگے دوڑ رہے ہیں — کیمرہ آپ کے پیچھے، راستہ آگے، رکاوٹیں آپ کی طرف آ رہی ہیں۔ ہر ذکر دبانے پر وہ چھلانگ لگاتا ہے، نیچے سے گزرتا ہے، چڑھتا ہے یا بچتا ہے۔ 100 تک پہنچ کر لیول جیتیں اور نیا جہان کھولیں۔ ہر لیول جیتا جا سکتا ہے — ہر دبانا شمار ہوتا ہے۔">You run forward through a 3D world — the camera behind you, the track ahead, obstacles coming at you. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Reach 100 to win the level and unlock a brand-new world. Every level is winnable — taps always count, no matter what.</p>
+  <p class="lead" data-en="You run forward through a 3D world — the camera behind you, the track ahead, obstacles coming at you. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Tap the left or right side of the screen, or swipe, to move between three lanes and dodge. Reach 100 to win the level and unlock a brand-new world. Every level is winnable — taps always count, no matter what." data-ur="آپ تھری ڈی دنیا میں آگے دوڑ رہے ہیں — کیمرہ آپ کے پیچھے، راستہ آگے، رکاوٹیں آپ کی طرف آ رہی ہیں۔ ہر ذکر دبانے پر وہ چھلانگ لگاتا ہے، نیچے سے گزرتا ہے، چڑھتا ہے یا بچتا ہے۔ تین لینوں میں جانے کے لیے اسکرین کے بائیں یا دائیں جانب دبائیں، یا سوائپ کریں۔ 100 تک پہنچ کر لیول جیتیں اور نیا جہان کھولیں۔ ہر لیول جیتا جا سکتا ہے — ہر دبانا شمار ہوتا ہے۔">You run forward through a 3D world — the camera behind you, the track ahead, obstacles coming at you. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Tap the left or right side of the screen, or swipe, to move between three lanes and dodge. Reach 100 to win the level and unlock a brand-new world. Every level is winnable — taps always count, no matter what.</p>
 
   <div class="preset-grid" id="quest-presets"></div>
 
@@ -56,6 +58,7 @@
       <div id="quest-loading">Loading the game…</div>
       <canvas id="quest-canvas" width="360" height="240" style="width:100%; border-radius:12px; display:block;"></canvas>
     </div>
+    <p class="start-note" id="quest-start" data-en="The runner is waiting — tap TAP TO MOVE to start running." data-ur="رنر انتظار کر رہا ہے — دوڑنے کے لیے TAP TO MOVE دبائیں۔">The runner is waiting — tap TAP TO MOVE to start running.</p>
     <p style="text-align:center; margin-top:10px;"><button type="button" class="small-btn" id="quest-2d-btn" data-en="Play the 2D game instead" data-ur="2D گیم کھیلیں">Play the 2D game instead</button></p>
     <p class="ref" id="quest-next" style="margin-top:8px; text-align:center; font-size:15px;"></p>
     <p class="ref" id="quest-status" style="margin-top:8px;"></p>
@@ -79,6 +82,14 @@
     <span class="arabic tap-arabic" id="quest-arabic">سُبْحَانَ اللهِ</span>
     <span id="quest-name">SubhanAllah</span>
   </button>
+
+  <!-- The full text being recited — always complete, never a short name. -->
+  <section class="card recite" id="recite-card">
+    <div class="arabic" id="recite-ar"></div>
+    <p class="translit" id="recite-translit"></p>
+    <p class="meaning" id="recite-en"></p>
+    <p class="ref" id="recite-ref"></p>
+  </section>
 
   <p class="complete hidden" id="quest-complete"></p>
   <p style="text-align:center;"><button type="button" class="small-btn" id="quest-reset" data-en="Restart this level" data-ur="یہ لیول دوبارہ شروع کریں">Restart this level</button></p>

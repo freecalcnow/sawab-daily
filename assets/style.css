@@ -116,13 +116,34 @@ h2 { font-size: 20px; line-height: 1.3; margin: 22px 0 8px; color: var(--green);
 .progress { height: 14px; background: var(--green-soft); border-radius: 999px; overflow: hidden; margin: 12px 0 4px; }
 .progress .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 999px; transition: width .15s ease; }
 .tap-btn {
-  display: block; width: 200px; height: 200px; margin: 18px auto 8px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  width: 200px; height: 200px; margin: 18px auto 8px; border-radius: 50%;
   border: 6px solid var(--gold-light); background: var(--green); color: #fff;
-  font-size: 21px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 20px rgba(11, 61, 46, .25);
+  font-size: 20px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 20px rgba(11, 61, 46, .25);
   touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  padding: 12px; box-sizing: border-box; line-height: 1.3;
 }
 .tap-btn:active { transform: scale(.96); background: var(--green-2); }
-.tap-btn .tap-arabic { display: block; font-size: 26px; margin-top: 4px; }
+.tap-btn .tap-arabic { display: block; font-size: 24px; line-height: 1.5; margin-top: 0; }
+.tap-btn span { display: block; }
+/* On a 360px phone the circle must be FULLY visible — smaller circle,
+   tighter text, so nothing is cut at the top edge or the screen bottom.
+   Content inside is ~100px tall, well under the 172px circle. */
+@media (max-width: 400px) {
+  .tap-btn { width: 172px; height: 172px; font-size: 17px; }
+  .tap-btn .tap-arabic { font-size: 21px; }
+}
+
+/* Recite card: the full text being recited — always complete. */
+.recite { text-align: center; }
+.recite .arabic { font-size: 1.5em; line-height: 1.9; overflow-wrap: break-word; }
+.recite .translit { font-style: italic; color: var(--muted); font-size: 15.5px; margin-top: 6px; }
+.recite .meaning { font-size: 16.5px; margin-top: 6px; }
+.recite .ref { font-size: 14px; color: var(--muted); font-weight: 700; margin-top: 6px; }
+
+/* Quest page: "the runner is waiting" note + back-home link. */
+.start-note { text-align: center; font-weight: 800; color: var(--green); background: var(--green-soft); border: 1.5px solid var(--gold); border-radius: 12px; padding: 10px 12px; margin: 10px 0 0; }
+.back-home { font-weight: 800; color: var(--green); text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 14px; background: var(--card); display: inline-block; }
 .stats { display: flex; gap: 10px; margin-top: 14px; }
 .stat { flex: 1; background: var(--green-soft); border-radius: 12px; padding: 10px; text-align: center; }
 .stat .v { font-size: 24px; font-weight: 800; color: var(--green); }

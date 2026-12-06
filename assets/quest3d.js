@@ -10,10 +10,15 @@
    FUN comes first. Progress saves in localStorage (highest level
    unlocked + current level per dhikr), same keys as the 2D game, so
    closing and reopening keeps everything.
-   Light on purpose: simple flat-coloured geometry, no shadows, no
-   textures, pixel ratio capped — built to run smoothly on a low-end
-   phone. If Three.js or WebGL is missing, quest.html falls back to the
-   2D game (quest.js) instead — never a blank page. */
+   Light on purpose: simple flat-coloured geometry, no shadows,
+   procedural canvas textures drawn once per level (no external images,
+   so the game stays fully offline), pixel ratio capped — built to run
+   smoothly on a low-end phone. The game NEVER starts by itself: the
+   runner waits for the first tap. Tap the left or right third of the
+   screen, or swipe, to switch between three lanes — dodge obstacles
+   sit in one lane only, so moving out of the way clears them. If
+   Three.js or WebGL is missing, quest.html falls back to the 2D game
+   (quest.js) instead — never a blank page. */
 (function () {
   "use strict";
 
@@ -260,6 +265,44 @@
     tetra: new THREE.TetrahedronGeometry(0.12)
   };
   function lam(color) { return new THREE.MeshLambertMaterial({ color: color }); }
+
+  /* Procedural canvas textures — drawn once per level, no external
+     images, so the game stays fully offline (the service worker caches
+     only what the page itself loads). The ground texture carries the
+     three lanes: its dashed lines sit at x = ±1.7, exactly where the
+     runner moves. */
+  var groundTex = null, skyTex = null;
+  function makeGroundTexture(ground, dark) {
+    var c = document.createElement("canvas");
+    c.width = 256; c.height = 256;
+    var x = c.getContext("2d");
+    x.fillStyle = ground; x.fillRect(0, 0, 256, 256);
+    for (var i = 0; i < 420; i++) {
+      x.fillStyle = Math.random() < 0.5 ? dark : "rgba(255,255,255,0.10)";
+      x.globalAlpha = 0.12 + Math.random() * 0.2;
+      x.beginPath(); x.arc(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 3, 0, Math.PI * 2); x.fill();
+    }
+    x.globalAlpha = 1;
+    x.strokeStyle = "rgba(255,255,255,0.55)"; x.lineWidth = 3;
+    x.setLineDash([18, 14]);
+    x.beginPath(); x.moveTo(85, 0); x.lineTo(85, 256); x.moveTo(171, 0); x.lineTo(171, 256); x.stroke();
+    x.setLineDash([]);
+    x.strokeStyle = dark; x.lineWidth = 6;
+    x.beginPath(); x.moveTo(4, 0); x.lineTo(4, 256); x.moveTo(252, 0); x.lineTo(252, 256); x.stroke();
+    var t = new THREE.CanvasTexture(c);
+    t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(1, 10);
+    return t;
+  }
+  function makeSkyTexture(top, bottom) {
+    var c = document.createElement("canvas");
+    c.width = 4; c.height = 256;
+    var x = c.getContext("2d");
+    var g = x.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, top); g.addColorStop(1, bottom);
+    x.fillStyle = g; x.fillRect(0, 0, 4, 256);
+    return new THREE.CanvasTexture(c);
+  }
   var MAT = {
     grey: lam(0x6f6a63), greyDark: lam(0x55504a), brown: lam(0x7a6a55),
     brownDark: lam(0x4a3527), green: lam(0x2e5b34), greenLight: lam(0x3a7d3a),
@@ -296,6 +339,7 @@
   var rafId = 0;
   var lastHint = "";
   var won = false;
+  var started = false; /* the game starts ONLY on the first tap — never on load */
 
   function makeRunner() {
     var g = new THREE.Group();
@@ -402,6 +446,10 @@
     if (sunDisc) { scene.remove(sunDisc); sunDisc = null; }
     var far = L.far;
     var i, m, x, z;
+    /* Later levels are visibly richer: more scenery, and from level 3
+       gold sparkles float in the sky of every world. */
+    var rich = 1 + (levelState(current.id).current - 1) * 0.3;
+    function n(base) { return Math.round(base * rich); }
     function place(mesh, minX, maxX) {
       x = (Math.random() < 0.5 ? -1 : 1) * (minX + Math.random() * (maxX - minX));
       z = -12 - Math.random() * 70;
@@ -411,35 +459,35 @@
     }
     if (far === "peaks" || far === "snow") {
       var peakMat = far === "snow" ? MAT.white : lam(0x5d8a6e);
-      for (i = 0; i < 7; i++) {
+      for (i = 0; i < n(7); i++) {
         m = new THREE.Mesh(GEO.coneTall, peakMat);
         m.scale.set(2.2 + Math.random() * 2, 2.5 + Math.random() * 2.5, 1);
         m.position.y = 2.2;
         place(m, 9, 22);
       }
     } else if (far === "valley" || far === "river") {
-      for (i = 0; i < 7; i++) {
+      for (i = 0; i < n(7); i++) {
         m = new THREE.Mesh(GEO.sphere, lam(0x7ba05b));
         m.scale.set(2.5 + Math.random() * 2, 1.2 + Math.random(), 1);
         m.position.y = 0.4;
         place(m, 9, 22);
       }
     } else if (far === "forest") {
-      for (i = 0; i < 9; i++) {
+      for (i = 0; i < n(9); i++) {
         m = new THREE.Mesh(GEO.coneTall, lam(0x2e5b34));
         m.scale.set(1.1, 1.6 + Math.random(), 1);
         m.position.y = 1.3;
         place(m, 6, 16);
       }
     } else if (far === "desert") {
-      for (i = 0; i < 6; i++) {
+      for (i = 0; i < n(6); i++) {
         m = new THREE.Mesh(GEO.cone, MAT.tan);
         m.scale.set(3 + Math.random() * 2, 1, 1);
         m.position.y = 0.3;
         place(m, 9, 22);
       }
       if (L.sky[0] === "#0b1f33" || L.sky[0] === "#1c0f08") {
-        for (i = 0; i < 14; i++) {
+        for (i = 0; i < n(14); i++) {
           m = new THREE.Mesh(GEO.sphereSmall, MAT.gold);
           m.scale.set(0.4, 0.4, 0.4);
           m.position.set((Math.random() - 0.5) * 60, 6 + Math.random() * 10, -30 - Math.random() * 40);
@@ -448,32 +496,43 @@
         }
       }
     } else if (far === "cave") {
-      for (i = 0; i < 6; i++) {
+      for (i = 0; i < n(6); i++) {
         m = new THREE.Mesh(GEO.sphereSmall, MAT.lava);
         m.scale.set(1.4, 1.4, 1.4);
         m.position.y = 0.4;
         place(m, 7, 18);
       }
     } else if (far === "sky") {
-      for (i = 0; i < 7; i++) {
+      for (i = 0; i < n(7); i++) {
         m = new THREE.Mesh(GEO.sphere, MAT.white);
         m.scale.set(1.6 + Math.random(), 0.7, 1);
         m.position.y = 2 + Math.random() * 4;
         place(m, 6, 20);
       }
     } else if (far === "garden") {
-      for (i = 0; i < 8; i++) {
+      for (i = 0; i < n(8); i++) {
         m = new THREE.Mesh(GEO.sphereSmall, MAT.gold);
         m.scale.set(1.1, 1.1, 1.1);
         m.position.y = 1.5 + Math.random() * 2;
         place(m, 6, 16);
       }
     } else if (far === "sunset") {
-      for (i = 0; i < 6; i++) {
+      for (i = 0; i < n(6); i++) {
         m = new THREE.Mesh(GEO.sphere, lam(0x7d4a26));
         m.scale.set(2.5 + Math.random() * 2, 1.1, 1);
         m.position.y = 0.3;
         place(m, 9, 22);
+      }
+    }
+    /* From level 3, gold sparkles float in the sky of every world —
+       each next level looks richer than the last. */
+    if (levelState(current.id).current >= 3) {
+      for (i = 0; i < 10; i++) {
+        m = new THREE.Mesh(GEO.sphereSmall, MAT.gold);
+        m.scale.set(0.5, 0.5, 0.5);
+        m.position.set((Math.random() - 0.5) * 50, 5 + Math.random() * 8, -25 - Math.random() * 40);
+        scene.add(m);
+        scenery.push(m);
       }
     }
     /* A big sun / moon disc far ahead, so every world has a sky anchor. */
@@ -485,9 +544,17 @@
 
   function applyLevel() {
     var L = levelDef();
-    scene.background = new THREE.Color(L.sky[0]);
-    scene.fog = new THREE.Fog(L.sky[0], 20, 68);
-    groundMat.color.set(L.ground);
+    /* Sky gradient (top colour to horizon colour) + textured ground.
+       Fog fades the far ground into the horizon colour, not the sky top. */
+    if (skyTex) skyTex.dispose();
+    skyTex = makeSkyTexture(L.sky[0], L.sky[1]);
+    scene.background = skyTex;
+    scene.fog = new THREE.Fog(L.sky[1], 20, 68);
+    if (groundTex) groundTex.dispose();
+    groundTex = makeGroundTexture(L.ground, L.dark);
+    groundMat.map = groundTex;
+    groundMat.color.set("#ffffff");
+    groundMat.needsUpdate = true;
     railMat.color.set(L.dark);
     buildScenery();
   }
@@ -515,7 +582,8 @@
     camera = new THREE.PerspectiveCamera(68, (stage.clientWidth || 360) / 260, 0.1, 120);
     camera.position.set(0, 2.5, 6.4);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x445544, 0.95));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x445544, 1.05));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.15));
     var dir = new THREE.DirectionalLight(0xffffff, 0.7);
     dir.position.set(4, 9, 5);
     scene.add(dir);
@@ -578,13 +646,16 @@
     var bob = Math.abs(Math.sin(runPhase)) * 0.06;
     runner.position.y = y + bob;
     runner.scale.y = sy;
+    runner.rotation.x = (moveAnim && (moveAnim.type === "jump" || moveAnim.type === "climb")) ? -0.15 : 0;
     var targetX = LANES[lane];
     laneX += (targetX - laneX) * Math.min(1, dt * 0.012);
     runner.position.x = laneX;
+    /* Lean into a lane change, so switching lanes feels like running. */
+    var lean = (LANES[lane] - laneX) * 0.10;
     if (now < stumbleUntil) {
-      runner.rotation.z = Math.sin(now / 30) * 0.16;
+      runner.rotation.z = lean + Math.sin(now / 30) * 0.16;
     } else {
-      runner.rotation.z = 0;
+      runner.rotation.z = lean;
     }
     var swing = Math.sin(runPhase) * 0.65;
     legL.rotation.x = swing;
@@ -606,7 +677,7 @@
     });
     if (best) {
       var mv = KINDS[best.userData.kind].move;
-      hint = mv === "jump" ? "Next: JUMP" : mv === "climb" ? "Next: CLIMB" : mv === "slide" ? "Next: SLIDE" : "Next: DODGE";
+      hint = mv === "jump" ? "Next: JUMP" : mv === "climb" ? "Next: CLIMB" : mv === "slide" ? "Next: SLIDE" : "Next: DODGE — move left or right";
     }
     if (hint !== lastHint) {
       lastHint = hint;
@@ -624,6 +695,14 @@
     try {
     var dt = lastT ? Math.min(50, now - lastT) : 16;
     lastT = now;
+    if (!started) {
+      /* The runner waits for the first tap — the game never starts by
+         itself. He only breathes gently until then. */
+      runPhase += dt * 0.002;
+      updateRunner(now, dt);
+      renderer.render(scene, camera);
+      return;
+    }
     var speed = levelSpeed();
     if (now < stumbleUntil) speed *= 0.55; /* a stumble only slows him briefly */
     var step = speed * dt / 1000;
@@ -644,11 +723,20 @@
       if (!o.userData.passed && o.position.z > 2.2) {
         o.userData.passed = true;
         if (!o.userData.cleared) {
-          stumbleUntil = now + 320;
-          var st = document.getElementById("quest-status");
-          if (st) st.textContent = lang() === "ur"
-            ? "لڑکھڑا گئے — کوئی بات نہیں، ہر دبانا شمار ہوتا ہے!"
-            : "Stumbled — no problem, every tap still counts!";
+          /* A dodge obstacle in another lane is cleared by moving out
+             of the way — no tap needed, no stumble. Only an obstacle
+             still in the runner's own lane can make him stumble. */
+          var kindMove = KINDS[o.userData.kind] ? KINDS[o.userData.kind].move : "";
+          if (kindMove === "dodge" && o.userData.lane !== lane) {
+            o.userData.cleared = true;
+            cleared++;
+          } else {
+            stumbleUntil = now + 320;
+            var st = document.getElementById("quest-status");
+            if (st) st.textContent = lang() === "ur"
+              ? "لڑکھڑا گئے — کوئی بات نہیں، ہر دبانا شمار ہوتا ہے!"
+              : "Stumbled — no problem, every tap still counts!";
+          }
         }
       }
       if (o.position.z > 9) {
@@ -763,6 +851,20 @@
     playChime();
   }
 
+  /* ---------------- start gate + lanes ---------------- */
+  function showStartNote() {
+    var el = document.getElementById("quest-start");
+    if (el) el.classList.remove("hidden");
+  }
+  function hideStartNote() {
+    var el = document.getElementById("quest-start");
+    if (el) el.classList.add("hidden");
+  }
+  /* Move one lane left (-1) or right (+1). Never leaves lanes 0–2. */
+  function switchLane(dir) {
+    lane = Math.max(0, Math.min(2, lane + dir));
+  }
+
   /* ---------------- level UI ---------------- */
   function worldLabel() {
     var st = levelState(current.id);
@@ -826,6 +928,9 @@
     if (st) st.textContent = "";
     var nx = document.getElementById("quest-next");
     if (nx) nx.textContent = "";
+    /* A fresh level waits for the first tap again. */
+    started = false;
+    showStartNote();
   }
 
   function setLevel(n) {
@@ -870,8 +975,18 @@
     document.getElementById("quest-twist").textContent = L === "ur" ? TWIST_UR[current.id] : TWIST_EN[current.id];
     document.getElementById("quest-count").textContent = count;
     document.getElementById("quest-fill").style.width = Math.min(100, count / TARGET * 100) + "%";
-    document.getElementById("quest-arabic").textContent = current.ar;
+    document.getElementById("quest-arabic").textContent = current.btnAr || current.ar;
     document.getElementById("quest-name").textContent = L === "ur" ? current.nameUr : current.name;
+    /* Recite card: the COMPLETE text, transliteration and meaning — for
+       Salawat this is the full Durood-e-Ibrahimi (Bukhari 3370), never
+       the short first line on its own. */
+    var ra = document.getElementById("recite-ar");
+    if (ra) {
+      ra.textContent = current.ar;
+      document.getElementById("recite-translit").textContent = current.translit || "";
+      document.getElementById("recite-en").textContent = current.en || "";
+      document.getElementById("recite-ref").textContent = current.ref || "";
+    }
     document.getElementById("quest-total").textContent = daily.total;
     document.getElementById("quest-streak").textContent = window.SDProgress.getStreak();
     var label = document.getElementById("quest-3d-label");
@@ -901,8 +1016,10 @@
     updateUI();
   }
 
-  /* Every tap = one dhikr + one parkour move, matched to the next obstacle. */
+  /* Every tap = one dhikr + one parkour move, matched to the next obstacle.
+     The first tap also starts the game — before it, the runner waits. */
   function tap() {
+    if (!started) { started = true; hideStartNote(); }
     count += 1;
     daily.total += 1;
     save("sd-daily", daily);
@@ -979,7 +1096,7 @@
     b.type = "button";
     var ar = document.createElement("span");
     ar.className = "arabic";
-    ar.textContent = p.ar;
+    ar.textContent = p.btnAr || p.ar;
     var nm = document.createElement("span");
     nm.textContent = p.name;
     b.appendChild(ar);
@@ -988,7 +1105,30 @@
     grid.appendChild(b);
   });
   document.getElementById("quest-tap").addEventListener("click", tap);
-  renderer.domElement.addEventListener("pointerdown", tap);
+  /* Tap anywhere on the game = one dhikr. Tap the left or right third
+     also moves a lane first; a swipe left/right moves a lane without
+     counting a dhikr. */
+  (function wireStageGestures() {
+    var ptrStart = null;
+    renderer.domElement.addEventListener("pointerdown", function (e) {
+      ptrStart = { x: e.clientX, y: e.clientY };
+    });
+    renderer.domElement.addEventListener("pointerup", function (e) {
+      if (!ptrStart) return;
+      var dx = e.clientX - ptrStart.x;
+      var rect = renderer.domElement.getBoundingClientRect();
+      var w = rect.width || 360;
+      var x = e.clientX - rect.left;
+      if (Math.abs(dx) > 30) {
+        switchLane(dx > 0 ? 1 : -1);
+      } else {
+        if (x < w / 3) switchLane(-1);
+        else if (x > w * 2 / 3) switchLane(1);
+        tap();
+      }
+      ptrStart = null;
+    });
+  })();
   document.getElementById("quest-reset").addEventListener("click", function () {
     resetWorld();
     updateUI();

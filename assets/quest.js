@@ -19,6 +19,7 @@
   var lastMilestone = 0;
   var audioCtx = null;
   var cleared = 0;
+  var started = false; /* the game starts ONLY on the first tap — never on load */
 
   /* ---------------- obstacle kinds: one look + one parkour move ---------------- */
   var KINDS = {
@@ -496,6 +497,7 @@
   function loop(now) {
     var dt = lastT ? Math.min(50, now - lastT) : 16;
     lastT = now;
+    if (!started) { drawScene(now); requestAnimationFrame(loop); return; }
     scroll += levelDef().speed * dt / 1000;
     runPhase += dt / 100;
     spawnObstacles();
@@ -591,6 +593,9 @@
     nextSpawn = 320;
     spawnIdx = 0;
     move = null;
+    started = false;
+    var sn = document.getElementById("quest-start");
+    if (sn) sn.classList.remove("hidden");
     var ms = document.getElementById("quest-milestone");
     if (ms) ms.classList.remove("show");
     var win = document.getElementById("quest-win");
@@ -640,8 +645,18 @@
     document.getElementById("quest-twist").textContent = L === "ur" ? TWIST_UR[current.id] : TWIST_EN[current.id];
     document.getElementById("quest-count").textContent = count;
     document.getElementById("quest-fill").style.width = Math.min(100, count / TARGET * 100) + "%";
-    document.getElementById("quest-arabic").textContent = current.ar;
+    document.getElementById("quest-arabic").textContent = current.btnAr || current.ar;
     document.getElementById("quest-name").textContent = L === "ur" ? current.nameUr : current.name;
+    /* Recite card: the COMPLETE text, transliteration and meaning — for
+       Salawat this is the full Durood-e-Ibrahimi (Bukhari 3370), never
+       the short first line on its own. */
+    var ra = document.getElementById("recite-ar");
+    if (ra) {
+      ra.textContent = current.ar;
+      document.getElementById("recite-translit").textContent = current.translit || "";
+      document.getElementById("recite-en").textContent = current.en || "";
+      document.getElementById("recite-ref").textContent = current.ref || "";
+    }
     document.getElementById("quest-total").textContent = daily.total;
     document.getElementById("quest-streak").textContent = window.SDProgress.getStreak();
     var done = document.getElementById("quest-complete");
@@ -668,8 +683,14 @@
     updateUI();
   }
 
-  /* Every tap = one dhikr + one parkour move, matched to the next obstacle. */
+  /* Every tap = one dhikr + one parkour move, matched to the next obstacle.
+     The first tap also starts the game — before it, the traveller waits. */
   function tap() {
+    if (!started) {
+      started = true;
+      var sn = document.getElementById("quest-start");
+      if (sn) sn.classList.add("hidden");
+    }
     count += 1;
     daily.total += 1;
     save("sd-daily", daily);
@@ -736,7 +757,7 @@
       b.type = "button";
       var ar = document.createElement("span");
       ar.className = "arabic";
-      ar.textContent = p.ar;
+      ar.textContent = p.btnAr || p.ar;
       var nm = document.createElement("span");
       nm.textContent = p.name;
       b.appendChild(ar);

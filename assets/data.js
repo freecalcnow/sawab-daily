@@ -4,17 +4,34 @@
 
 const DHIKR_PRESETS = [
   { id: "subhanallah", ar: "سُبْحَانَ اللهِ", name: "SubhanAllah", nameUr: "سبحان اللہ",
+    translit: "SubhanAllah",
     en: "Glory be to Allah.", ur: "اللہ پاک ہے۔" },
   { id: "alhamdulillah", ar: "الْحَمْدُ لِلَّهِ", name: "Alhamdulillah", nameUr: "الحمد للہ",
+    translit: "Alhamdulillah",
     en: "All praise is for Allah.", ur: "تمام تعریفیں اللہ کے لیے ہیں۔" },
   { id: "allahuakbar", ar: "اللهُ أَكْبَرُ", name: "Allahu Akbar", nameUr: "اللہ اکبر",
+    translit: "Allahu Akbar",
     en: "Allah is the Greatest.", ur: "اللہ سب سے بڑا ہے۔" },
   { id: "astaghfirullah", ar: "أَسْتَغْفِرُ اللهَ", name: "Astaghfirullah", nameUr: "استغفر اللہ",
+    translit: "Astaghfirullah",
     en: "I seek Allah's forgiveness.", ur: "میں اللہ سے معافی مانگتا ہوں۔" },
   { id: "lailaha", ar: "لَا إِلَهَ إِلَّا اللهُ", name: "La ilaha illallah", nameUr: "لا الہ الا اللہ",
-    en: "There is no god but Allah.", ur: "اللہ کے سوا کوئی معبود نہیں۔" },
-  { id: "salawat", ar: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ", name: "Salawat", nameUr: "درود شریف",
-    en: "O Allah, send blessings upon Muhammad.", ur: "اے اللہ! محمد ﷺ پر رحمت بھیج۔" }
+    translit: "La ilaha illallah",
+    en: "There is no god but Allah.", ur: "اللہ کے سوا کوئی معبود نہیں۔",
+    ref: "Jami' at-Tirmidhi 3383 (Hasan) — the best remembrance" },
+  /* Salawat is ALWAYS the complete Durood-e-Ibrahimi, exactly as the
+     Prophet ﷺ taught it — never the short first line on its own.
+     Verified against Sahih al-Bukhari 3370 (sunnah.com). The full
+     Arabic is shown wherever this dhikr is counted; the small preset
+     and tap buttons use btnAr (a label, not the recitation). */
+  { id: "salawat",
+    ar: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+    btnAr: "درودِ ابراہیمی",
+    name: "Salawat — Durood-e-Ibrahimi", nameUr: "درودِ ابراہیمی",
+    translit: "Allahumma salli ‘ala Muhammadin wa ‘ala ali Muhammadin, kama sallayta ‘ala Ibrahima wa ‘ala ali Ibrahima, innaka Hamidun Majid. Allahumma barik ‘ala Muhammadin wa ‘ala ali Muhammadin, kama barakta ‘ala Ibrahima wa ‘ala ali Ibrahima, innaka Hamidun Majid.",
+    en: "O Allah, send Your Mercy on Muhammad and on the family of Muhammad, as You sent Your Mercy on Abraham and on the family of Abraham, for You are the Most Praise-worthy, the Most Glorious. O Allah, send Your Blessings on Muhammad and on the family of Muhammad, as You sent Your Blessings on Abraham and on the family of Abraham, for You are the Most Praise-worthy, the Most Glorious.",
+    ur: "اے اللہ! محمد ﷺ اور آلِ محمد پر رحمت بھیج جیسے تو نے ابراہیم علیہ السلام اور آلِ ابراہیم پر رحمت بھیجی، بے شک تو قابلِ تعریف اور بزرگی والا ہے۔ اے اللہ! محمد ﷺ اور آلِ محمد پر برکت نازل فرما جیسے تو نے ابراہیم علیہ السلام اور آلِ ابراہیم پر برکت نازل فرمائی، بے شک تو قابلِ تعریف اور بزرگی والا ہے۔",
+    ref: "Sahih al-Bukhari 3370" }
 ];
 
 const VERSES = [
@@ -46,8 +63,8 @@ const VERSES = [
     ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾",
     title: "The Opening — The First Surah",
     titleUr: "سورۃ الفاتحہ — پہلی سورۃ",
-    en: "In the name of Allah, the Most Compassionate, the Most Merciful. All praise is for Allah, Lord of all worlds. The Most Compassionate, the Most Merciful. Master of the Day of Judgment. You alone we worship, and You alone we ask for help. Guide us to the straight path — the path of those You have blessed.",
-    ur: "اللہ کے نام سے جو بہت مہربان، نہایت رحم والا ہے۔ تمام تعریفیں اللہ کے لیے ہیں جو تمام جہانوں کا رب ہے۔ بہت مہربان، نہایت رحم والا۔ قیامت کے دن کا مالک۔ ہم صرف تیری عبادت کرتے ہیں اور صرف تجھی سے مدد مانگتے ہیں۔ ہمیں سیدھا راستہ دکھا — ان لوگوں کا راستہ جن پر تو نے انعام کیا۔" },
+    en: "In the name of Allah, the Most Compassionate, the Most Merciful. All praise is for Allah, Lord of all worlds. The Most Compassionate, the Most Merciful. Master of the Day of Judgment. You alone we worship, and You alone we ask for help. Guide us to the straight path — the path of those You have blessed, not the path of those who earned Your anger, nor of those who went astray.",
+    ur: "اللہ کے نام سے جو بہت مہربان، نہایت رحم والا ہے۔ تمام تعریفیں اللہ کے لیے ہیں جو تمام جہانوں کا رب ہے۔ بہت مہربان، نہایت رحم والا۔ قیامت کے دن کا مالک۔ ہم صرف تیری عبادت کرتے ہیں اور صرف تجھی سے مدد مانگتے ہیں۔ ہمیں سیدھا راستہ دکھا — ان لوگوں کا راستہ جن پر تو نے انعام کیا، نہ ان کا راستہ جن پر تیرا غضب ہوا، اور نہ گمراہوں کا۔" },
   { ref: "Surah Ar-Ra'd 13:28",
     ar: "الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
     title: "Hearts Find Rest in the Remembrance of Allah",
@@ -106,9 +123,9 @@ const DUAS = [
   { cat: "prayer", catEn: "After Prayer", catUr: "نماز کے بعد",
     title: "Ayat al-Kursi — After Every Prayer", titleUr: "آیت الکرسی — ہر نماز کے بعد",
     ar: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
-    translit: "Allahu la ilaha illa Huwal-Hayyul-Qayyum...",
-    en: "Allah — there is no god but He, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. His Throne covers the heavens and the earth.",
-    ur: "اللہ — اس کے سوا کوئی معبود نہیں، وہ زندہ ہے، سب کو سنبھالنے والا ہے۔ اسے نہ اونگھ آتی ہے نہ نیند۔ اس کی کرسی آسمانوں اور زمین پر چھائی ہوئی ہے۔",
+    translit: "Allahu la ilaha illa Huwal-Hayyul-Qayyum, la ta'khudhuhu sinatun wa la nawm, lahu ma fis-samawati wa ma fil-ard, man dhal-ladhi yashfa'u 'indahu illa bi-idhnih, ya'lamu ma bayna aydihim wa ma khalfahum, wa la yuhituna bi-shay'in min 'ilmihi illa bima sha', wasi'a kursiyyuhus-samawati wal-ard, wa la ya'uduhu hifzuhuma, wa Huwal-'Aliyyul-'Azim.",
+    en: "Allah — there is no god but He, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. Everything in the heavens and the earth belongs to Him. Who can intercede with Him except by His permission? He knows what is before them and what is behind them, and they grasp nothing of His knowledge except what He wills. His Throne covers the heavens and the earth, and guarding them does not tire Him. He is the Most High, the Greatest.",
+    ur: "اللہ — اس کے سوا کوئی معبود نہیں، وہ زندہ ہے اور ہر چیز کو سنبھالنے والا ہے۔ اسے نہ اونگھ آتی ہے نہ نیند۔ جو کچھ آسمانوں میں اور زمین میں ہے، سب اسی کا ہے۔ اس کے پاس اس کی اجازت کے بغیر کون سفارش کر سکتا ہے؟ وہ جانتا ہے جو ان کے آگے ہے اور جو ان کے پیچھے ہے، اور وہ اس کے علم میں سے کچھ بھی نہیں گھیر سکتے سوائے اس کے جو وہ چاہے۔ اس کی کرسی آسمانوں اور زمین کو گھیرے ہوئے ہے، اور ان کی حفاظت اسے تھکاتی نہیں۔ وہی سب سے بلند اور سب سے عظیم ہے۔",
     when: "After every prayer", whenUr: "ہر نماز کے بعد",
     ref: "Surah Al-Baqarah 2:255" },
   { cat: "daily", catEn: "Daily Life", catUr: "روزمرہ",

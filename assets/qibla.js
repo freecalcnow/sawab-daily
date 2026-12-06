@@ -11,6 +11,8 @@
   var bearing = 0;
   var heading = null;
   var compassOn = false;
+  var eventsSeen = 0; /* any orientation event at all, even a useless one */
+  var listenersAdded = false;
 
   function lang() { return window.SawabDaily ? window.SawabDaily.lang() : "en"; }
   function t(en, ur) { return lang() === "ur" ? ur : en; }
@@ -81,6 +83,15 @@
       if (live) live.style.display = "";
     }
     updateArrow();
+    updateHeadingLine();
+  }
+
+  function updateHeadingLine() {
+    var el = document.getElementById("compass-heading");
+    if (!el) return;
+    el.textContent = heading === null
+      ? t("Your heading: —", "آپ کی سمت: —")
+      : t("Your heading: " + Math.round(heading) + "°", "آپ کی سمت: " + Math.round(heading) + " ڈگری");
   }
 
   function updateArrow() {
@@ -96,12 +107,29 @@
   }
 
   function onOrientation(e) {
+    /* Only a TRUE heading counts — three sources, in order:
+       1. iOS webkitCompassHeading (a real compass heading, in degrees).
+       2. deviceorientationabsolute events (Android, absolute = true).
+       3. deviceorientation events with e.absolute === true.
+       A plain deviceorientation alpha is RELATIVE — it only measures
+       rotation since the page loaded, not North. Accepting it would
+       point the needle somewhere wrong, so it is ignored. */
     var h = null;
-    if (typeof e.webkitCompassHeading === "number") h = e.webkitCompassHeading;
-    else if (typeof e.alpha === "number") h = (360 - e.alpha) % 360;
+    if (typeof e.webkitCompassHeading === "number") {
+      h = e.webkitCompassHeading;
+    } else if (e.type === "deviceorientationabsolute") {
+      if (typeof e.alpha === "number") h = (360 - e.alpha) % 360;
+    } else if (e.absolute === true) {
+      if (typeof e.alpha === "number") h = (360 - e.alpha) % 360;
+    } else {
+      eventsSeen++;
+      return;
+    }
     if (h === null || isNaN(h)) return;
+    eventsSeen++;
     heading = h;
     updateArrow();
+    updateHeadingLine();
     var st = document.getElementById("compass-status");
     if (st) st.textContent = t("Compass on — turn your phone until the gold arrow points up.",
       "کمپاس آن ہے — فون گھمائیں یہاں تک کہ سنہری تیر اوپر کی طرف ہو۔");
@@ -141,13 +169,27 @@
       }
       function startListening() {
         compassOn = true;
-        window.addEventListener("deviceorientationabsolute", onOrientation, true);
-        window.addEventListener("deviceorientation", onOrientation, true);
+        if (!listenersAdded) {
+          listenersAdded = true;
+          window.addEventListener("deviceorientationabsolute", onOrientation, true);
+          window.addEventListener("deviceorientation", onOrientation, true);
+          window.addEventListener("compassneedscalibration", function () {
+            var st2 = document.getElementById("compass-status");
+            if (st2) st2.textContent = t("The compass needs calibration — move your phone in a small figure-8.",
+              "کمپاس کو کیلیبریشن چاہیے — فون کو چھوٹے 8 کی شکل میں گھمائیں۔");
+          }, true);
+        }
         if (st) st.textContent = t("Waiting for your device direction… turn your phone slowly. If the needle stays still, move the phone in a small figure-8.",
           "آپ کے فون کی سمت کا انتظار ہے… فون آہستہ گھمائیں۔ اگر سوئی نہ ہلے تو فون کو چھوٹے 8 کی شکل میں گھمائیں۔");
         setTimeout(function () {
           if (heading === null && st) {
-            st.textContent = noSensorText();
+            /* Say exactly what happened: no events at all, or events
+               that were not a true compass heading. Either way, the
+               big bearing number above stays the honest answer. */
+            st.textContent = eventsSeen > 0
+              ? t("Your browser shared movement, but not a true compass heading — face " + Math.round(bearing) + "° from North. Use any compass app.",
+                "آپ کے براؤزر نے حرکت بتائی لیکن درست سمت نہیں — شمال سے " + Math.round(bearing) + " ڈگری کی طرف منہ کریں۔ کوئی بھی کمپاس ایپ استعمال کریں۔")
+              : noSensorText();
           }
         }, 3000);
       }

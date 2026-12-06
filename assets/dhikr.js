@@ -100,8 +100,18 @@
     document.getElementById("count-num").textContent = count;
     document.getElementById("count-of").textContent = "/ " + TARGET;
     document.getElementById("progress-fill").style.width = Math.min(100, count / TARGET * 100) + "%";
-    document.getElementById("tap-arabic").textContent = current.ar;
+    document.getElementById("tap-arabic").textContent = current.btnAr || current.ar;
     document.getElementById("tap-name").textContent = L === "ur" ? current.nameUr : current.name;
+    /* Recite card: the COMPLETE text, transliteration and meaning — for
+       Salawat this is the full Durood-e-Ibrahimi (Bukhari 3370), never
+       the short first line on its own. */
+    var ra = document.getElementById("recite-ar");
+    if (ra) {
+      ra.textContent = current.ar;
+      document.getElementById("recite-translit").textContent = current.translit || "";
+      document.getElementById("recite-en").textContent = current.en || "";
+      document.getElementById("recite-ref").textContent = current.ref || "";
+    }
     document.getElementById("today-total").textContent = daily.total;
     document.getElementById("streak-num").textContent = streakData.streak;
     var done = document.getElementById("complete-msg");
@@ -158,7 +168,7 @@
       b.type = "button";
       var ar = document.createElement("span");
       ar.className = "arabic";
-      ar.textContent = p.ar;
+      ar.textContent = p.btnAr || p.ar;
       var nm = document.createElement("span");
       nm.textContent = p.name;
       b.appendChild(ar);
