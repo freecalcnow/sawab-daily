@@ -140,7 +140,7 @@
       { nameEn: "Green Valley Run", nameUr: "سبز وادی", far: "valley", sky: ["#a8d8ea", "#fdf8ef"], ground: "#7ba05b", dark: "#5d7a45", kinds: ["rock", "boulder"], speed: 49 },
       { nameEn: "Snowy Ridge", nameUr: "برفانی چوٹی", far: "snow", sky: ["#cfe6f5", "#ffffff"], ground: "#e8eef2", dark: "#c3d2dc", kinds: ["ledge", "gap"], speed: 52 },
       { nameEn: "Forest Trail", nameUr: "جنگل کی پگڈنڈی", far: "forest", sky: ["#9fd3a8", "#eef7e6"], ground: "#5d7a45", dark: "#46603a", kinds: ["thorns", "branch"], speed: 55 },
-      { nameEn: "Highway Rush", nameUr: "شاہراہ کی دوڑ", far: "city", sky: ["#7ec8e3", "#fde8c8"], ground: "#3a3a3f", dark: "#242428", kinds: ["barrier", "car"], speed: 58 }
+      { nameEn: "Highway Rush", nameUr: "شاہراہ کی دوڑ", far: "city", sky: ["#7ec8e3", "#fde8c8"], ground: "#3a3a3f", dark: "#242428", kinds: ["barrier", "car"], doneEn: "You conquered the highway!", doneUr: "آپ شاہراہ فتح کر گئے!", speed: 58 }
     ],
     alhamdulillah: [
       { nameEn: "Cross the Bridge", nameUr: "پل عبور کریں", far: "valley", sky: ["#a8d8ea", "#fdf8ef"], ground: "#a67c52", dark: "#7d5c38", kinds: ["gap", "vine"], speed: 46 },
@@ -926,7 +926,7 @@
       ? (L === "ur" ? "ماشاء اللہ! 33 مکمل — ایک تہائی راستہ طے۔" : "MashaAllah — 33 done. One third of the way.")
       : n === 99
       ? (L === "ur" ? "ماشاء اللہ! 99 مکمل — ایک اور باقی۔" : "MashaAllah — 99 done. One more to go.")
-      : (L === "ur" ? "ماشاء اللہ! 100 مکمل — " + DONE_UR[current.id] : "MashaAllah — 100 done. " + DONE_EN[current.id]);
+      : (L === "ur" ? "ماشاء اللہ! 100 مکمل — " + (levelDef().doneUr || DONE_UR[current.id]) : "MashaAllah — 100 done. " + (levelDef().doneEn || DONE_EN[current.id]));
     msg.textContent = text;
     msg.classList.remove("show");
     void msg.offsetWidth;
@@ -953,6 +953,7 @@
   function worldLabel() {
     var st = levelState(current.id);
     var n = count;
+    if (current.id === "subhanallah" && st.current === 5) return "Level 5 — Distance: " + n * 10 + " m";
     if (current.id === "subhanallah") return "Level " + st.current + " — Height: " + n * 30 + " m";
     if (current.id === "allahuakbar") return "Level " + st.current + " — Height: " + n * 100 + " m";
     if (current.id === "alhamdulillah") return "Level " + st.current + " — Bridge: " + n + " m crossed";
@@ -1079,8 +1080,8 @@
     if (count >= TARGET) {
       done.classList.remove("hidden");
       done.textContent = L === "ur"
-        ? "ماشاء اللہ! لیول مکمل — " + DONE_UR[current.id] + " اگلا ذکر منتخب کریں۔"
-        : "MashaAllah! Level complete — " + DONE_EN[current.id] + " Pick the next dhikr.";
+        ? "ماشاء اللہ! لیول مکمل — " + (levelDef().doneUr || DONE_UR[current.id]) + " اگلا ذکر منتخب کریں۔"
+        : "MashaAllah! Level complete — " + (levelDef().doneEn || DONE_EN[current.id]) + " Pick the next dhikr.";
     } else {
       done.classList.add("hidden");
     }
