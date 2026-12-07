@@ -34,7 +34,9 @@
     thorns:     { move: "jump",  moveEn: "Jumped over the thorn bush!", moveUr: "کانٹے دار جھاڑی پر سے چھلانگ لگائی!" },
     branch:     { move: "slide", moveEn: "Slid under the low branch!",  moveUr: "نیچی شاخ کے نیچے سے گزر گئے!" },
     dune:       { move: "climb", moveEn: "Climbed the dune!",           moveUr: "ٹیلے پر چڑھ گئے!" },
-    rock:       { move: "dodge", moveEn: "Dodged the rock!",            moveUr: "پتھر سے بچ گئے!" }
+    rock:       { move: "dodge", moveEn: "Dodged the rock!",            moveUr: "پتھر سے بچ گئے!" },
+    barrier:    { move: "jump",  moveEn: "Jumped over the traffic barrier!", moveUr: "ٹریفک رکاوٹ پر سے چھلانگ لگائی!" },
+    car:        { move: "dodge", moveEn: "Dodged the parked car!",     moveUr: "کھڑی گاڑی سے بچ گئے!" }
   };
 
   /* ---------------- 5 levels per dhikr — 30 different worlds ----------------
@@ -47,7 +49,7 @@
       { nameEn: "Green Valley Run", nameUr: "سبز وادی", far: "valley", layout: "trail", sky: ["#a8d8ea", "#fdf8ef"], ground: "#7ba05b", dark: "#5d7a45", kinds: ["rock", "boulder"], speed: 49, gap: 245 },
       { nameEn: "Snowy Ridge", nameUr: "برفانی چوٹی", far: "snow", layout: "steps", sky: ["#cfe6f5", "#ffffff"], ground: "#e8eef2", dark: "#c3d2dc", kinds: ["ledge", "gap"], speed: 52, gap: 240 },
       { nameEn: "Forest Trail", nameUr: "جنگل کی پگڈنڈی", far: "forest", layout: "waves", sky: ["#9fd3a8", "#eef7e6"], ground: "#5d7a45", dark: "#46603a", kinds: ["thorns", "branch"], speed: 55, gap: 235 },
-      { nameEn: "Sunset Peak", nameUr: "غروب آفتاب کی چوٹی", far: "sunset", layout: "steps", sky: ["#f5a623", "#fde8c8"], ground: "#a5673a", dark: "#7d4a26", kinds: ["boulder", "rock"], speed: 58, gap: 230 }
+      { nameEn: "Highway Rush", nameUr: "شاہراہ کی دوڑ", far: "city", layout: "trail", sky: ["#7ec8e3", "#fde8c8"], ground: "#3a3a3f", dark: "#242428", kinds: ["barrier", "car"], speed: 58, gap: 230 }
     ],
     alhamdulillah: [
       { nameEn: "Cross the Bridge", nameUr: "پل عبور کریں", far: "valley", layout: "bridge", sky: ["#a8d8ea", "#fdf8ef"], ground: "#a67c52", dark: "#7d5c38", kinds: ["gap", "vine"], speed: 46, gap: 250 },
@@ -97,7 +99,7 @@
     salawat: "پورا راستہ روشن ہو گیا!", lailaha: "پورا آسمان چمک رہا ہے!"
   };
   var TWIST_EN = {
-    subhanallah: "He runs up the mountain trail. Tap to jump boulders and climb rock ledges.",
+    subhanallah: "He runs up the mountain trail. Tap to jump boulders and climb rock ledges. The final level is a highway rush through the city — jump the traffic barriers and dodge the parked cars.",
     alhamdulillah: "He runs across a rope bridge over a valley. Tap to jump the gaps and slide under the vines.",
     astaghfirullah: "He runs through a dark cave. Tap to jump the lava pools and slide under the stalactites.",
     allahuakbar: "He runs on clouds in the open sky. Tap to jump the gaps and dodge the storm clouds.",
@@ -105,7 +107,7 @@
     lailaha: "He runs across desert dunes at night. Tap to climb the dunes and dodge the rocks."
   };
   var TWIST_UR = {
-    subhanallah: "وہ پہاڑ کی پگڈنڈی پر دوڑ رہا ہے۔ پتھروں پر سے چھلانگ لگائیں اور چٹانوں پر چڑھیں۔",
+    subhanallah: "وہ پہاڑ کی پگڈنڈی پر دوڑ رہا ہے۔ پتھروں پر سے چھلانگ لگائیں اور چٹانوں پر چڑھیں۔ آخری لیول شہر کی شاہراہ کی دوڑ ہے — ٹریفک رکاوٹوں پر سے چھلانگ لگائیں اور کھڑی گاڑیوں سے بچیں۔",
     alhamdulillah: "وہ وادی کے اوپر رسی کے پل پر دوڑ رہا ہے۔ خالی جگہوں پر سے چھلانگ لگائیں اور بیلوں کے نیچے سے گزریں۔",
     astaghfirullah: "وہ اندھیرے غار میں دوڑ رہا ہے۔ لاوے کے تالابوں پر سے چھلانگ لگائیں اور چٹانوں کے نیچے سے گزریں۔",
     allahuakbar: "وہ کھلے آسمان میں بادلوں پر دوڑ رہا ہے۔ خالی جگہوں پر سے چھلانگ لگائیں اور طوفانی بادلوں سے بچیں۔",
@@ -300,6 +302,25 @@
       c.strokeStyle = "rgba(255,255,255,0.7)"; c.lineWidth = 2;
       c.beginPath(); c.moveTo(20, 210); c.quadraticCurveTo(90, 204, 160, 210);
       c.moveTo(200, 224); c.quadraticCurveTo(270, 218, 340, 224); c.stroke();
+    } else if (far === "city") {
+      /* Highway Rush: buildings with lit windows and street lights. */
+      sun(c, 310, 34, 18);
+      for (i = -1; i < 4; i++) {
+        x = i * 130 - off;
+        var bh = 70 + ((i * 37) % 50);
+        c.fillStyle = i % 2 ? "#3d4a5c" : "#5a6b7d";
+        c.fillRect(x, 200 - bh, 84, bh);
+        c.fillStyle = "#ffd166";
+        for (var wy = 0; wy < 4; wy++) {
+          for (var wx = 0; wx < 4; wx++) {
+            if ((i + wy + wx) % 2) c.fillRect(x + 8 + wx * 18, 200 - bh + 10 + wy * 16, 8, 9);
+          }
+        }
+        c.fillStyle = "#55504a";
+        c.fillRect(x + 96, 120, 3, 80);
+        c.fillStyle = "#e8c766";
+        c.beginPath(); c.arc(x + 97, 116, 5, 0, Math.PI * 2); c.fill();
+      }
     }
   }
 
@@ -422,6 +443,24 @@
       c.fillStyle = "#8a8378";
       c.beginPath(); c.arc(sx, gy - 10, 13, 0, Math.PI * 2); c.fill();
       c.beginPath(); c.arc(sx - 9, gy - 4, 7, 0, Math.PI * 2); c.fill();
+    } else if (kind === "barrier") {
+      c.fillStyle = "#e85d04";
+      c.fillRect(sx - 18, gy - 26, 36, 10);
+      c.fillStyle = "#f5f5f5";
+      for (var b = 0; b < 4; b++) c.fillRect(sx - 18 + b * 9, gy - 26, 5, 10);
+      c.fillStyle = "#55504a";
+      c.fillRect(sx - 16, gy - 16, 4, 16);
+      c.fillRect(sx + 12, gy - 16, 4, 16);
+    } else if (kind === "car") {
+      c.fillStyle = "#d62828";
+      c.fillRect(sx - 20, gy - 20, 40, 14);
+      c.fillStyle = "#1d3557";
+      c.fillRect(sx - 12, gy - 30, 22, 12);
+      c.fillStyle = "#14100c";
+      c.beginPath(); c.arc(sx - 11, gy - 6, 5, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.arc(sx + 11, gy - 6, 5, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#e8c766";
+      c.fillRect(sx + 18, gy - 18, 3, 4);
     }
     c.restore();
   }

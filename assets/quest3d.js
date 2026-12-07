@@ -126,7 +126,9 @@
     thorns:     { move: "jump",  moveEn: "Jumped over the thorn bush!", moveUr: "کانٹے دار جھاڑی پر سے چھلانگ لگائی!" },
     branch:     { move: "slide", moveEn: "Slid under the low branch!",  moveUr: "نیچی شاخ کے نیچے سے گزر گئے!" },
     dune:       { move: "climb", moveEn: "Climbed the dune!",           moveUr: "ٹیلے پر چڑھ گئے!" },
-    rock:       { move: "dodge", moveEn: "Dodged the rock!",            moveUr: "پتھر سے بچ گئے!" }
+    rock:       { move: "dodge", moveEn: "Dodged the rock!",            moveUr: "پتھر سے بچ گئے!" },
+    barrier:    { move: "jump",  moveEn: "Jumped over the traffic barrier!", moveUr: "ٹریفک رکاوٹ پر سے چھلانگ لگائی!" },
+    car:        { move: "dodge", moveEn: "Dodged the parked car!",     moveUr: "کھڑی گاڑی سے بچ گئے!" }
   };
 
   /* ---------------- 5 levels per dhikr — 30 different worlds ----------------
@@ -138,7 +140,7 @@
       { nameEn: "Green Valley Run", nameUr: "سبز وادی", far: "valley", sky: ["#a8d8ea", "#fdf8ef"], ground: "#7ba05b", dark: "#5d7a45", kinds: ["rock", "boulder"], speed: 49 },
       { nameEn: "Snowy Ridge", nameUr: "برفانی چوٹی", far: "snow", sky: ["#cfe6f5", "#ffffff"], ground: "#e8eef2", dark: "#c3d2dc", kinds: ["ledge", "gap"], speed: 52 },
       { nameEn: "Forest Trail", nameUr: "جنگل کی پگڈنڈی", far: "forest", sky: ["#9fd3a8", "#eef7e6"], ground: "#5d7a45", dark: "#46603a", kinds: ["thorns", "branch"], speed: 55 },
-      { nameEn: "Sunset Peak", nameUr: "غروب آفتاب کی چوٹی", far: "sunset", sky: ["#f5a623", "#fde8c8"], ground: "#a5673a", dark: "#7d4a26", kinds: ["boulder", "rock"], speed: 58 }
+      { nameEn: "Highway Rush", nameUr: "شاہراہ کی دوڑ", far: "city", sky: ["#7ec8e3", "#fde8c8"], ground: "#3a3a3f", dark: "#242428", kinds: ["barrier", "car"], speed: 58 }
     ],
     alhamdulillah: [
       { nameEn: "Cross the Bridge", nameUr: "پل عبور کریں", far: "valley", sky: ["#a8d8ea", "#fdf8ef"], ground: "#a67c52", dark: "#7d5c38", kinds: ["gap", "vine"], speed: 46 },
@@ -188,7 +190,7 @@
     salawat: "پورا راستہ روشن ہو گیا!", lailaha: "پورا آسمان چمک رہا ہے!"
   };
   var TWIST_EN = {
-    subhanallah: "He runs up a 3D mountain trail. Tap to jump boulders and climb rock ledges.",
+    subhanallah: "He runs up a 3D mountain trail. Tap to jump boulders and climb rock ledges. The final level is a highway rush through the city — jump the traffic barriers and dodge the parked cars.",
     alhamdulillah: "He runs across a 3D rope bridge over a valley. Tap to jump the gaps and slide under the vines.",
     astaghfirullah: "He runs through a dark 3D cave. Tap to jump the lava pools and slide under the stalactites.",
     allahuakbar: "He runs on clouds in the open 3D sky. Tap to jump the gaps and dodge the storm clouds.",
@@ -196,7 +198,7 @@
     lailaha: "He runs across 3D desert dunes at night. Tap to climb the dunes and dodge the rocks."
   };
   var TWIST_UR = {
-    subhanallah: "وہ تھری ڈی پہاڑ کی پگڈنڈی پر دوڑ رہا ہے۔ پتھروں پر سے چھلانگ لگائیں اور چٹانوں پر چڑھیں۔",
+    subhanallah: "وہ تھری ڈی پہاڑ کی پگڈنڈی پر دوڑ رہا ہے۔ پتھروں پر سے چھلانگ لگائیں اور چٹانوں پر چڑھیں۔ آخری لیول شہر کی شاہراہ کی دوڑ ہے — ٹریفک رکاوٹوں پر سے چھلانگ لگائیں اور کھڑی گاڑیوں سے بچیں۔",
     alhamdulillah: "وہ تھری ڈی وادی کے اوپر رسی کے پل پر دوڑ رہا ہے۔ خالی جگہوں پر سے چھلانگ لگائیں اور بیلوں کے نیچے سے گزریں۔",
     astaghfirullah: "وہ تھری ڈی اندھیرے غار میں دوڑ رہا ہے۔ لاوے کے تالابوں پر سے چھلانگ لگائیں اور چٹانوں کے نیچے سے گزریں۔",
     allahuakbar: "وہ تھری ڈی کھلے آسمان میں بادلوں پر دوڑ رہا ہے۔ خالی جگہوں پر سے چھلانگ لگائیں اور طوفانی بادلوں سے بچیں۔",
@@ -272,7 +274,9 @@
      three lanes: its dashed lines sit at x = ±1.7, exactly where the
      runner moves. */
   var groundTex = null, skyTex = null;
-  function makeGroundTexture(ground, dark) {
+  /* edge: optional edge-line colour for the road (yellow on the highway,
+     otherwise the dark ground shade). */
+  function makeGroundTexture(ground, dark, edge) {
     var c = document.createElement("canvas");
     c.width = 256; c.height = 256;
     var x = c.getContext("2d");
@@ -287,7 +291,7 @@
     x.setLineDash([18, 14]);
     x.beginPath(); x.moveTo(85, 0); x.lineTo(85, 256); x.moveTo(171, 0); x.lineTo(171, 256); x.stroke();
     x.setLineDash([]);
-    x.strokeStyle = dark; x.lineWidth = 6;
+    x.strokeStyle = edge || dark; x.lineWidth = 6;
     x.beginPath(); x.moveTo(4, 0); x.lineTo(4, 256); x.moveTo(252, 0); x.lineTo(252, 256); x.stroke();
     var t = new THREE.CanvasTexture(c);
     t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping;
@@ -303,6 +307,35 @@
     x.fillStyle = g; x.fillRect(0, 0, 4, 256);
     return new THREE.CanvasTexture(c);
   }
+  /* Orange/white diagonal stripes for the traffic barrier. */
+  function makeBarrierTexture() {
+    var c = document.createElement("canvas");
+    c.width = 128; c.height = 16;
+    var x = c.getContext("2d");
+    x.fillStyle = "#f5f5f5"; x.fillRect(0, 0, 128, 16);
+    x.fillStyle = "#e85d04";
+    for (var i = 0; i < 8; i++) {
+      x.beginPath();
+      x.moveTo(i * 16, 16); x.lineTo(i * 16 + 8, 0);
+      x.lineTo(i * 16 + 16, 0); x.lineTo(i * 16 + 8, 16);
+      x.closePath(); x.fill();
+    }
+    return new THREE.CanvasTexture(c);
+  }
+  /* City building facade: dark wall with a grid of lit windows. */
+  function makeBuildingTexture(base) {
+    var c = document.createElement("canvas");
+    c.width = 64; c.height = 128;
+    var x = c.getContext("2d");
+    x.fillStyle = base || "#3d4a5c"; x.fillRect(0, 0, 64, 128);
+    for (var r = 0; r < 8; r++) {
+      for (var col = 0; col < 4; col++) {
+        x.fillStyle = Math.random() < 0.55 ? "#ffd166" : "#20262e";
+        x.fillRect(6 + col * 14, 8 + r * 15, 9, 10);
+      }
+    }
+    return new THREE.CanvasTexture(c);
+  }
   var MAT = {
     grey: lam(0x6f6a63), greyDark: lam(0x55504a), brown: lam(0x7a6a55),
     brownDark: lam(0x4a3527), green: lam(0x2e5b34), greenLight: lam(0x3a7d3a),
@@ -311,7 +344,8 @@
     lava: new THREE.MeshBasicMaterial({ color: 0xe25822 }),
     lavaHot: new THREE.MeshBasicMaterial({ color: 0xf5a623 }),
     gold: new THREE.MeshBasicMaterial({ color: 0xe8c766 }),
-    goldLam: lam(0xc9a227)
+    goldLam: lam(0xc9a227),
+    barrier: new THREE.MeshLambertMaterial({ map: makeBarrierTexture() })
   };
 
   var stage = document.getElementById("quest-stage");
@@ -420,6 +454,25 @@
       add(new THREE.Mesh(GEO.tetra, MAT.gold), 0, 0.7, 0);
     } else if (kindName === "rock") {
       add(new THREE.Mesh(GEO.rockBig, MAT.greyDark), 0, 0.65, 0);
+    } else if (kindName === "barrier") {
+      add(new THREE.Mesh(GEO.bar, MAT.barrier), 0, 0.85, 0);
+      [-2.0, 2.0].forEach(function (x) {
+        var leg = new THREE.Mesh(GEO.box, MAT.greyDark);
+        leg.scale.set(0.14, 0.7, 0.14);
+        add(leg, x, 0.35, 0);
+      });
+    } else if (kindName === "car") {
+      add(new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.55, 2.6), lam(0xd62828)), 0, 0.42, 0);
+      add(new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.5, 1.3), lam(0x1d3557)), 0, 0.9, -0.15);
+      [-0.75, 0.75].forEach(function (x) {
+        [-0.85, 0.85].forEach(function (z) {
+          var wheel = new THREE.Mesh(GEO.box, MAT.black);
+          wheel.scale.set(0.18, 0.34, 0.34);
+          add(wheel, x, 0.17, z);
+        });
+      });
+      add(new THREE.Mesh(GEO.sphereSmall, MAT.gold), -0.55, 0.45, 1.31);
+      add(new THREE.Mesh(GEO.sphereSmall, MAT.gold), 0.55, 0.45, 1.31);
     }
     g.position.set(LANES[laneIdx], 0, -48);
     g.userData = { kind: kindName, lane: laneIdx, cleared: false, passed: false };
@@ -523,6 +576,35 @@
         m.position.y = 0.3;
         place(m, 9, 22);
       }
+    } else if (far === "city") {
+      /* Highway Rush: buildings with lit windows on both sides of the
+         road, plus a row of street lights down each side — the Subway
+         Surfers / Temple Run look. */
+      var bMat1 = new THREE.MeshLambertMaterial({ map: makeBuildingTexture() });
+      var bMat2 = new THREE.MeshLambertMaterial({ map: makeBuildingTexture("#5a6b7d") });
+      for (i = 0; i < n(8); i++) {
+        var h = 3 + Math.random() * 6;
+        m = new THREE.Mesh(GEO.box, Math.random() < 0.5 ? bMat1 : bMat2);
+        m.scale.set(2.2 + Math.random() * 1.6, h, 2.2 + Math.random() * 1.6);
+        m.position.y = h / 2;
+        place(m, 7, 20);
+      }
+      for (var lz = -8; lz > -80; lz -= 12) {
+        [-3.6, 3.6].forEach(function (lx) {
+          var pole = new THREE.Mesh(GEO.box, MAT.greyDark);
+          pole.scale.set(0.12, 3.4, 0.12);
+          pole.position.set(lx, 1.7, lz);
+          pole.userData.keepX = true;
+          scene.add(pole);
+          scenery.push(pole);
+          var lamp = new THREE.Mesh(GEO.sphereSmall, MAT.gold);
+          lamp.scale.set(1.1, 1.1, 1.1);
+          lamp.position.set(lx * 0.92, 3.45, lz);
+          lamp.userData.keepX = true;
+          scene.add(lamp);
+          scenery.push(lamp);
+        });
+      }
     }
     /* From level 3, gold sparkles float in the sky of every world —
        each next level looks richer than the last. */
@@ -551,7 +633,7 @@
     scene.background = skyTex;
     scene.fog = new THREE.Fog(L.sky[1], 20, 68);
     if (groundTex) groundTex.dispose();
-    groundTex = makeGroundTexture(L.ground, L.dark);
+    groundTex = makeGroundTexture(L.ground, L.dark, L.far === "city" ? "#f5c542" : null);
     groundMat.map = groundTex;
     groundMat.color.set("#ffffff");
     groundMat.needsUpdate = true;
@@ -756,7 +838,9 @@
       m.position.z += step;
       if (m.position.z > 10) {
         m.position.z -= 85;
-        m.position.x = (Math.random() < 0.5 ? -1 : 1) * (6 + Math.random() * 16);
+        /* Street lights keep their roadside x; everything else
+           re-scatters to a new random side. */
+        if (!m.userData.keepX) m.position.x = (Math.random() < 0.5 ? -1 : 1) * (6 + Math.random() * 16);
       }
     });
     for (i = sparkles.length - 1; i >= 0; i--) {
