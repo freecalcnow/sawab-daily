@@ -10,6 +10,7 @@
   var KAABA_LAT = 21.4225, KAABA_LON = 39.8262;
   var bearing = 0;
   var heading = null;
+  var headingSource = null; /* "true" (compass heading) or "fallback" (plain deviceorientation alpha) */
   var compassOn = false;
   var eventsSeen = 0; /* any orientation event at all, even a useless one */
   var listenersAdded = false;
@@ -89,9 +90,13 @@
   function updateHeadingLine() {
     var el = document.getElementById("compass-heading");
     if (!el) return;
-    el.textContent = heading === null
-      ? t("Your heading: —", "آپ کی سمت: —")
-      : t("Your heading: " + Math.round(heading) + "°", "آپ کی سمت: " + Math.round(heading) + " ڈگری");
+    if (heading === null) {
+      el.textContent = compassOn
+        ? t("Your heading: waiting for your phone…", "آپ کی سمت: آپ کے فون کا انتظار…")
+        : t("Your heading: —", "آپ کی سمت: —");
+    } else {
+      el.textContent = t("Your heading: " + Math.round(heading) + "°", "آپ کی سمت: " + Math.round(heading) + " ڈگری");
+    }
   }
 
   function updateArrow() {
@@ -107,32 +112,40 @@
   }
 
   function onOrientation(e) {
-    /* Only a TRUE heading counts — three sources, in order:
+    /* Heading sources, in order of trust:
        1. iOS webkitCompassHeading (a real compass heading, in degrees).
        2. deviceorientationabsolute events (Android, absolute = true).
        3. deviceorientation events with e.absolute === true.
-       A plain deviceorientation alpha is RELATIVE — it only measures
-       rotation since the page loaded, not North. Accepting it would
-       point the needle somewhere wrong, so it is ignored. */
+       4. FALLBACK: plain deviceorientation alpha. On Android this is
+       normally the real compass heading too — but many phones and
+       in-app browsers never set e.absolute, so insisting on it left
+       the needle dead on the owner's phone. The alpha is still the
+       device's own sensor reading, never invented; the status line
+       says plainly when the fallback is in use, so the bearing number
+       above stays the trusted answer if the arrow looks wrong. */
     var h = null;
+    var src = null;
     if (typeof e.webkitCompassHeading === "number") {
-      h = e.webkitCompassHeading;
+      h = e.webkitCompassHeading; src = "true";
     } else if (e.type === "deviceorientationabsolute") {
-      if (typeof e.alpha === "number") h = (360 - e.alpha) % 360;
+      if (typeof e.alpha === "number") { h = (360 - e.alpha) % 360; src = "true"; }
     } else if (e.absolute === true) {
-      if (typeof e.alpha === "number") h = (360 - e.alpha) % 360;
-    } else {
-      eventsSeen++;
-      return;
+      if (typeof e.alpha === "number") { h = (360 - e.alpha) % 360; src = "true"; }
+    } else if (typeof e.alpha === "number") {
+      h = (360 - e.alpha) % 360; src = "fallback";
     }
-    if (h === null || isNaN(h)) return;
+    if (h === null || isNaN(h)) { eventsSeen++; return; }
     eventsSeen++;
     heading = h;
+    headingSource = src;
     updateArrow();
     updateHeadingLine();
     var st = document.getElementById("compass-status");
-    if (st) st.textContent = t("Compass on — turn your phone until the gold arrow points up.",
-      "کمپاس آن ہے — فون گھمائیں یہاں تک کہ سنہری تیر اوپر کی طرف ہو۔");
+    if (st) st.textContent = src === "fallback"
+      ? t("Compass on — turn your phone until the gold arrow points up. (Approximate heading: if the arrow looks wrong, use the bearing number above.)",
+          "کمپاس آن ہے — فون گھمائیں یہاں تک کہ سنہری تیر اوپر کی طرف ہو۔ (تقریبی سمت: اگر تیر غلط لگے تو اوپر دیا گیا ڈگری نمبر استعمال کریں۔)")
+      : t("Compass on — turn your phone until the gold arrow points up.",
+          "کمپاس آن ہے — فون گھمائیں یہاں تک کہ سنہری تیر اوپر کی طرف ہو۔");
   }
 
   window.renderDynamic = renderAll;
@@ -169,6 +182,7 @@
       }
       function startListening() {
         compassOn = true;
+        updateHeadingLine(); /* heading line now reads "waiting…" instead of "—" */
         if (!listenersAdded) {
           listenersAdded = true;
           window.addEventListener("deviceorientationabsolute", onOrientation, true);

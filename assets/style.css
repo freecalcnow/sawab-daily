@@ -203,6 +203,19 @@ body.theme-heart header.site { background: linear-gradient(160deg, #0b3d2e 30%, 
   font-size: 13px; font-weight: 800; border-radius: 8px; padding: 4px 9px;
   pointer-events: none;
 }
+
+/* Dhikr Quest score line + on-screen control buttons (words written on them). */
+.quest-score { text-align: center; font-size: 15px; font-weight: 700; color: var(--muted); margin: 2px 0 0; }
+.quest-score b { color: var(--green); font-size: 17px; }
+.quest-score span + span { margin-left: 18px; }
+.quest-controls { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+.ctl-btn {
+  border: 2px solid var(--gold); background: var(--green); color: #fff;
+  border-radius: 12px; padding: 13px 4px; font-size: 16px; font-weight: 800;
+  cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  box-shadow: 0 3px 8px rgba(11, 61, 46, .25); letter-spacing: .5px;
+}
+.ctl-btn:active { transform: scale(.95); background: var(--green-2); }
 #quest-next { color: var(--green); }
 .victory-title { font-size: 21px; }
 

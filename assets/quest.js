@@ -20,6 +20,32 @@
   var audioCtx = null;
   var cleared = 0;
   var started = false; /* the game starts ONLY on the first tap — never on load */
+  var nextLevelTimer = null; /* auto-advance timer after a win — cleared on any manual move */
+  /* Best score per dhikr + level (a record that stays) and points for
+     this level's run (count + 5 per obstacle cleared). */
+  function loadBest() {
+    try { var v = localStorage.getItem("sd-quest-best"); return v ? JSON.parse(v) : {}; } catch (e) { return {}; }
+  }
+  function saveBest(d) {
+    try { localStorage.setItem("sd-quest-best", JSON.stringify(d)); } catch (e) {}
+  }
+  var bestScores = loadBest();
+  function bestKey() { return current.id + "-" + levelState(current.id).current; }
+  function bestForLevel() { return bestScores[bestKey()] || 0; }
+  function levelPoints() { return count + cleared * 5; }
+  /* After a win, the next level opens by itself — the player never has
+     to go back and pick it. Level 5 stays on the Dhikr Master screen. */
+  function scheduleNextLevel() {
+    if (nextLevelTimer) return;
+    nextLevelTimer = setTimeout(function () {
+      nextLevelTimer = null;
+      var st = levelState(current.id);
+      /* Only advance if the win still stands: the player may have tapped
+         on (count wrapped back to 1) or reset in the meantime. */
+      if (count < TARGET || st.current >= 5) return;
+      setLevel(st.current + 1);
+    }, 3000);
+  }
 
   /* ---------------- obstacle kinds: one look + one parkour move ---------------- */
   var KINDS = {
@@ -352,11 +378,41 @@
       c.lineTo(W, groundYAt(W) + 5);
       for (x = W; x >= 0; x -= 10) c.lineTo(x, groundYAt(x) + 5);
       c.closePath(); c.fill();
+    } else if (L.far === "city") {
+      /* Highway Rush road: dark asphalt, gold edge lines and a scrolling
+         white dashed centre line — a city street, not a blank slab. */
+      c.fillStyle = "#3a3a3f";
+      c.fillRect(0, BASE_Y, W, H - BASE_Y);
+      c.fillStyle = "#e8c766";
+      c.fillRect(0, BASE_Y + 2, W, 3);
+      c.fillRect(0, H - 4, W, 3);
+      c.strokeStyle = "rgba(255,255,255,0.85)"; c.lineWidth = 3;
+      c.setLineDash([14, 12]); c.lineDashOffset = -(scroll % 26);
+      c.beginPath(); c.moveTo(0, BASE_Y + 21); c.lineTo(W, BASE_Y + 21); c.stroke();
+      c.setLineDash([]);
+      /* Soft pools of street light on the road so it feels lit. */
+      c.fillStyle = "rgba(232,199,102,0.10)";
+      for (i = 0; i < 3; i++) {
+        x = ((i * 150 - scroll) % 450 + 450) % 450 - 45;
+        c.beginPath(); c.ellipse(x, BASE_Y + 21, 42, 12, 0, 0, Math.PI * 2); c.fill();
+      }
     } else {
       c.fillStyle = L.ground;
       c.fillRect(0, BASE_Y, W, H - BASE_Y);
       c.fillStyle = L.dark;
       c.fillRect(0, BASE_Y, W, 5);
+      /* Track lane markings: two scrolling dashed lines + pebbles, so
+         the flat ground reads as a path, not a blank slab. */
+      c.strokeStyle = "rgba(255,255,255,0.5)"; c.lineWidth = 2;
+      c.setLineDash([10, 12]); c.lineDashOffset = -(scroll % 22);
+      c.beginPath(); c.moveTo(0, BASE_Y + 20); c.lineTo(W, BASE_Y + 20); c.stroke();
+      c.beginPath(); c.moveTo(0, BASE_Y + 31); c.lineTo(W, BASE_Y + 31); c.stroke();
+      c.setLineDash([]);
+      c.fillStyle = "rgba(0,0,0,0.18)";
+      for (i = 0; i < 6; i++) {
+        x = ((i * 67 - scroll) % 402 + 402) % 402 - 21;
+        c.beginPath(); c.arc(x, BASE_Y + 14 + (i % 2) * 16, 2, 0, Math.PI * 2); c.fill();
+      }
       if (current.id === "astaghfirullah") {
         c.fillStyle = "#e25822";
         c.beginPath(); c.moveTo(0, 228);
@@ -379,10 +435,23 @@
     c.save();
     if (o.cleared) c.globalAlpha = 0.25;
     if (kind === "boulder") {
-      c.fillStyle = "#6f6a63";
+      /* Shaded rock: ground shadow, one radial gradient for the body,
+         a light top-left highlight and a dark outline — no flat blob. */
+      c.fillStyle = "rgba(0,0,0,0.25)";
+      c.beginPath(); c.ellipse(sx, gy + 2, 21, 5, 0, 0, Math.PI * 2); c.fill();
+      var gb = c.createRadialGradient(sx - 5, gy - 19, 2, sx, gy - 10, 18);
+      gb.addColorStop(0, "#a8a197"); gb.addColorStop(0.55, "#6f6a63"); gb.addColorStop(1, "#4a4640");
+      c.fillStyle = gb;
       c.beginPath(); c.arc(sx, gy - 12, 15, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "#3a3630"; c.lineWidth = 1.5; c.stroke();
+      c.fillStyle = "#8d867a";
       c.beginPath(); c.arc(sx - 10, gy - 6, 9, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "#3a3630"; c.stroke();
+      c.fillStyle = "#7d766c";
       c.beginPath(); c.arc(sx + 11, gy - 5, 8, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "#3a3630"; c.stroke();
+      c.fillStyle = "rgba(255,255,255,0.4)";
+      c.beginPath(); c.ellipse(sx - 6, gy - 19, 5, 3, -0.5, 0, Math.PI * 2); c.fill();
     } else if (kind === "ledge") {
       c.fillStyle = "#7a6a55";
       c.fillRect(sx - 14, gy - 34, 28, 34);
@@ -440,9 +509,20 @@
       c.quadraticCurveTo(sx, gy - 44, sx + 26, gy);
       c.closePath(); c.fill();
     } else if (kind === "rock") {
-      c.fillStyle = "#8a8378";
+      /* Shaded desert rock: ground shadow, radial gradient body,
+         light top-left highlight and a dark outline. */
+      c.fillStyle = "rgba(0,0,0,0.25)";
+      c.beginPath(); c.ellipse(sx, gy + 2, 17, 4, 0, 0, Math.PI * 2); c.fill();
+      var gr = c.createRadialGradient(sx - 4, gy - 16, 2, sx, gy - 9, 15);
+      gr.addColorStop(0, "#b3aa9c"); gr.addColorStop(0.55, "#8a8378"); gr.addColorStop(1, "#5d574e");
+      c.fillStyle = gr;
       c.beginPath(); c.arc(sx, gy - 10, 13, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "#4a453d"; c.lineWidth = 1.5; c.stroke();
+      c.fillStyle = "#7a7268";
       c.beginPath(); c.arc(sx - 9, gy - 4, 7, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "#4a453d"; c.stroke();
+      c.fillStyle = "rgba(255,255,255,0.4)";
+      c.beginPath(); c.ellipse(sx - 4, gy - 16, 4, 2.5, -0.5, 0, Math.PI * 2); c.fill();
     } else if (kind === "barrier") {
       c.fillStyle = "#e85d04";
       c.fillRect(sx - 18, gy - 26, 36, 10);
@@ -474,7 +554,7 @@
       else if (move.type === "jump") { yOff = -58 * 4 * p * (1 - p); }
       else if (move.type === "slide") { scaleY = p < 0.7 ? 0.55 : 0.55 + (p - 0.7) / 0.3 * 0.45; }
       else if (move.type === "climb") { yOff = -38 * Math.sin(p * Math.PI); }
-      else if (move.type === "dodge") { xOff = 46 * Math.sin(p * Math.PI); }
+      else if (move.type === "dodge") { xOff = 46 * (move.dir || 1) * Math.sin(p * Math.PI); }
     }
     var bob = Math.sin(runPhase * 2) * 1.6;
     if (now < stumbleUntil) x += Math.sin(now / 18) * 3;
@@ -625,6 +705,7 @@
   }
 
   function resetWorld() {
+    if (nextLevelTimer) { clearTimeout(nextLevelTimer); nextLevelTimer = null; }
     count = 0;
     lastMilestone = 0;
     cleared = 0;
@@ -684,6 +765,10 @@
       (L === "ur" ? "لیول " + st.current + " — " + lv.nameUr : "Level " + st.current + " — " + lv.nameEn);
     document.getElementById("quest-twist").textContent = L === "ur" ? TWIST_UR[current.id] : TWIST_EN[current.id];
     document.getElementById("quest-count").textContent = count;
+    var bestEl = document.getElementById("quest-best");
+    if (bestEl) bestEl.textContent = bestForLevel();
+    var ptsEl = document.getElementById("quest-points");
+    if (ptsEl) ptsEl.textContent = levelPoints();
     document.getElementById("quest-fill").style.width = Math.min(100, count / TARGET * 100) + "%";
     document.getElementById("quest-arabic").textContent = current.btnAr || current.ar;
     document.getElementById("quest-name").textContent = L === "ur" ? current.nameUr : current.name;
@@ -724,8 +809,12 @@
   }
 
   /* Every tap = one dhikr + one parkour move, matched to the next obstacle.
-     The first tap also starts the game — before it, the traveller waits. */
-  function tap() {
+     The first tap also starts the game — before it, the traveller waits.
+     A control button may ask for one exact move (forceMove: "jump",
+     "slide" or "dodge", with dir -1 left / +1 right for a dodge): it
+     still counts one dhikr, and clears the obstacle only if it really
+     needs that move. */
+  function tap(forceMove, dir) {
     if (!started) {
       started = true;
       var sn = document.getElementById("quest-start");
@@ -734,6 +823,7 @@
     count += 1;
     daily.total += 1;
     save("sd-daily", daily);
+    if (count > bestForLevel()) { bestScores[bestKey()] = count; saveBest(bestScores); }
     if (count === TARGET) {
       window.SDProgress.markDayDone();
       var st = levelState(current.id);
@@ -742,6 +832,7 @@
         saveLevels(levels);
       }
       showWin();
+      scheduleNextLevel();
     }
     if (count === 33 || count === 99 || count === TARGET) showMilestone(count);
     if (count > TARGET) { count = 1; lastMilestone = 0; }
@@ -754,16 +845,37 @@
       if (!obstacles[i].cleared && sx > 30 && sx < 340) { target = obstacles[i]; break; }
     }
     var kindName;
-    if (target) {
+    var kind;
+    if (forceMove) {
+      /* A button asked for one exact move: clear the obstacle only if
+         it needs that move (jump also clears a climb), otherwise just
+         do the move — the dhikr still counts. */
+      var FORCE = {
+        jump:  { move: "jump",  moveEn: "Jumped!",     moveUr: "چھلانگ لگائی!" },
+        slide: { move: "slide", moveEn: "Slid down!",  moveUr: "نیچے جھک گئے!" },
+        dodge: { move: "dodge", moveEn: "Dodged!",     moveUr: "بچ گئے!" }
+      };
+      var targetMove = target ? KINDS[L.kinds[target.kind]].move : null;
+      if (target && (targetMove === forceMove || (forceMove === "jump" && targetMove === "climb"))) {
+        kindName = L.kinds[target.kind];
+        kind = KINDS[kindName];
+        target.cleared = true;
+        cleared++;
+        sparkles.push({ x: target.wx - scroll, y: groundYAt(target.wx - scroll) - 20, t0: now });
+      } else {
+        kind = FORCE[forceMove] || FORCE.jump;
+      }
+    } else if (target) {
       kindName = L.kinds[target.kind];
+      kind = KINDS[kindName];
       target.cleared = true;
       cleared++;
       sparkles.push({ x: target.wx - scroll, y: groundYAt(target.wx - scroll) - 20, t0: now });
     } else {
       kindName = L.kinds[(count - 1) % 2];
+      kind = KINDS[kindName];
     }
-    var kind = KINDS[kindName];
-    move = { type: kind.move, t0: now };
+    move = { type: kind.move, t0: now, dir: (kind.move === "dodge" && dir) ? dir : 1 };
     var st2 = document.getElementById("quest-status");
     if (st2) {
       st2.textContent = (lang() === "ur" ? kind.moveUr : kind.moveEn) +
@@ -806,6 +918,17 @@
       grid.appendChild(b);
     });
     document.getElementById("quest-tap").addEventListener("click", tap);
+    /* Four on-screen buttons with the words written on them — LEFT, RIGHT,
+       JUMP, DOWN. Every press counts one dhikr exactly like a tap. The 2D
+       game has one lane, so LEFT/RIGHT are a dodge sidestep instead of a
+       lane switch. */
+    (function wireControlButtons() {
+      function on(id, fn) { var b = document.getElementById(id); if (b) b.addEventListener("click", fn); }
+      on("ctl-left", function () { tap("dodge", -1); });
+      on("ctl-right", function () { tap("dodge", 1); });
+      on("ctl-jump", function () { tap("jump"); });
+      on("ctl-down", function () { tap("slide"); });
+    })();
     document.getElementById("quest-reset").addEventListener("click", function () {
       resetWorld();
       updateUI();

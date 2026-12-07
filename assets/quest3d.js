@@ -112,6 +112,32 @@
   var lastMilestone = 0;
   var audioCtx = null;
   var cleared = 0;
+  var nextLevelTimer = null; /* auto-advance timer after a win — cleared on any manual move */
+  /* Best score per dhikr + level (a record that stays) and points for
+     this level's run (count + 5 per obstacle cleared). */
+  function loadBest() {
+    try { var v = localStorage.getItem("sd-quest-best"); return v ? JSON.parse(v) : {}; } catch (e) { return {}; }
+  }
+  function saveBest(d) {
+    try { localStorage.setItem("sd-quest-best", JSON.stringify(d)); } catch (e) {}
+  }
+  var bestScores = loadBest();
+  function bestKey() { return current.id + "-" + levelState(current.id).current; }
+  function bestForLevel() { return bestScores[bestKey()] || 0; }
+  function levelPoints() { return count + cleared * 5; }
+  /* After a win, the next level opens by itself — the player never has
+     to go back and pick it. Level 5 stays on the Dhikr Master screen. */
+  function scheduleNextLevel() {
+    if (nextLevelTimer) return;
+    nextLevelTimer = setTimeout(function () {
+      nextLevelTimer = null;
+      var st = levelState(current.id);
+      /* Only advance if the win still stands: the player may have tapped
+         on (count wrapped back to 1) or reset in the meantime. */
+      if (count < TARGET || st.current >= 5) return;
+      setLevel(st.current + 1);
+    }, 3000);
+  }
 
   /* ---------------- obstacle kinds: one look + one parkour move ---------------- */
   var KINDS = {
@@ -985,6 +1011,7 @@
   }
 
   function resetWorld() {
+    if (nextLevelTimer) { clearTimeout(nextLevelTimer); nextLevelTimer = null; }
     count = 0;
     lastMilestone = 0;
     cleared = 0;
@@ -1059,6 +1086,10 @@
       (L === "ur" ? "لیول " + st.current + " — " + lv.nameUr : "Level " + st.current + " — " + lv.nameEn);
     document.getElementById("quest-twist").textContent = L === "ur" ? TWIST_UR[current.id] : TWIST_EN[current.id];
     document.getElementById("quest-count").textContent = count;
+    var bestEl = document.getElementById("quest-best");
+    if (bestEl) bestEl.textContent = bestForLevel();
+    var ptsEl = document.getElementById("quest-points");
+    if (ptsEl) ptsEl.textContent = levelPoints();
     document.getElementById("quest-fill").style.width = Math.min(100, count / TARGET * 100) + "%";
     document.getElementById("quest-arabic").textContent = current.btnAr || current.ar;
     document.getElementById("quest-name").textContent = L === "ur" ? current.nameUr : current.name;
@@ -1102,12 +1133,16 @@
   }
 
   /* Every tap = one dhikr + one parkour move, matched to the next obstacle.
-     The first tap also starts the game — before it, the runner waits. */
-  function tap() {
+     The first tap also starts the game — before it, the runner waits.
+     A control button may ask for one exact move (forceMove: "jump" or
+     "slide"): it still counts one dhikr, and clears the obstacle only
+     if it really needs that move. */
+  function tap(forceMove) {
     if (!started) { started = true; hideStartNote(); }
     count += 1;
     daily.total += 1;
     save("sd-daily", daily);
+    if (count > bestForLevel()) { bestScores[bestKey()] = count; saveBest(bestScores); }
     if (count === TARGET) {
       window.SDProgress.markDayDone();
       var st = levelState(current.id);
@@ -1118,6 +1153,7 @@
       won = true;
       celebrate3D();
       showWin();
+      scheduleNextLevel();
     }
     if (count === 33 || count === 99 || count === TARGET) showMilestone(count);
     if (count > TARGET) { count = 1; lastMilestone = 0; won = false; }
@@ -1130,15 +1166,37 @@
       }
     });
     var kindName;
-    if (target) {
+    var kind;
+    if (forceMove) {
+      /* A button asked for one exact move: clear the obstacle only if
+         it needs that move (jump also clears a climb), otherwise just
+         do the move — the dhikr still counts. */
+      var FORCE = {
+        jump:  { move: "jump",  moveEn: "Jumped!",     moveUr: "چھلانگ لگائی!" },
+        slide: { move: "slide", moveEn: "Slid down!",  moveUr: "نیچے جھک گئے!" },
+        dodge: { move: "dodge", moveEn: "Dodged!",     moveUr: "بچ گئے!" }
+      };
+      if (target && KINDS[target.userData.kind] && (
+            KINDS[target.userData.kind].move === forceMove ||
+            (forceMove === "jump" && KINDS[target.userData.kind].move === "climb"))) {
+        kindName = target.userData.kind;
+        kind = KINDS[kindName];
+        target.userData.cleared = true;
+        cleared++;
+        sparkleAt(target.position.x, 1.1, target.position.z, 6, 600);
+      } else {
+        kind = FORCE[forceMove] || FORCE.jump;
+      }
+    } else if (target) {
       kindName = target.userData.kind;
+      kind = KINDS[kindName];
       target.userData.cleared = true;
       cleared++;
       sparkleAt(target.position.x, 1.1, target.position.z, 6, 600);
     } else {
       kindName = levelDef().kinds[(count - 1) % 2];
+      kind = KINDS[kindName];
     }
-    var kind = KINDS[kindName];
     if (kind.move === "dodge" && target) {
       /* Move to a lane with no uncleared dodge obstacle near the runner. */
       var blocked = [false, false, false];
@@ -1190,6 +1248,16 @@
     grid.appendChild(b);
   });
   document.getElementById("quest-tap").addEventListener("click", tap);
+  /* Four on-screen buttons with the words written on them — LEFT, RIGHT,
+     JUMP, DOWN. Every press counts one dhikr exactly like a tap, and does
+     the named move. */
+  (function wireControlButtons() {
+    function on(id, fn) { var b = document.getElementById(id); if (b) b.addEventListener("click", fn); }
+    on("ctl-left", function () { switchLane(-1); tap(); });
+    on("ctl-right", function () { switchLane(1); tap(); });
+    on("ctl-jump", function () { tap("jump"); });
+    on("ctl-down", function () { tap("slide"); });
+  })();
   /* Tap anywhere on the game = one dhikr. Tap the left or right third
      also moves a lane first; a swipe left/right moves a lane without
      counting a dhikr. */

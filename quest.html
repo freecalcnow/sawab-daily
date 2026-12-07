@@ -47,7 +47,7 @@
   <p style="margin-top:10px;"><a class="back-home" href="index.html" data-en="Back to Home" data-ur="ہوم پر واپس">Back to Home</a></p>
 
   <h1 data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</h1>
-  <p class="lead" data-en="You run forward through a 3D world — the camera behind you, the track ahead, obstacles coming at you. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Tap the left or right side of the screen, or swipe, to move between three lanes and dodge. Reach 100 to win the level and unlock a brand-new world. Every level is winnable — taps always count, no matter what." data-ur="آپ تھری ڈی دنیا میں آگے دوڑ رہے ہیں — کیمرہ آپ کے پیچھے، راستہ آگے، رکاوٹیں آپ کی طرف آ رہی ہیں۔ ہر ذکر دبانے پر وہ چھلانگ لگاتا ہے، نیچے سے گزرتا ہے، چڑھتا ہے یا بچتا ہے۔ تین لینوں میں جانے کے لیے اسکرین کے بائیں یا دائیں جانب دبائیں، یا سوائپ کریں۔ 100 تک پہنچ کر لیول جیتیں اور نیا جہان کھولیں۔ ہر لیول جیتا جا سکتا ہے — ہر دبانا شمار ہوتا ہے۔">You run forward through a 3D world — the camera behind you, the track ahead, obstacles coming at you. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Tap the left or right side of the screen, or swipe, to move between three lanes and dodge. Reach 100 to win the level and unlock a brand-new world. Every level is winnable — taps always count, no matter what.</p>
+  <p class="lead" data-en="You run forward through a 3D world — the camera behind you, the track ahead, obstacles coming at you. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Use the LEFT, RIGHT, JUMP and DOWN buttons under the game — or tap the left or right side of the screen, or swipe, to move between three lanes. Reach 100 to win the level — the next level then opens by itself. Every level is winnable — taps always count, no matter what." data-ur="آپ تھری ڈی دنیا میں آگے دوڑ رہے ہیں — کیمرہ آپ کے پیچھے، راستہ آگے، رکاوٹیں آپ کی طرف آ رہی ہیں۔ ہر ذکر دبانے پر وہ چھلانگ لگاتا ہے، نیچے سے گزرتا ہے، چڑھتا ہے یا بچتا ہے۔ گیم کے نیچے LEFT، RIGHT، JUMP اور DOWN بٹن استعمال کریں — یا تین لینوں میں جانے کے لیے اسکرین کے بائیں یا دائیں جانب دبائیں، یا سوائپ کریں۔ 100 تک پہنچ کر لیول جیتیں — اگلا لیول خود کھل جائے گا۔ ہر لیول جیتا جا سکتا ہے — ہر دبانا شمار ہوتا ہے۔">You run forward through a 3D world — the camera behind you, the track ahead, obstacles coming at you. Every dhikr tap makes him jump, slide, climb or dodge over what is ahead. Use the LEFT, RIGHT, JUMP and DOWN buttons under the game — or tap the left or right side of the screen, or swipe, to move between three lanes. Reach 100 to win the level — the next level then opens by itself. Every level is winnable — taps always count, no matter what.</p>
 
   <div class="preset-grid" id="quest-presets"></div>
 
@@ -60,6 +60,12 @@
       <div id="quest-loading">Loading the game…</div>
       <canvas id="quest-canvas" width="360" height="240" style="width:100%; border-radius:12px; display:block;"></canvas>
     </div>
+    <div class="quest-controls" id="quest-controls" aria-label="Game controls">
+      <button type="button" class="ctl-btn" id="ctl-left">LEFT</button>
+      <button type="button" class="ctl-btn" id="ctl-right">RIGHT</button>
+      <button type="button" class="ctl-btn" id="ctl-jump">JUMP</button>
+      <button type="button" class="ctl-btn" id="ctl-down">DOWN</button>
+    </div>
     <p class="start-note" id="quest-start" data-en="The runner is waiting — tap TAP TO MOVE to start running." data-ur="رنر انتظار کر رہا ہے — دوڑنے کے لیے TAP TO MOVE دبائیں۔">The runner is waiting — tap TAP TO MOVE to start running.</p>
     <p style="text-align:center; margin-top:10px;"><button type="button" class="small-btn" id="quest-2d-btn" data-en="Play the 2D game instead" data-ur="2D گیم کھیلیں">Play the 2D game instead</button></p>
     <p class="ref" id="quest-next" style="margin-top:8px; text-align:center; font-size:15px;"></p>
@@ -70,6 +76,7 @@
     <span class="num" id="quest-count">0</span>
     <span class="of">/ 100</span>
   </div>
+  <div class="quest-score"><span>Best: <b id="quest-best">0</b></span><span>Points: <b id="quest-points">0</b></span></div>
   <div class="progress"><div class="fill" id="quest-fill"></div></div>
 
   <p class="milestone" id="quest-milestone" aria-live="polite"></p>

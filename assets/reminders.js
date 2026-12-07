@@ -4,7 +4,7 @@
    References verified 6 Dec 2026:
    - New verses checked against Sahih International on legacy.quran.com
      and the Quran.com API (Uthmani text + Sahih International, resource 20):
-     Ash-Sharh 94:5-6, At-Talaq 65:3, Ibrahim 14:7, Al-Baqarah 2:153,
+     Ash-Sharh 94:5-6, At-Talaq 65:2-3, Ibrahim 14:7, Al-Baqarah 2:153,
      Al-Baqarah 2:286, Aal-e-Imran 3:139.
    - The 7 verses already on this site were verified on 6 Dec (see data.js).
    - Hadiths: Sahih al-Bukhari 6405 and Sahih Muslim 2695, verified on
@@ -26,10 +26,10 @@ const REMINDERS = [
     titleUr: "اللہ آپ کے لیے کافی ہے",
     reflection: "You do not need to have every answer. Do your part, trust Allah, and He is enough — He provides from places you never expected.",
     reflectionUr: "آپ کے پاس ہر جواب ہونا ضروری نہیں۔ اپنا کام کریں، اللہ پر بھروسہ رکھیں، اور وہی کافی ہے — وہ وہاں سے رزق دیتا ہے جہاں سے آپ نے سوچا بھی نہیں۔",
-    ar: "وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ ۚ قَدْ جَعَلَ اللَّهُ لِكُلِّ شَيْءٍ قَدْرًا",
-    en: "And He will provide for him from where he does not expect. And whoever relies upon Allah — then He is sufficient for him. Indeed, Allah will accomplish His purpose. Allah has already set for everything a [decreed] extent.",
-    ur: "اور وہ اسے وہاں سے رزق دے گا جہاں سے اسے گمان بھی نہیں ہوگا۔ اور جو اللہ پر بھروسہ کرے تو وہ اس کے لیے کافی ہے۔ بے شک اللہ اپنا کام پورا کر کے رہتا ہے۔ اللہ نے ہر چیز کے لیے ایک اندازہ مقرر کر رکھا ہے۔",
-    ref: "Surah At-Talaq 65:3" },
+    ar: "وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ﴿٢﴾ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ ۚ قَدْ جَعَلَ اللَّهُ لِكُلِّ شَيْءٍ قَدْرًا",
+    en: "And whoever fears Allah — He will make for him a way out. And He will provide for him from where he does not expect. And whoever relies upon Allah — then He is sufficient for him. Indeed, Allah will accomplish His purpose. Allah has already set for everything a [decreed] extent.",
+    ur: "اور جو اللہ سے ڈرے، اللہ اس کے لیے نکلنے کا راستہ بنا دے گا۔ اور وہ اسے وہاں سے رزق دے گا جہاں سے اسے گمان بھی نہیں ہوگا۔ اور جو اللہ پر بھروسہ کرے تو وہ اس کے لیے کافی ہے۔ بے شک اللہ اپنا کام پورا کر کے رہتا ہے۔ اللہ نے ہر چیز کے لیے ایک اندازہ مقرر کر رکھا ہے۔",
+    ref: "Surah At-Talaq 65:2–3" },
   { kind: "quran",
     title: "Say Thank You, Get More",
     titleUr: "شکر کرو، اور زیادہ پاؤ",
@@ -72,8 +72,8 @@ const REMINDERS = [
     reflection: "On the days when you feel forgotten, read this: your Lord has not left you, and what is coming is better than what has passed.",
     reflectionUr: "جن دنوں آپ کو لگے کہ آپ کو بھلا دیا گیا ہے، تو یہ پڑھیں: آپ کے رب نے آپ کو نہیں چھوڑا، اور جو آ رہا ہے وہ گزرے ہوئے سے بہتر ہے۔",
     ar: "وَالضُّحَىٰ ﴿١﴾ وَاللَّيْلِ إِذَا سَجَىٰ ﴿٢﴾ مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ ﴿٣﴾ وَلَلْآخِرَةُ خَيْرٌ لَّكَ مِنَ الْأُولَىٰ ﴿٤﴾ وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ ﴿٥﴾",
-    en: "Your Lord has not forsaken you, nor has He forgotten you. And the next life is better for you than this one. And your Lord is going to give you, and you will be satisfied.",
-    ur: "تمہارے رب نے تمہیں نہیں چھوڑا اور نہ وہ تم سے ناراض ہے۔ اور آخرت تمہارے لیے دنیا سے بہتر ہے۔ اور تمہارا رب تمہیں عطا کرے گا اور تم خوش ہو جاؤ گے۔",
+    en: "Your Lord has not forsaken you, nor has He detested you. And the next life is better for you than this one. And your Lord is going to give you, and you will be satisfied.",
+    ur: "تمہارے رب نے تمہیں نہیں چھوڑا اور نہ وہ تم سے بیزار ہوا۔ اور آخرت تمہارے لیے دنیا سے بہتر ہے۔ اور تمہارا رب تمہیں عطا کرے گا اور تم خوش ہو جاؤ گے۔",
     ref: "Surah Ad-Duha 93:1–5" },
   { kind: "quran",
     title: "Do Not Despair of Allah's Mercy",
@@ -108,8 +108,8 @@ const REMINDERS = [
     reflection: "Ayat al-Kursi is the greatest verse in the Quran. Read it slowly today — every word is a reminder of who Allah is.",
     reflectionUr: "آیت الکرسی قرآن کی سب سے بڑی آیت ہے۔ آج اسے آہستہ پڑھیں — ہر لفظ یاد دلاتا ہے کہ اللہ کون ہے۔",
     ar: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
-    en: "Allah — there is no god but He, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. Everything in the heavens and the earth belongs to Him. His Throne covers the heavens and the earth, and guarding them does not tire Him. He is the Most High, the Greatest.",
-    ur: "اللہ — اس کے سوا کوئی معبود نہیں، وہ زندہ ہے، سب کو سنبھالنے والا ہے۔ اسے نہ اونگھ آتی ہے نہ نیند۔ آسمانوں اور زمین کی ہر چیز اسی کی ہے۔ اس کی کرسی آسمانوں اور زمین پر چھائی ہوئی ہے، اور ان کی حفاظت اسے تھکاتی نہیں۔ وہ سب سے بلند، سب سے بڑا ہے۔",
+    en: "Allah — there is no god but He, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. Everything in the heavens and the earth belongs to Him. Who can intercede with Him except by His permission? He knows what is before them and what is behind them, and they grasp nothing of His knowledge except what He wills. His Throne covers the heavens and the earth, and guarding them does not tire Him. He is the Most High, the Greatest.",
+    ur: "اللہ — اس کے سوا کوئی معبود نہیں، وہ زندہ ہے اور ہر چیز کو سنبھالنے والا ہے۔ اسے نہ اونگھ آتی ہے نہ نیند۔ جو کچھ آسمانوں میں اور زمین میں ہے، سب اسی کا ہے۔ اس کے پاس اس کی اجازت کے بغیر کون سفارش کر سکتا ہے؟ وہ جانتا ہے جو ان کے آگے ہے اور جو ان کے پیچھے ہے، اور وہ اس کے علم میں سے کچھ بھی نہیں گھیر سکتے سوائے اس کے جو وہ چاہے۔ اس کی کرسی آسمانوں اور زمین کو گھیرے ہوئے ہے، اور ان کی حفاظت اسے تھکاتی نہیں۔ وہی سب سے بلند اور سب سے عظیم ہے۔",
     ref: "Surah Al-Baqarah 2:255 — Ayat al-Kursi" },
   { kind: "quran",
     title: "He Is Allah, the One",
