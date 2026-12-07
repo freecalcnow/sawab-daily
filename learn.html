@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quran Learn — Sawab Daily</title>
+<meta name="description" content="Learn every dhikr, Quran verse and dua on Sawab Daily — Arabic, how to say it, English meaning and Urdu meaning, with references.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-192.png" alt="Sawab Daily logo" width="44" height="44">
+      <span>
+        <span class="name">Sawab Daily</span><br>
+        <span class="tag" data-en="Dhikr, duas and daily sawab — for every Muslim." data-ur="ذکر، دعائیں اور روزانہ ثواب — ہر مسلمان کے لیے۔">Dhikr, duas and daily sawab — for every Muslim.</span><br>
+        <span class="adfree" data-en="100% ad-free" data-ur="100٪ بغیر اشتہارات">100% ad-free</span>
+      </span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="ur">اردو</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="pages">
+    <a href="index.html" data-en="Home" data-ur="ہوم">Home</a>
+    <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a>
+    <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a>
+    <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a>
+    <a href="prayer.html" data-en="Prayer Tracker" data-ur="نماز ٹریکر">Prayer Tracker</a>
+    <a href="qibla.html" data-en="Qibla Compass" data-ur="قبلہ کمپاس">Qibla Compass</a>
+    <a href="quest.html" data-en="Dhikr Quest" data-ur="ذکر کویسٹ">Dhikr Quest</a>
+    <a href="reminders.html" data-en="Daily Reminders" data-ur="روزانہ یاد دہانی">Daily Reminders</a>
+    <a href="recite.html" data-en="Watch &amp; Recite" data-ur="دیکھیں اور پڑھیں">Watch &amp; Recite</a>
+    <a href="learn.html" class="current" data-en="Quran Learn" data-ur="قرآن سیکھیں">Quran Learn</a>
+  </nav>
+
+  <h1 data-en="Quran Learn" data-ur="قرآن سیکھیں">Quran Learn</h1>
+  <p class="lead" data-en="Learn everything on this website — every dhikr, every verse, every dua. Arabic, how to say it, the English meaning and the Urdu meaning, all in one place, with the reference. 6 dhikr, 7 verses, 8 duas — 21 lessons." data-ur="اس ویب سائٹ پر موجود ہر چیز سیکھیں — ہر ذکر، ہر آیت، ہر دعا۔ عربی، اسے کیسے کہیں، انگریزی معنی اور اردو معنی، سب ایک جگہ، حوالے کے ساتھ۔ 6 ذکر، 7 آیات، 8 دعائیں — 21 اسباق۔">Learn everything on this website — every dhikr, every verse, every dua. Arabic, how to say it, the English meaning and the Urdu meaning, all in one place, with the reference. 6 dhikr, 7 verses, 8 duas — 21 lessons.</p>
+
+  <p><input id="learn-search" type="search" autocomplete="off"
+    placeholder="Search: try &quot;forgiveness&quot; or &quot;معافی&quot;…"
+    style="width:100%; padding:12px 14px; font-size:16px; border:2px solid var(--green); border-radius:12px; background:#fff;"></p>
+  <p class="meaning" id="learn-count"></p>
+
+  <h2 id="h-dhikr" data-en="Learn the Dhikr" data-ur="ذکر سیکھیں">Learn the Dhikr</h2>
+  <div class="verse-list" id="learn-dhikr"></div>
+
+  <h2 id="h-verses" data-en="Learn the Verses" data-ur="آیات سیکھیں">Learn the Verses</h2>
+  <div class="verse-list" id="learn-verses"></div>
+
+  <h2 id="h-duas" data-en="Learn the Duas" data-ur="دعائیں سیکھیں">Learn the Duas</h2>
+  <div class="verse-list" id="learn-duas"></div>
+
+  <p class="meaning" id="learn-empty" style="display:none; font-weight:700;" data-en="Nothing found — try another word." data-ur="کچھ نہیں ملا — کوئی اور لفظ آزمائیں۔">Nothing found — try another word.</p>
+
+  <section class="card">
+    <h2 data-en="More languages — coming one by one" data-ur="مزید زبانیں — ایک ایک کر کے آ رہی ہیں">More languages — coming one by one</h2>
+    <p class="meaning" data-en="Meanings are in English and Urdu now. Arabic phrases always stay in Arabic. More languages are added one at a time — next: Hindi, then Bengali, Turkish, Indonesian, Spanish, Portuguese, French, German, Malay and Swahili." data-ur="معانی ابھی انگریزی اور اردو میں ہیں۔ عربی جملے ہمیشہ عربی میں رہیں گے۔ مزید زبانیں ایک ایک کر کے شامل کی جائیں گی — اگلی: ہندی، پھر بنگالی، ترکی، انڈونیشیائی، ہسپانوی، پرتگالی، فرانسیسی، جرمن، مالے اور سواحلی۔">Meanings are in English and Urdu now. Arabic phrases always stay in Arabic. More languages are added one at a time — next: Hindi, then Bengali, Turkish, Indonesian, Spanish, Portuguese, French, German, Malay and Swahili.</p>
+  </section>
+
+  <p class="honest" data-en="The meanings here are simple explanations in plain words, not word-for-word translations. For exact wording, read the Arabic. Every verse and hadith is shown in full, with its reference." data-ur="یہاں معنی آسان الفاظ میں سمجھائے گئے ہیں، لفظ بہ لفظ ترجمہ نہیں۔ اصل الفاظ کے لیے عربی پڑھیں۔ ہر آیت اور حدیث مکمل طور پر اپنے حوالے کے ساتھ دی گئی ہے۔">The meanings here are simple explanations in plain words, not word-for-word translations. For exact wording, read the Arabic. Every verse and hadith is shown in full, with its reference.</p>
+
+  <footer class="site">
+    <p data-en="Sawab Daily — 100% original content. Every Quran verse and hadith is shown with its reference." data-ur="ثواب ڈیلی — 100٪ اصل مواد۔ ہر قرآنی آیت اور حدیث اپنے حوالے کے ساتھ دی گئی ہے۔">Sawab Daily — 100% original content. Every Quran verse and hadith is shown with its reference.</p>
+    <p><a href="index.html" data-en="Home" data-ur="ہوم">Home</a> · <a href="dhikr.html" data-en="Dhikr Counter" data-ur="ذکر کاؤنٹر">Dhikr Counter</a> · <a href="verse.html" data-en="Daily Verse" data-ur="آج کی آیت">Daily Verse</a> · <a href="duas.html" data-en="Duas" data-ur="دعائیں">Duas</a> · <a href="prayer.html" data-en="Prayer Tracker" data-ur="نماز ٹریکر">Prayer Tracker</a> · <a href="qibla.html" data-en="Qibla Compass" data-ur="قبلہ کمپاس">Qibla Compass</a> · <a href="reminders.html" data-en="Daily Reminders" data-ur="روزانہ یاد دہانی">Daily Reminders</a> · <a href="recite.html" data-en="Watch &amp; Recite" data-ur="دیکھیں اور پڑھیں">Watch &amp; Recite</a> · <a href="learn.html" data-en="Quran Learn" data-ur="قرآن سیکھیں">Quran Learn</a></p>
+  </footer>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/learn.js"></script>
+</body>
+</html>
