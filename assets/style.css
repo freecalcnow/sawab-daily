@@ -408,3 +408,9 @@ body.theme-heart header.site { background: linear-gradient(160deg, #0b3d2e 30%, 
 @media (min-width: 560px) {
   .names-grid { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* Rakat table (Learn Namaz page) — plain table, same green/gold palette. */
+.rakat-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+.rakat-table th, .rakat-table td { border: 1px solid var(--line); padding: 9px 6px; text-align: center; }
+.rakat-table th { background: var(--green-soft); color: var(--green); font-weight: 800; font-size: 13.5px; }
+.rakat-table td:first-child { text-align: left; font-weight: 800; color: var(--green); }
