@@ -195,6 +195,15 @@ const MISSION_POOLS = {
     { en: "Forgive someone today.", ur: "آج کسی کو معاف کر دیں۔" },
     { en: "Smile at your mother and say something kind.", ur: "اپنی ماں کو مسکرا کر دیکھیں اور اچھی بات کہیں۔" },
     { en: "Say Salam to three people.", ur: "تین لوگوں کو سلام کہیں۔" }
+  ],
+  /* Before Sleep — one mission a day from the sleep page. The first
+     item opens the full checklist; the others are single verified
+     acts from it, each with its own reference. */
+  sleep: [
+    { en: "Do the Before Sleep checklist tonight.", ur: "آج رات سونے سے پہلے والی چیک لسٹ مکمل کریں۔" },
+    { en: "Read Ayat al-Kursi before sleeping.", ur: "سونے سے پہلے آیت الکرسی پڑھیں۔", ref: "Surah Al-Baqarah 2:255" },
+    { en: "Recite the last three surahs before sleeping.", ur: "سونے سے پہلے آخری تین سورتیں پڑھیں۔", ref: "Sahih al-Bukhari 5017" },
+    { en: "Say the sleep dua before sleeping.", ur: "سونے سے پہلے سونے کی دعا کہیں۔", ref: "Sahih al-Bukhari 6324" }
   ]
 };
 /* Daily themes — one theme per day, so missions never feel the same.
@@ -240,14 +249,16 @@ function todaysTheme() { return MISSION_THEMES[dayOfYear(new Date()) % MISSION_T
 function todaysMissions() {
   var doy = dayOfYear(new Date());
   var t = doy % MISSION_THEMES.length; /* theme shifts the pool, so missions vary */
-  var qi = (doy + t) % 7, di = (doy + 2 + t) % 7, pi = (doy + 4 + t) % 7;
+  var qi = (doy + t) % 7, di = (doy + 2 + t) % 7, pi = (doy + 4 + t) % 7, si = (doy + 6 + t) % 4;
   return [
     { type: "quran", typeEn: "Quran", typeUr: "قرآن", points: 10,
       id: "q" + qi, mission: MISSION_POOLS.quran[qi] },
     { type: "dhikr", typeEn: "Dhikr", typeUr: "ذکر", points: 10,
       id: "d" + di, mission: MISSION_POOLS.dhikr[di] },
     { type: "prayer", typeEn: "Prayer & Deeds", typeUr: "نماز اور نیک کام", points: 10,
-      id: "p" + pi, mission: MISSION_POOLS.prayer[pi] }
+      id: "p" + pi, mission: MISSION_POOLS.prayer[pi] },
+    { type: "sleep", typeEn: "Before Sleep", typeUr: "سونے سے پہلے", points: 10,
+      id: "s" + si, mission: MISSION_POOLS.sleep[si] }
   ];
 }
 
