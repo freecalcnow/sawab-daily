@@ -414,3 +414,20 @@ body.theme-heart header.site { background: linear-gradient(160deg, #0b3d2e 30%, 
 .rakat-table th, .rakat-table td { border: 1px solid var(--line); padding: 9px 6px; text-align: center; }
 .rakat-table th { background: var(--green-soft); color: var(--green); font-weight: 800; font-size: 13.5px; }
 .rakat-table td:first-child { text-align: left; font-weight: 800; color: var(--green); }
+
+/* Learn Namaz — pose pictures, rakat lines, language selector, verse cards. */
+.pose { width: 100%; max-width: 340px; height: auto; border-radius: 14px; display: block; margin: 10px auto; border: 1.5px solid var(--line); background: var(--green-soft); }
+.pose-sm { width: 64px; height: auto; border-radius: 10px; flex-shrink: 0; border: 1.5px solid var(--line); background: var(--green-soft); }
+.rakat-line { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; }
+.rakat-line:last-child { border-bottom: none; }
+.rakat-label { display: inline-block; background: var(--green-soft); color: var(--green); font-weight: 800; font-size: 13px; border-radius: 999px; padding: 2px 9px; margin-right: 4px; white-space: nowrap; }
+.lang-switch select { font: inherit; font-weight: 700; color: var(--green); background: var(--card); border: 1.5px solid var(--gold); border-radius: 999px; padding: 8px 12px; max-width: 220px; cursor: pointer; }
+.lang-switch select:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+.verse-ar { font-size: 1.7em; line-height: 1.9; text-align: right; direction: rtl; color: var(--green); margin: 6px 0; }
+.verse-translit { font-style: italic; color: var(--green); font-size: 15px; margin: 6px 0; }
+.verse-meaning { font-size: 15.5px; line-height: 1.55; margin: 6px 0; }
+.verse-ref { font-size: 13.5px; color: #666; margin: 6px 0 0; }
+.meaning-label { font-weight: 800; color: var(--green); }
+@media (min-width: 560px) {
+  .pose { max-width: 400px; }
+}

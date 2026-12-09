@@ -2,7 +2,7 @@
    skipWaiting + clients.claim: a new version takes over on the next load,
    with no action from the visitor. Registration itself still happens only
    after the visitor's first tap (see assets/app.js) — never on load. */
-var CACHE = "sawab-daily-v13";
+var CACHE = "sawab-daily-v14";
 var FILES = [
   "./",
   "index.html",
@@ -31,6 +31,13 @@ var FILES = [
   "assets/recite.js",
   "assets/learn.js",
   "assets/namaz.js",
+  "assets/namaz-i18n.js",
+  "assets/poses/pose-qiyam.png",
+  "assets/poses/pose-ruku.png",
+  "assets/poses/pose-qawmah.png",
+  "assets/poses/pose-sajda.png",
+  "assets/poses/pose-jalsa.png",
+  "assets/poses/pose-tashahhud.png",
   "assets/icon-192.png",
   "assets/icon-512.png"
 ];
